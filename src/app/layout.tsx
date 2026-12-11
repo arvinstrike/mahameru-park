@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Motion } from "@/components/motion";
+import { motionFlagScript } from "@/components/motion-flag";
 import { MobileActionBar, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -48,12 +50,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${cormorant.variable} ${jakarta.variable}`}>
+    // suppressHydrationWarning: atribut data-js/data-motion dipasang skrip di <head> sebelum React aktif.
+    <html lang="id" className={`${cormorant.variable} ${jakarta.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionFlagScript }} />
+      </head>
       <body>
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
         <MobileActionBar />
+        <Motion />
       </body>
     </html>
   );

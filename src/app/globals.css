@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/*
+ * SISTEM DESAIN
+ * Tipografi: 7 langkah, rasio ±1,25 (13 · 16 · 20 · 26 · 34 · 44 · 60).
+ * Jarak: kelipatan 4 untuk jarak kecil (4 · 8 · 12 · 16), kelipatan 8 di atasnya
+ *        (24 · 32 · 48 · 64 · 96). Jarak antarbagian: 64 di HP, 96 di desktop.
+ * Grid: 12 kolom, kontainer 1200px, jarak antarkolom 24px.
+ * Sudut: penuh (tombol, chip), 20px (kartu, gambar), 12px (input, item kecil).
+ */
 @theme inline {
   --color-ivory: #faf6ee;
   --color-paper: #fffdf8;
@@ -15,6 +23,27 @@
 
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
+
+  --text-cap: 0.8125rem;
+  --text-cap--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.5;
+  --text-h4: 1.625rem;
+  --text-h4--line-height: 1.2;
+  --text-h3: 2.125rem;
+  --text-h3--line-height: 1.15;
+  --text-h2: 2.75rem;
+  --text-h2--line-height: 1.1;
+  --text-h1: 3.75rem;
+  --text-h1--line-height: 1.05;
+
+  --radius-card: 20px;
+  --radius-ctl: 12px;
+
+  /* Kurva "fajar": mulai agak cepat lalu melambat panjang, tanpa memantul. */
+  --ease-fajar: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 html {
@@ -25,6 +54,7 @@ body {
   background: var(--color-ivory);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -32,7 +62,7 @@ body {
 /* Ruang untuk tombol WhatsApp yang menempel di bawah layar HP */
 @media (max-width: 767px) {
   body {
-    padding-bottom: 76px;
+    padding-bottom: 80px;
   }
 }
 
@@ -41,4 +71,92 @@ summary {
 }
 summary::-webkit-details-marker {
   display: none;
+}
+
+/* ------------------------------------------------------------------
+ * GERAK
+ * Semua gerak lambat, halus, dan sekali jalan. Dimatikan sepenuhnya
+ * untuk perangkat yang meminta gerak dikurangi.
+ * ------------------------------------------------------------------ */
+
+/* Tombol bawah di HP baru muncul setelah tombol di bagian pembuka terlewati. */
+[data-bar] {
+  transition: transform 500ms var(--ease-fajar);
+}
+html[data-js] [data-bar]:not([data-shown]) {
+  transform: translateY(110%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Muncul perlahan seperti cahaya pagi: naik 12px sambil memudar masuk. */
+  html[data-motion] [data-reveal] {
+    transition:
+      opacity 800ms var(--ease-fajar),
+      transform 800ms var(--ease-fajar);
+    transition-delay: calc(var(--i, 0) * 120ms);
+  }
+  html[data-motion] [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  /* Foto gerbang membesar sangat pelan: kesan diam, waktu berjalan. */
+  .gerak-pelan {
+    animation: gerak-pelan 20s var(--ease-fajar) both;
+  }
+
+  /* Tanya jawab membuka dengan tinggi yang mengalir. */
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details.faq::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 450ms var(--ease-fajar),
+      content-visibility 450ms allow-discrete;
+  }
+  details.faq[open]::details-content {
+    block-size: auto;
+  }
+
+  /* Garis jalur pembelian tergambar mengikuti scroll. */
+  @supports (animation-timeline: view()) {
+    .jalur-garis {
+      animation: jalur-y linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 55%;
+    }
+    @media (min-width: 1024px) {
+      .jalur-garis {
+        animation-name: jalur-x;
+        animation-range: cover calc(25% + var(--i, 0) * 8%) cover calc(40% + var(--i, 0) * 8%);
+      }
+    }
+  }
+}
+
+@keyframes gerak-pelan {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+@keyframes jalur-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes jalur-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }

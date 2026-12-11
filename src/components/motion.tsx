@@ -1,0 +1,68 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
+
+/**
+ * Mengatur tiga perilaku yang bergantung pada posisi scroll:
+ * 1. bagian bertanda [data-reveal] muncul perlahan saat masuk layar (sekali saja),
+ * 2. header mendapat garis dan bayangan halus setelah halaman di-scroll,
+ * 3. tombol bawah di HP baru muncul setelah tombol di bagian pembuka terlewati.
+ * Dijalankan ulang setiap pindah halaman.
+ */
+export function Motion() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const cleanups: (() => void)[] = [];
+
+    // 1. Muncul perlahan
+    if (document.documentElement.dataset.motion) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              (e.target as HTMLElement).dataset.revealed = "1";
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { rootMargin: "0px 0px -8% 0px" },
+      );
+      document.querySelectorAll("[data-reveal]:not([data-revealed])").forEach((el) => io.observe(el));
+      cleanups.push(() => io.disconnect());
+    }
+
+    // 2. Header
+    const header = document.querySelector<HTMLElement>("[data-header]");
+    if (header) {
+      const onScroll = () => header.toggleAttribute("data-scrolled", window.scrollY > 8);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      cleanups.push(() => window.removeEventListener("scroll", onScroll));
+    }
+
+    // 3. Tombol bawah di HP
+    const bar = document.querySelector<HTMLElement>("[data-bar]");
+    const heroCta = document.querySelector("[data-hero-cta]");
+    const setBar = (shown: boolean) => {
+      if (!bar) return;
+      bar.toggleAttribute("data-shown", shown);
+      bar.inert = !shown;
+    };
+    if (bar && heroCta && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(([e]) => {
+        // Muncul hanya bila tombol pembuka sudah lewat ke atas layar.
+        setBar(!e.isIntersecting && e.boundingClientRect.top < 0);
+      });
+      io.observe(heroCta);
+      cleanups.push(() => io.disconnect());
+    } else {
+      setBar(true);
+    }
+
+    return () => cleanups.forEach((fn) => fn());
+  }, [pathname]);
+
+  return null;
+}

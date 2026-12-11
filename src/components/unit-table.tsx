@@ -1,8 +1,8 @@
 import { gardens, unitTypes, type GardenSlug } from "@/content/site";
 import { V } from "./ui";
 
-const th = "px-[18px] py-3.5 text-left font-bold";
-const td = "border-b border-[#ede3d2] px-[18px] py-3.5 align-top";
+const th = "px-4 py-3 text-left font-bold md:px-6";
+const td = "border-b border-[#ede3d2] px-4 py-3 align-top md:px-6";
 
 /** Tabel Taman × Tipe. Kalau `only` diisi, hanya kolom taman itu yang tampil. */
 export function UnitTable({ only }: { only?: GardenSlug }) {
@@ -10,9 +10,9 @@ export function UnitTable({ only }: { only?: GardenSlug }) {
   const rows = unitTypes.filter((u) => cols.some((g) => u.sizes[g.slug]));
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-line bg-paper">
+    <div className="overflow-x-auto rounded-card border border-line bg-paper">
       <table
-        className={`w-full border-separate border-spacing-0 overflow-clip text-[15px] ${only ? "" : "min-w-[680px]"}`}
+        className={`w-full border-separate border-spacing-0 overflow-clip text-body ${only ? "" : "min-w-[680px]"}`}
       >
         <caption className="sr-only">Luas, kapasitas, dan harga mulai setiap tipe kavling</caption>
         <thead>
@@ -47,10 +47,10 @@ export function UnitTable({ only }: { only?: GardenSlug }) {
             </tr>
           ))}
           <tr className="bg-[#f6efe2]">
-            <th scope="row" className="px-[18px] py-3.5 text-left text-brown">Harga mulai</th>
-            <td className="px-[18px] py-3.5" />
+            <th scope="row" className="px-4 py-3 text-left text-brown md:px-6">Harga mulai</th>
+            <td className="px-4 py-3 md:px-6" />
             {cols.map((g) => (
-              <td key={g.slug} className="px-[18px] py-3.5">
+              <td key={g.slug} className="px-4 py-3 md:px-6">
                 <V v={g.priceFrom} />
               </td>
             ))}

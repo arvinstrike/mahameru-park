@@ -28,10 +28,10 @@ export const site = {
   officialLabel: "mahamerupark.id",
   launch: "15 Desember 2026",
   address: {
-    street: "Jl. Jalur Puncak 2 km 5",
+    street: "Jl. Jalur Puncak 2 km 5",
     locality: "Hambalang, Sentul",
     region: "Jawa Barat",
-    full: "Jl. Jalur Puncak 2 km 5, Hambalang, Sentul, Jawa Barat",
+    full: "Jl. Jalur Puncak 2 km 5, Hambalang, Sentul, Jawa Barat",
   },
   mapsUrl: "https://maps.app.goo.gl/HLatJro6AoC5uVWd7",
 
@@ -73,7 +73,7 @@ export const site = {
     {
       from: "Jakarta",
       detail: [
-        "Tol Jagorawi, keluar di exit Sirkuit Sentul (KM 32), lalu ikuti Jalur Puncak 2 sekitar 5 km · ",
+        "Tol Jagorawi, keluar di exit Sirkuit Sentul (KM 32), lalu ikuti Jalur Puncak 2 sekitar 5 km · ",
         todo("P11", "Waktu tempuh"),
       ] as Rich,
     },
@@ -124,7 +124,7 @@ export const gardens: Garden[] = [
     audience: ["Untuk ", todo("P7", "Siapa")],
     description: "Taman terbuka dengan patung malaikat sebagai titik pusatnya.",
     detail:
-      "Tersedia Single Burial berukuran 1,1 × 2,6 m (2,9 m²) dan Semi Private seluas 12,8–14,6 m² untuk hingga dua orang. Batu nisan dipasang rata dengan tanah.",
+      "Tersedia Single Burial berukuran 1,1 × 2,6 m (2,9 m²) dan Semi Private seluas 12,8–14,6 m² untuk hingga dua orang. Batu nisan dipasang rata dengan tanah.",
     image: "/images/amerta.webp",
     imageAlt: "Ilustrasi Taman Amerta Fajar dengan patung malaikat",
     plan: "/images/denah-amerta-fajar.webp",
@@ -139,7 +139,7 @@ export const gardens: Garden[] = [
     description:
       "Seluruh kavling menghadap kiblat, dilengkapi musala di dalam taman.",
     detail:
-      "Tersedia Single Burial seluas 3,9 m² dengan gundukan tanah dan Semi Private seluas 12,8–14,6 m². Seluruh kavling menghadap kiblat.",
+      "Tersedia Single Burial seluas 3,9 m² dengan gundukan tanah dan Semi Private seluas 12,8–14,6 m². Seluruh kavling menghadap kiblat.",
     extra: ["Sertifikat arah kiblat: ", todo("P13", "Ada?")],
     image: "/images/luhur.webp",
     imageAlt: "Ilustrasi Taman Luhur Mulia dengan paviliun putih",
@@ -154,7 +154,7 @@ export const gardens: Garden[] = [
     audience: ["Untuk ", todo("P7", "Siapa")],
     description: "Ditata di tepi danau, dilengkapi paviliun bergaya Tionghoa.",
     detail:
-      "Tersedia Single Burial berukuran 1,5 × 2,6 m (3,9 m²), Single Burial Special seluas 3,9 m², dan Semi Private seluas 12,8–14,6 m² dengan tanaman pembatas di bagian belakang.",
+      "Tersedia Single Burial berukuran 1,5 × 2,6 m (3,9 m²), Single Burial Special seluas 3,9 m², dan Semi Private seluas 12,8–14,6 m² dengan tanaman pembatas di bagian belakang.",
     image: "/images/pusaka.webp",
     imageAlt: "Ilustrasi Taman Pusaka Utama dengan paviliun dan danau",
     plan: "/images/denah-pusaka-utama.webp",
@@ -174,24 +174,24 @@ export const unitTypes: UnitType[] = [
     name: "Single Burial",
     capacity: "1 orang",
     sizes: {
-      "amerta-fajar": "2,9 m²",
-      "luhur-mulia": "3,9 m²",
-      "pusaka-utama": "3,9 m²",
+      "amerta-fajar": "2,9 m²",
+      "luhur-mulia": "3,9 m²",
+      "pusaka-utama": "3,9 m²",
     },
   },
   {
     name: "Single Burial Special",
     nameNote: todo("P7", "Bedanya apa"),
     capacity: "1 orang",
-    sizes: { "pusaka-utama": "3,9 m²" },
+    sizes: { "pusaka-utama": "3,9 m²" },
   },
   {
     name: "Semi Private",
     capacity: "Hingga 2 orang",
     sizes: {
-      "amerta-fajar": "12,8–14,6 m²",
-      "luhur-mulia": "12,8–14,6 m²",
-      "pusaka-utama": "12,8–14,6 m²",
+      "amerta-fajar": "12,8–14,6 m²",
+      "luhur-mulia": "12,8–14,6 m²",
+      "pusaka-utama": "12,8–14,6 m²",
     },
   },
 ];
