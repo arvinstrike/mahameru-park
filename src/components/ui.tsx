@@ -33,7 +33,7 @@ export function Container({
   className?: string;
 }) {
   return (
-    <div className={`mx-auto w-full max-w-[1200px] px-6 md:px-8 lg:px-12 ${className}`}>
+    <div className={`mx-auto w-full max-w-[1280px] px-6 md:px-8 lg:px-16 ${className}`}>
       {children}
     </div>
   );
@@ -46,7 +46,28 @@ export function Container({
 export const grid = "grid grid-cols-1 gap-x-6 gap-y-8 lg:grid-cols-12";
 
 /** Jarak antarbagian yang sama di seluruh situs: 64px di HP, 96px di desktop. */
-export const section = "pt-16 md:pt-24";
+export const section = "py-24 md:py-40";
+
+/** Label kecil berhuruf kapital di atas judul bagian. */
+export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <p className={`m-0 text-cap tracking-[0.16em] text-sand uppercase ${className}`}>{children}</p>;
+}
+
+/**
+ * Judul bagian sinematik: serif besar, Title Case sesuai PUEBI
+ * (setiap kata berhuruf kapital kecuali kata tugas seperti di, dan, yang).
+ */
+export function Title({
+  children,
+  as: Tag = "h2",
+  className = "",
+}: {
+  children: ReactNode;
+  as?: "h1" | "h2" | "h3";
+  className?: string;
+}) {
+  return <Tag className={`m-0 font-serif text-title font-medium text-sand-soft ${className}`}>{children}</Tag>;
+}
 
 export function SectionTitle({
   children,
@@ -69,7 +90,7 @@ export function SectionTitle({
 type ButtonProps = {
   href: string;
   children: ReactNode;
-  variant?: "solid" | "outline" | "sand" | "outline-light";
+  variant?: "solid" | "outline" | "sand" | "outline-light" | "line";
   className?: string;
   external?: boolean;
 };
@@ -84,8 +105,9 @@ export function Button({
   const styles = {
     solid: "bg-brown text-paper hover:bg-brown-deep",
     outline: "border-[1.5px] border-brown text-brown hover:bg-brown hover:text-paper",
-    sand: "bg-sand text-brown hover:bg-[#f1dfba]",
-    "outline-light": "border-[1.5px] border-sand text-sand-soft hover:bg-sand hover:text-brown",
+    sand: "bg-sand text-night hover:bg-[#f1dfba]",
+    "outline-light": "border border-sand-soft/50 text-sand-soft hover:bg-sand-soft hover:text-night",
+    line: "!px-0 text-sand-soft underline underline-offset-[6px] hover:text-sand",
   }[variant];
   return (
     <a
