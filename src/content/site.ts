@@ -1,0 +1,254 @@
+/**
+ * Semua isi website ada di file ini.
+ *
+ * Data yang belum diketahui ditulis dengan `todo("P1", "Label")`. Di website,
+ * nilai seperti ini tampil sebagai kotak kuning bernomor, sama seperti di
+ * mockup. Begitu jawabannya ada, ganti `todo(...)` dengan teks biasa.
+ *
+ * Cek data yang masih kosong:  npm run cek-data
+ */
+
+export type Todo = { todo: string; label: string };
+export type Val = string | Todo;
+/** Teks yang boleh berisi campuran kalimat biasa dan data yang belum diisi. */
+export type Rich = Val | Val[];
+
+export const todo = (id: string, label: string): Todo => ({ todo: id, label });
+export const isTodo = (v: unknown): v is Todo =>
+  typeof v === "object" && v !== null && "todo" in v;
+export const hasTodo = (r: Rich): boolean =>
+  Array.isArray(r) ? r.some(isTodo) : isTodo(r);
+export const plain = (r: Rich): string =>
+  (Array.isArray(r) ? r : [r]).map((p) => (isTodo(p) ? "" : p)).join("");
+
+export const site = {
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://mahamerupark.com",
+  name: "Mahameru Memorial Park",
+  officialUrl: "https://www.mahamerupark.id",
+  officialLabel: "mahamerupark.id",
+  launch: "15 Desember 2026",
+  address: {
+    street: "Jl. Jalur Puncak 2 km 5",
+    locality: "Hambalang, Sentul",
+    region: "Jawa Barat",
+    full: "Jl. Jalur Puncak 2 km 5, Hambalang, Sentul, Jawa Barat",
+  },
+  mapsUrl: "https://maps.app.goo.gl/HLatJro6AoC5uVWd7",
+
+  henry: {
+    name: "Henry Haryono",
+    role: "Family Service Counselor",
+    brand: "Rumah Mewah Abadi",
+    whatsapp: "6285103200881",
+    phoneDisplay: "0851 0320 0881",
+    instagram: "https://www.instagram.com/rumahmewahabadi",
+    tiktok: "https://www.tiktok.com/@rumahmewahabadi",
+    /** Isi path foto, misalnya "/images/henry.webp". null = kotak foto kosong. */
+    photo: null as string | null,
+    since: todo("P10", "Tahun bergabung") as Val,
+    replyTime: todo("P10", "Jam balas") as Val,
+    greeting: todo("P10", "Sapaan 2–3 kalimat dari Henry") as Val,
+  },
+
+  developer: todo("P3", "Nama PT") as Val,
+  legal: todo("P4", "Izin & dokumen pembeli") as Val,
+  priceFrom: todo("P1", "Harga") as Val,
+  installment: {
+    dp: todo("P2", "DP") as Val,
+    tenor: todo("P2", "Tenor & bunga") as Val,
+  },
+  package: {
+    included: todo("P5", "Isi paket") as Val,
+    excluded: todo("P5", "Di luar paket") as Val,
+  },
+  readyFrom: todo("P6", "Sejak kapan") as Val,
+  buildingFunction: todo("P8", "Fungsi gedung") as Val,
+  visit: {
+    schedule: todo("P9", "Hari & jam") as Val,
+    meetingPoint: todo("P9", "Titik temu") as Val,
+  },
+  adjacentUnits: todo("P12", "Benar?") as Val,
+
+  routes: [
+    {
+      from: "Jakarta",
+      detail: [
+        "Tol Jagorawi, keluar di exit Sirkuit Sentul (KM 32), lalu Jalur Puncak 2 sekitar 5 km · ",
+        todo("P11", "Waktu tempuh"),
+      ] as Rich,
+    },
+    { from: "Bogor", detail: todo("P11", "Rute & waktu") as Rich },
+    { from: "Bandung", detail: todo("P11", "Rute & waktu") as Rich },
+  ],
+
+  progress: [
+    {
+      image: "/images/gedung.webp",
+      alt: "Ilustrasi rencana gedung utama Mahameru Memorial Park",
+      title: "Rencana",
+      caption: "Ilustrasi gedung utama",
+    },
+    {
+      image: "/images/progres-gedung.webp",
+      alt: "Foto pembangunan gedung utama Mahameru, Desember 2026",
+      title: "Desember 2026",
+      caption: "Struktur gedung utama mulai naik",
+    },
+  ],
+};
+
+export type GardenSlug = "amerta-fajar" | "luhur-mulia" | "pusaka-utama";
+
+export type Garden = {
+  slug: GardenSlug;
+  name: string;
+  label: string;
+  tone: { bg: string; fg: string };
+  audience: Rich;
+  description: string;
+  detail: Rich;
+  /** Info tambahan yang hanya tampil di halaman taman. */
+  extra?: Rich;
+  image: string;
+  imageAlt: string;
+  plan: string;
+  priceFrom: Val;
+};
+
+export const gardens: Garden[] = [
+  {
+    slug: "amerta-fajar",
+    name: "Taman Amerta Fajar",
+    label: "Universal",
+    tone: { bg: "#E3ECF3", fg: "#284A64" },
+    audience: ["Untuk ", todo("P7", "Siapa")],
+    description: "Taman terbuka dengan patung malaikat sebagai titik tengahnya.",
+    detail:
+      "Single Burial berukuran 1,1 × 2,6 m (2,9 m²) dan Semi Private 12,8–14,6 m² untuk maksimal dua orang. Batu nisan diletakkan rata dengan tanah.",
+    image: "/images/amerta.webp",
+    imageAlt: "Ilustrasi Taman Amerta Fajar dengan patung malaikat",
+    plan: "/images/denah-amerta-fajar.webp",
+    priceFrom: todo("P1", "Harga"),
+  },
+  {
+    slug: "luhur-mulia",
+    name: "Taman Luhur Mulia",
+    label: "Muslim",
+    tone: { bg: "#E1EEE6", fg: "#24503B" },
+    audience: "Untuk keluarga Muslim",
+    description:
+      "Seluruh unit menghadap kiblat, dengan musala di dalam taman.",
+    detail:
+      "Single Burial 3,9 m² dengan gundukan tanah dan Semi Private 12,8–14,6 m². Semua unit menghadap kiblat.",
+    extra: ["Sertifikat arah kiblat: ", todo("P13", "Ada?")],
+    image: "/images/luhur.webp",
+    imageAlt: "Ilustrasi Taman Luhur Mulia dengan paviliun putih",
+    plan: "/images/denah-luhur-mulia.webp",
+    priceFrom: todo("P1", "Harga"),
+  },
+  {
+    slug: "pusaka-utama",
+    name: "Taman Pusaka Utama",
+    label: "Chinese",
+    tone: { bg: "#F5E3DF", fg: "#7E2C24" },
+    audience: ["Untuk ", todo("P7", "Siapa")],
+    description: "Ditata di tepi danau dengan paviliun bergaya Tionghoa.",
+    detail:
+      "Single Burial 1,5 × 2,6 m (3,9 m²), Single Burial Special 3,9 m², dan Semi Private 12,8–14,6 m² dengan tanaman di bagian belakang.",
+    image: "/images/pusaka.webp",
+    imageAlt: "Ilustrasi Taman Pusaka Utama dengan paviliun dan danau",
+    plan: "/images/denah-pusaka-utama.webp",
+    priceFrom: todo("P1", "Harga"),
+  },
+];
+
+export type UnitType = {
+  name: string;
+  nameNote?: Val;
+  capacity: string;
+  sizes: Partial<Record<GardenSlug, string>>;
+};
+
+export const unitTypes: UnitType[] = [
+  {
+    name: "Single Burial",
+    capacity: "1 orang",
+    sizes: {
+      "amerta-fajar": "2,9 m²",
+      "luhur-mulia": "3,9 m²",
+      "pusaka-utama": "3,9 m²",
+    },
+  },
+  {
+    name: "Single Burial Special",
+    nameNote: todo("P7", "Bedanya apa"),
+    capacity: "1 orang",
+    sizes: { "pusaka-utama": "3,9 m²" },
+  },
+  {
+    name: "Semi Private",
+    capacity: "Maks. 2 orang",
+    sizes: {
+      "amerta-fajar": "12,8–14,6 m²",
+      "luhur-mulia": "12,8–14,6 m²",
+      "pusaka-utama": "12,8–14,6 m²",
+    },
+  },
+];
+
+export const faqs: { q: string; a: Rich }[] = [
+  {
+    q: "Di mana lokasi Mahameru Memorial Park?",
+    a: `${site.address.full}. Dari Jakarta lewat Tol Jagorawi, keluar di exit Sirkuit Sentul (KM 32).`,
+  },
+  {
+    q: "Apakah ada biaya perawatan tahunan?",
+    a: "Tidak. Sekali beli untuk selamanya, tanpa biaya perawatan setelah pembelian.",
+  },
+  {
+    q: "Berapa harga kavling makam di Mahameru?",
+    a: [
+      "Mulai ",
+      todo("P1", "Harga"),
+      ", tergantung tipe dan taman. Price list lengkap bisa diminta lewat WhatsApp.",
+    ],
+  },
+  {
+    q: "Apakah bisa dicicil?",
+    a: [
+      "Bisa untuk pembelian jauh hari: ",
+      todo("P2", "DP, tenor, bunga"),
+      ". Pembelian saat dibutuhkan harus tunai dan lunas.",
+    ],
+  },
+  {
+    q: "Taman mana yang sesuai untuk keluarga saya?",
+    a: todo("P7", "Siapa yang dituju tiap taman"),
+  },
+  {
+    q: "Apakah sudah bisa dipakai untuk pemakaman sekarang?",
+    a: todo("P6", "Sejak kapan"),
+  },
+  {
+    q: "Dokumen apa yang saya terima setelah membeli?",
+    a: todo("P4", "Izin & dokumen pembeli"),
+  },
+  {
+    q: "Apakah kavling bisa dialihkan ke ahli waris?",
+    a: todo("P12", "Ahli waris & unit berdampingan"),
+  },
+];
+
+/** Tautan WhatsApp ke Henry dengan pesan pembuka yang sudah terisi. */
+export function waLink(message: string): string {
+  return `https://wa.me/${site.henry.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
+export const waMessages = {
+  umum: "Halo Pak Henry, saya ingin tanya tentang Mahameru Memorial Park.",
+  harga: "Halo Pak Henry, boleh minta price list Mahameru Memorial Park?",
+  cicil: "Halo Pak Henry, saya ingin hitung cicilan kavling di Mahameru Memorial Park.",
+  darurat: "Halo Pak Henry, keluarga saya membutuhkan kavling makam dalam waktu dekat.",
+  taman: (name: string) =>
+    `Halo Pak Henry, saya tertarik dengan ${name} di Mahameru Memorial Park. Boleh minta info harga dan unit yang tersedia?`,
+};

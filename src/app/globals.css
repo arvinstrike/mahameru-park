@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: #faf6ee;
+  --color-paper: #fffdf8;
+  --color-cream: #f1eadc;
+  --color-line: #e8ddcb;
+  --color-ink: #3b2e25;
+  --color-muted: #5e4e40;
+  --color-brown: #3d1f0a;
+  --color-brown-deep: #2a1607;
+  --color-gold: #7a5a22;
+  --color-sand: #e9d3a6;
+  --color-sand-soft: #f4ecdd;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ruang untuk tombol WhatsApp yang menempel di bawah layar HP */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 76px;
+  }
+}
+
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
