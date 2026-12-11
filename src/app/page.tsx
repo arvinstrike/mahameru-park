@@ -59,21 +59,22 @@ export default function Home() {
       <Container className="flex flex-wrap items-center gap-8 pb-8 pt-8 md:gap-14 md:pb-10 md:pt-16">
         <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-[18px]">
           <span className="text-[13px] font-bold uppercase tracking-[0.1em] text-gold">
-            Hambalang, Sentul · Launching {site.launch}
+            Hambalang, Sentul · Diluncurkan {site.launch}
           </span>
           <h1 className="font-serif text-[38px] font-semibold leading-[1.05] text-brown md:text-[56px] lg:text-[60px]">
-            {site.name}, kavling makam di perbukitan Sentul
+            {site.name}
+            <span className="mt-2 block text-[0.5em] leading-[1.2]">Taman pemakaman di perbukitan Sentul</span>
           </h1>
           <p className="max-w-[520px] text-base md:text-lg">
-            Tiga taman dengan penataan sesuai kebutuhan keluarga. Sekali beli untuk selamanya, tanpa
-            biaya perawatan, dan bisa dicicil kalau dipesan dari sekarang.
+            Tiga taman yang tertata rapi di perbukitan Hambalang. Cukup sekali bayar, tanpa biaya
+            perawatan, dan dapat dicicil bila dipesan lebih awal.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button href={waLink(waMessages.harga)} external>
-              <ChatIcon /> Minta price list via WhatsApp
+              <ChatIcon /> Minta daftar harga
             </Button>
             <Button href="#kunjungan" variant="outline">
-              Jadwalkan kunjungan
+              Atur jadwal kunjungan
             </Button>
           </div>
           <div className="flex items-center gap-3 pt-1.5">
@@ -87,7 +88,7 @@ export default function Home() {
             <p className="m-0 text-sm leading-snug text-muted">
               <strong className="text-brown">{site.henry.name}</strong>, {site.henry.role} Mahameru
               <br />
-              Biasanya membalas <V v={site.henry.replyTime} />
+              Biasanya membalas dalam <V v={site.henry.replyTime} />
             </p>
           </div>
         </div>
@@ -111,9 +112,9 @@ export default function Home() {
           <li className="flex items-start gap-3">
             {check}
             <span>
-              <strong className="text-brown">Sekali bayar, selamanya</strong>
+              <strong className="text-brown">Sekali bayar</strong>
               <br />
-              Tanpa biaya perawatan tahunan
+              Tanpa iuran perawatan tahunan
             </span>
           </li>
           <li className="flex items-start gap-3">
@@ -147,25 +148,25 @@ export default function Home() {
       <Container className="pt-8 md:pt-10">
         <div className="flex flex-wrap gap-x-12 gap-y-5 rounded-[20px] bg-brown p-6 text-sand-soft md:p-11">
           <h2 className="flex-[1_1_200px] font-serif text-[30px] font-semibold leading-[1.1] text-sand md:text-[40px]">
-            Ringkasnya
+            Sekilas Mahameru
           </h2>
           <dl className="m-0 grid flex-[3_1_520px] grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-9 gap-y-4 text-[15px]">
             <div>
               <dt className="font-bold text-sand">Lokasi</dt>
-              <dd className="m-0">{site.address.street}, {site.address.locality}. Keluar Tol Jagorawi di exit Sirkuit Sentul.</dd>
+              <dd className="m-0">{site.address.street}, {site.address.locality}. Dari Tol Jagorawi, keluar di exit Sirkuit Sentul.</dd>
             </div>
             <div>
               <dt className="font-bold text-sand">Taman</dt>
               <dd className="m-0">{gardens.map((g) => `${g.name.replace("Taman ", "")} (${g.label})`).join(", ")}.</dd>
             </div>
             <div>
-              <dt className="font-bold text-sand">Tipe</dt>
-              <dd className="m-0">Single Burial untuk 1 orang, Semi Private untuk maksimal 2 orang.</dd>
+              <dt className="font-bold text-sand">Tipe kavling</dt>
+              <dd className="m-0">Single Burial untuk 1 orang dan Semi Private untuk hingga 2 orang.</dd>
             </div>
             <div>
               <dt className="font-bold text-sand">Biaya</dt>
               <dd className="m-0">
-                Sekali bayar tanpa biaya perawatan. Harga mulai <V v={site.priceFrom} />
+                Sekali bayar, tanpa biaya perawatan. Harga mulai <V v={site.priceFrom} />
               </dd>
             </div>
           </dl>
@@ -175,8 +176,8 @@ export default function Home() {
       {/* TAMAN & TIPE */}
       <Container className="flex scroll-mt-24 flex-col gap-7 pt-14 md:pt-[88px]">
         <div id="taman" className="flex max-w-[660px] scroll-mt-24 flex-col gap-2.5">
-          <SectionTitle>Tiga taman, tiga suasana</SectionTitle>
-          <p className="m-0">Semua batu nisan diletakkan rata dengan tanah, jadi taman tetap lapang dan rapi.</p>
+          <SectionTitle>Tiga taman dalam satu kawasan</SectionTitle>
+          <p className="m-0">Seluruh batu nisan dipasang rata dengan tanah sehingga taman tetap lapang, rapi, dan mudah dirawat.</p>
         </div>
         <div className="flex flex-wrap gap-5">
           {gardens.map((g) => (
@@ -191,7 +192,7 @@ export default function Home() {
                   <V v={g.audience} />. {g.description}
                 </p>
                 <Link href={`/taman/${g.slug}/`} className="self-start py-2.5 text-[15px] font-bold text-gold">
-                  Lihat denah &amp; detail taman →
+                  Lihat denah dan detail →
                 </Link>
               </div>
             </article>
@@ -199,33 +200,34 @@ export default function Home() {
         </div>
 
         <div className="flex flex-col gap-3 pt-3">
-          <h3 className="font-serif text-[26px] font-semibold text-brown md:text-[34px]">Tipe kavling dan ukurannya</h3>
+          <h3 className="font-serif text-[26px] font-semibold text-brown md:text-[34px]">Tipe dan luas kavling</h3>
           <UnitTable />
           <p className="m-0 text-[13px] text-muted">
-            Semi Private dibatasi tembok atau tanaman di kiri, kanan, dan belakang. Ukuran dan harga dapat
+            Semi Private dibatasi tembok atau tanaman di sisi kiri, kanan, dan belakang. Luas dan harga dapat
             berubah sesuai ketentuan pengembang.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-10 gap-y-5 rounded-[18px] bg-cream p-5 md:p-8">
           <div className="min-w-0 flex-[1_1_260px]">
-            <h3 className="mb-1.5 font-serif text-[30px] font-semibold leading-tight text-brown">Sekali beli, untuk selamanya</h3>
-            <p className="m-0 text-[15px]">Tidak ada biaya perawatan tahunan setelah pembelian.</p>
+            <h3 className="mb-1.5 font-serif text-[30px] font-semibold leading-tight text-brown">Sekali bayar, untuk selamanya</h3>
+            <p className="m-0 text-[15px]">Setelah pembelian, tidak ada iuran perawatan tahunan.</p>
           </div>
           <div className="flex min-w-0 flex-[2_1_380px] flex-col gap-2 text-[15px]">
             <span><strong className="text-brown">Sudah termasuk:</strong> <V v={site.package.included} /></span>
             <span><strong className="text-brown">Belum termasuk:</strong> <V v={site.package.excluded} /></span>
           </div>
-          <Button href={waLink(waMessages.harga)} external>Minta price list</Button>
+          <Button href={waLink(waMessages.harga)} external>Minta daftar harga</Button>
         </div>
       </Container>
 
       {/* PROGRES */}
       <Container className="flex flex-col gap-7 pt-14 md:pt-[88px]">
         <div id="progres" className="flex max-w-[660px] scroll-mt-24 flex-col gap-2.5">
-          <SectionTitle>Rencana dan progres di lokasi</SectionTitle>
+          <SectionTitle>Rencana dan progres pembangunan</SectionTitle>
           <p className="m-0">
-            Foto asli diperbarui setiap bulan. Gedung utama akan berfungsi sebagai <V v={site.buildingFunction} />
+            Foto diambil langsung di lokasi dan diperbarui setiap bulan. Gedung utama nantinya berfungsi
+            sebagai <V v={site.buildingFunction} />
           </p>
         </div>
         <div className="flex flex-wrap gap-5">
@@ -239,40 +241,40 @@ export default function Home() {
           ))}
         </div>
         <p className="m-0 text-[15px]">
-          Siap dipakai untuk pemakaman: <V v={site.readyFrom} />
+          Mulai dapat digunakan: <V v={site.readyFrom} />
         </p>
       </Container>
 
       {/* CARA BELI */}
       <Container className="flex flex-col gap-7 pt-14 md:pt-[88px]">
         <div id="cara-beli" className="scroll-mt-24">
-          <SectionTitle>Beli sekarang atau saat dibutuhkan?</SectionTitle>
+          <SectionTitle>Membeli lebih awal atau saat dibutuhkan</SectionTitle>
         </div>
         <div className="flex flex-wrap gap-5">
           <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-3.5 rounded-[18px] border-2 border-brown bg-paper p-6 md:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="font-serif text-[30px] font-semibold text-brown">Beli jauh hari</h3>
-              <span className="rounded-full bg-brown px-3 py-1 text-[13px] font-bold text-sand-soft">Lebih hemat</span>
+              <h3 className="font-serif text-[30px] font-semibold text-brown">Pembelian lebih awal</h3>
+              <span className="rounded-full bg-brown px-3 py-1 text-[13px] font-bold text-sand-soft">Harga lebih ringan</span>
             </div>
             <ul className="m-0 flex list-disc flex-col gap-2 pl-5">
-              <li>Harga khusus pembelian awal</li>
+              <li>Harga khusus untuk pembelian lebih awal</li>
               <li>
-                Bisa dicicil: DP <V v={site.installment.dp} />, tenor <V v={site.installment.tenor} />
+                Dapat dicicil: uang muka <V v={site.installment.dp} />, tenor <V v={site.installment.tenor} />
               </li>
               <li>
-                Keluarga bisa memilih unit berdampingan <V v={site.adjacentUnits} />
+                Keluarga dapat memilih kavling yang berdampingan <V v={site.adjacentUnits} />
               </li>
-              <li>Tidak perlu mengurus pembelian di saat berduka</li>
+              <li>Keluarga tidak perlu mengurusnya saat sedang berduka</li>
             </ul>
             <Button href={waLink(waMessages.cicil)} className="self-start" external>
-              Hitung cicilan dengan Henry
+              Minta simulasi cicilan
             </Button>
           </div>
           <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-3.5 rounded-[18px] bg-cream p-6 md:p-7">
-            <h3 className="font-serif text-[30px] font-semibold text-brown">Saat dibutuhkan</h3>
+            <h3 className="font-serif text-[30px] font-semibold text-brown">Pembelian saat dibutuhkan</h3>
             <ul className="m-0 flex list-disc flex-col gap-2 pl-5">
-              <li>Pembayaran tunai dan harus lunas</li>
-              <li>Harga lebih tinggi dari pembelian jauh hari</li>
+              <li>Pembayaran tunai dan lunas</li>
+              <li>Harga lebih tinggi dibanding pembelian lebih awal</li>
               <li>
                 Tersedia mulai <V v={site.readyFrom} />
               </li>
@@ -306,7 +308,7 @@ export default function Home() {
         </div>
         <VisitForm>
           <p className="m-0 text-[15px]">
-            Jadwal: <V v={site.visit.schedule} /> · Titik temu: <V v={site.visit.meetingPoint} />
+            Jadwal kunjungan: <V v={site.visit.schedule} /> · Titik temu: <V v={site.visit.meetingPoint} />
           </p>
         </VisitForm>
       </Container>
@@ -322,7 +324,7 @@ export default function Home() {
             </div>
           )}
           <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-3">
-            <SectionTitle>Kenalan dengan Henry</SectionTitle>
+            <SectionTitle>Konsultasi bersama Henry</SectionTitle>
             <p className="m-0"><V v={site.henry.greeting} /></p>
             <p className="m-0 text-[15px] text-muted">
               {site.henry.role} Mahameru sejak <V v={site.henry.since} />
@@ -340,7 +342,7 @@ export default function Home() {
       {/* TANYA JAWAB */}
       <div className="mx-auto flex max-w-[860px] flex-col gap-5 px-5 pt-14 md:px-10 md:pt-[88px]">
         <div id="tanya-jawab" className="scroll-mt-24">
-          <SectionTitle>Tanya jawab</SectionTitle>
+          <SectionTitle>Pertanyaan yang sering diajukan</SectionTitle>
         </div>
         <div className="flex flex-col border-t border-[#e0d3be]">
           {faqs.map((f) => (
@@ -360,13 +362,13 @@ export default function Home() {
         <div className="flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-brown p-7 md:p-13">
           <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-2">
             <h2 className="font-serif text-[30px] font-semibold leading-tight text-sand-soft md:text-[40px]">
-              Masih ada yang ingin ditanyakan?
+              Ada yang ingin ditanyakan?
             </h2>
-            <p className="m-0 text-[#e4d6bf]">Tanya dulu saja, tidak ada kewajiban untuk membeli.</p>
+            <p className="m-0 text-[#e4d6bf]">Silakan bertanya lebih dulu, tanpa kewajiban membeli.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button href={waLink(waMessages.umum)} variant="sand" external>Chat Henry di WhatsApp</Button>
-            <Button href="#kunjungan" variant="outline-light">Jadwalkan kunjungan</Button>
+            <Button href={waLink(waMessages.umum)} variant="sand" external>Tanya melalui WhatsApp</Button>
+            <Button href="#kunjungan" variant="outline-light">Atur jadwal kunjungan</Button>
           </div>
         </div>
       </Container>

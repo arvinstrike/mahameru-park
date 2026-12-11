@@ -26,7 +26,7 @@ const jakarta = localFont({
 });
 
 const description =
-  "Kavling makam di perbukitan Hambalang, Sentul. Tiga taman: Amerta Fajar (Universal), Luhur Mulia (Muslim), dan Pusaka Utama (Chinese). Sekali bayar tanpa biaya perawatan, bisa dicicil.";
+  "Taman pemakaman di perbukitan Hambalang, Sentul, dengan tiga taman: Amerta Fajar (Universal), Luhur Mulia (Muslim), dan Pusaka Utama (Tionghoa). Sekali bayar tanpa biaya perawatan, dapat dicicil.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
