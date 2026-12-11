@@ -50,7 +50,7 @@ export function VisitForm({ children }: { children?: React.ReactNode }) {
       className="flex min-w-0 flex-[1_1_380px] flex-col gap-3.5 rounded-[20px] border border-line bg-paper p-6 md:p-8"
     >
       <h3 className="font-serif text-[30px] font-semibold leading-tight text-brown">
-        Jadwalkan kunjungan
+        Atur jadwal kunjungan
       </h3>
       {children}
       <label className="flex flex-col gap-1.5 text-sm font-semibold">
@@ -69,8 +69,8 @@ export function VisitForm({ children }: { children?: React.ReactNode }) {
       </div>
       <label className="flex flex-col gap-1.5 text-sm font-semibold">
         Taman yang diminati
-        <select name="taman" className={field} defaultValue="Belum tahu, ingin lihat semua">
-          <option>Belum tahu, ingin lihat semua</option>
+        <select name="taman" className={field} defaultValue="Belum tahu, ingin melihat semuanya">
+          <option>Belum tahu, ingin melihat semuanya</option>
           {gardens.map((g) => (
             <option key={g.slug}>
               {g.name} ({g.label})
@@ -87,10 +87,10 @@ export function VisitForm({ children }: { children?: React.ReactNode }) {
         type="submit"
         className="min-h-12 cursor-pointer rounded-full bg-brown px-6 py-3.5 font-bold text-paper hover:bg-brown-deep"
       >
-        Kirim lewat WhatsApp
+        Kirim melalui WhatsApp
       </button>
       <p className="m-0 text-[13px] text-muted">
-        Data tidak disimpan di situs ini. Tombol di atas membuka WhatsApp Henry dengan pesan yang sudah terisi.
+        Data Anda tidak disimpan di situs ini. Tombol di atas membuka WhatsApp Henry dengan pesan yang sudah terisi.
       </p>
     </form>
   );

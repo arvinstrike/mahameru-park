@@ -51,9 +51,9 @@ export default async function GardenPage({ params }: PageProps<"/taman/[slug]">)
           {g.extra && <p className="m-0 text-[15px]"><V v={g.extra} /></p>}
           <div className="flex flex-wrap gap-3">
             <Button href={waLink(waMessages.taman(g.name))} external>
-              <ChatIcon /> Tanya harga {g.name.replace("Taman ", "")}
+              <ChatIcon /> Tanyakan harga dan ketersediaan
             </Button>
-            <Button href="/#kunjungan" variant="outline">Jadwalkan kunjungan</Button>
+            <Button href="/#kunjungan" variant="outline">Atur jadwal kunjungan</Button>
           </div>
         </div>
         <figure className="relative m-0 min-w-0 flex-[1_1_460px]">
@@ -63,27 +63,27 @@ export default async function GardenPage({ params }: PageProps<"/taman/[slug]">)
       </Container>
 
       <Container className="flex flex-col gap-4 pb-6">
-        <SectionTitle>Tipe dan ukuran</SectionTitle>
+        <SectionTitle>Tipe dan luas kavling</SectionTitle>
         <UnitTable only={g.slug} />
       </Container>
 
       <Container className="flex flex-col gap-4 py-10 md:py-14">
         <SectionTitle>Denah {g.name}</SectionTitle>
         <p className="m-0 text-[15px] text-muted">
-          Ketersediaan unit berubah setiap saat. Tanyakan unit yang masih tersedia ke Henry.
+          Ketersediaan kavling dapat berubah sewaktu-waktu. Tanyakan kavling yang masih tersedia kepada Henry.
         </p>
         <a href={g.plan} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-[18px] border border-line bg-paper">
           <Image src={g.plan} alt={`Denah ${g.name}`} width={1600} height={1119} sizes="(min-width: 1200px) 1104px, 100vw" className="h-auto w-full" />
         </a>
-        <p className="m-0 text-[13px] text-muted">Ketuk gambar untuk memperbesar. Denah adalah rencana pengembang dan dapat berubah.</p>
+        <p className="m-0 text-[13px] text-muted">Buka gambar untuk melihat lebih besar. Denah merupakan rencana pengembang dan dapat berubah.</p>
       </Container>
 
       <Container className="pb-14 md:pb-[88px]">
         <div className="flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-brown p-7 md:p-12">
           <h2 className="min-w-0 flex-[1_1_380px] font-serif text-[30px] font-semibold leading-tight text-sand-soft md:text-[38px]">
-            Ingin tahu harga dan unit yang tersedia di {g.name}?
+            Ingin mengetahui harga dan kavling yang tersedia di {g.name}?
           </h2>
-          <Button href={waLink(waMessages.taman(g.name))} variant="sand" external>Chat Henry di WhatsApp</Button>
+          <Button href={waLink(waMessages.taman(g.name))} variant="sand" external>Tanya melalui WhatsApp</Button>
         </div>
       </Container>
     </>

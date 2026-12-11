@@ -4,9 +4,9 @@ import { site, waLink, waMessages } from "@/content/site";
 import { Button, ChatIcon } from "./ui";
 
 const nav = [
-  { href: "/#taman", label: "Taman & Tipe" },
+  { href: "/#taman", label: "Taman & Kavling" },
   { href: "/#progres", label: "Progres" },
-  { href: "/#cara-beli", label: "Cara Beli" },
+  { href: "/#cara-beli", label: "Cara Pembelian" },
   { href: "/#kunjungan", label: "Lokasi & Kunjungan" },
   { href: "/#tanya-jawab", label: "Tanya Jawab" },
 ];
@@ -15,8 +15,8 @@ export function SiteHeader() {
   return (
     <>
       <div className="bg-brown-deep px-4 py-2 text-center text-[13px] text-[#e4d6bf]">
-        Situs pemasaran {site.henry.name}, {site.henry.role} {site.name} · Situs
-        pengelola:{" "}
+        Situs informasi dan pemasaran oleh {site.henry.name}, {site.henry.role} {site.name} ·
+        Situs resmi pengelola:{" "}
         <a href={site.officialUrl} className="text-sand underline" rel="noopener">
           {site.officialLabel}
         </a>
@@ -34,7 +34,7 @@ export function SiteHeader() {
             />
             <span className="flex min-w-0 flex-col leading-tight">
               <span className="font-serif text-[22px] font-bold text-brown">{site.name}</span>
-              <span className="text-[13px] text-muted">bersama {site.henry.name}</span>
+              <span className="text-[13px] text-muted">Konsultasi bersama {site.henry.name}</span>
             </span>
           </Link>
 
@@ -47,7 +47,7 @@ export function SiteHeader() {
           </nav>
           <div className="hidden lg:block">
             <Button href={waLink(waMessages.umum)} className="!min-h-11 !px-5 text-[15px]" external>
-              <ChatIcon /> Chat Henry
+              <ChatIcon /> WhatsApp
             </Button>
           </div>
 
@@ -103,7 +103,7 @@ export function SiteFooter() {
           Situs ini dikelola oleh {site.henry.name} ({site.henry.brand}), {site.henry.role}{" "}
           {site.name}. Situs resmi pengelola:{" "}
           <a href={site.officialUrl} className="text-sand" rel="noopener">{site.officialLabel}</a>. Gambar
-          bertanda ilustrasi adalah rencana pengembang; informasi dan spesifikasi dapat berubah sesuai
+          bertanda ilustrasi merupakan rencana pengembang. Informasi dan spesifikasi dapat berubah sesuai
           ketentuan pengembang.
         </p>
       </div>
@@ -121,7 +121,7 @@ export function MobileActionBar() {
         rel="noopener noreferrer"
         className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-brown font-bold text-paper no-underline"
       >
-        <ChatIcon /> Chat Henry
+        <ChatIcon /> WhatsApp
       </a>
       <Link
         href="/#kunjungan"

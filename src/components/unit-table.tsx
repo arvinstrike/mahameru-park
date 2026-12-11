@@ -14,7 +14,7 @@ export function UnitTable({ only }: { only?: GardenSlug }) {
       <table
         className={`w-full border-separate border-spacing-0 overflow-clip text-[15px] ${only ? "" : "min-w-[680px]"}`}
       >
-        <caption className="sr-only">Ukuran, kapasitas, dan harga mulai tiap tipe kavling</caption>
+        <caption className="sr-only">Luas, kapasitas, dan harga mulai setiap tipe kavling</caption>
         <thead>
           <tr className="bg-brown text-sand-soft">
             <th scope="col" className={th}>Tipe</th>

@@ -73,7 +73,7 @@ export const site = {
     {
       from: "Jakarta",
       detail: [
-        "Tol Jagorawi, keluar di exit Sirkuit Sentul (KM 32), lalu Jalur Puncak 2 sekitar 5 km · ",
+        "Tol Jagorawi, keluar di exit Sirkuit Sentul (KM 32), lalu ikuti Jalur Puncak 2 sekitar 5 km · ",
         todo("P11", "Waktu tempuh"),
       ] as Rich,
     },
@@ -92,7 +92,7 @@ export const site = {
       image: "/images/progres-gedung.webp",
       alt: "Foto pembangunan gedung utama Mahameru, Desember 2026",
       title: "Desember 2026",
-      caption: "Struktur gedung utama mulai naik",
+      caption: "Struktur gedung utama mulai berdiri",
     },
   ],
 };
@@ -122,9 +122,9 @@ export const gardens: Garden[] = [
     label: "Universal",
     tone: { bg: "#E3ECF3", fg: "#284A64" },
     audience: ["Untuk ", todo("P7", "Siapa")],
-    description: "Taman terbuka dengan patung malaikat sebagai titik tengahnya.",
+    description: "Taman terbuka dengan patung malaikat sebagai titik pusatnya.",
     detail:
-      "Single Burial berukuran 1,1 × 2,6 m (2,9 m²) dan Semi Private 12,8–14,6 m² untuk maksimal dua orang. Batu nisan diletakkan rata dengan tanah.",
+      "Tersedia Single Burial berukuran 1,1 × 2,6 m (2,9 m²) dan Semi Private seluas 12,8–14,6 m² untuk hingga dua orang. Batu nisan dipasang rata dengan tanah.",
     image: "/images/amerta.webp",
     imageAlt: "Ilustrasi Taman Amerta Fajar dengan patung malaikat",
     plan: "/images/denah-amerta-fajar.webp",
@@ -137,9 +137,9 @@ export const gardens: Garden[] = [
     tone: { bg: "#E1EEE6", fg: "#24503B" },
     audience: "Untuk keluarga Muslim",
     description:
-      "Seluruh unit menghadap kiblat, dengan musala di dalam taman.",
+      "Seluruh kavling menghadap kiblat, dilengkapi musala di dalam taman.",
     detail:
-      "Single Burial 3,9 m² dengan gundukan tanah dan Semi Private 12,8–14,6 m². Semua unit menghadap kiblat.",
+      "Tersedia Single Burial seluas 3,9 m² dengan gundukan tanah dan Semi Private seluas 12,8–14,6 m². Seluruh kavling menghadap kiblat.",
     extra: ["Sertifikat arah kiblat: ", todo("P13", "Ada?")],
     image: "/images/luhur.webp",
     imageAlt: "Ilustrasi Taman Luhur Mulia dengan paviliun putih",
@@ -149,12 +149,12 @@ export const gardens: Garden[] = [
   {
     slug: "pusaka-utama",
     name: "Taman Pusaka Utama",
-    label: "Chinese",
+    label: "Tionghoa",
     tone: { bg: "#F5E3DF", fg: "#7E2C24" },
     audience: ["Untuk ", todo("P7", "Siapa")],
-    description: "Ditata di tepi danau dengan paviliun bergaya Tionghoa.",
+    description: "Ditata di tepi danau, dilengkapi paviliun bergaya Tionghoa.",
     detail:
-      "Single Burial 1,5 × 2,6 m (3,9 m²), Single Burial Special 3,9 m², dan Semi Private 12,8–14,6 m² dengan tanaman di bagian belakang.",
+      "Tersedia Single Burial berukuran 1,5 × 2,6 m (3,9 m²), Single Burial Special seluas 3,9 m², dan Semi Private seluas 12,8–14,6 m² dengan tanaman pembatas di bagian belakang.",
     image: "/images/pusaka.webp",
     imageAlt: "Ilustrasi Taman Pusaka Utama dengan paviliun dan danau",
     plan: "/images/denah-pusaka-utama.webp",
@@ -187,7 +187,7 @@ export const unitTypes: UnitType[] = [
   },
   {
     name: "Semi Private",
-    capacity: "Maks. 2 orang",
+    capacity: "Hingga 2 orang",
     sizes: {
       "amerta-fajar": "12,8–14,6 m²",
       "luhur-mulia": "12,8–14,6 m²",
@@ -203,22 +203,22 @@ export const faqs: { q: string; a: Rich }[] = [
   },
   {
     q: "Apakah ada biaya perawatan tahunan?",
-    a: "Tidak. Sekali beli untuk selamanya, tanpa biaya perawatan setelah pembelian.",
+    a: "Tidak ada. Cukup sekali bayar, tanpa iuran perawatan tahunan setelah pembelian.",
   },
   {
     q: "Berapa harga kavling makam di Mahameru?",
     a: [
       "Mulai ",
       todo("P1", "Harga"),
-      ", tergantung tipe dan taman. Price list lengkap bisa diminta lewat WhatsApp.",
+      ", tergantung tipe kavling dan taman. Daftar harga lengkap dapat diminta melalui WhatsApp.",
     ],
   },
   {
-    q: "Apakah bisa dicicil?",
+    q: "Apakah pembayarannya dapat dicicil?",
     a: [
-      "Bisa untuk pembelian jauh hari: ",
+      "Dapat, untuk pembelian lebih awal: ",
       todo("P2", "DP, tenor, bunga"),
-      ". Pembelian saat dibutuhkan harus tunai dan lunas.",
+      ". Pembelian saat dibutuhkan dibayar tunai dan lunas.",
     ],
   },
   {
@@ -226,7 +226,7 @@ export const faqs: { q: string; a: Rich }[] = [
     a: todo("P7", "Siapa yang dituju tiap taman"),
   },
   {
-    q: "Apakah sudah bisa dipakai untuk pemakaman sekarang?",
+    q: "Apakah sudah dapat digunakan untuk pemakaman saat ini?",
     a: todo("P6", "Sejak kapan"),
   },
   {
@@ -234,7 +234,7 @@ export const faqs: { q: string; a: Rich }[] = [
     a: todo("P4", "Izin & dokumen pembeli"),
   },
   {
-    q: "Apakah kavling bisa dialihkan ke ahli waris?",
+    q: "Apakah kavling dapat dialihkan kepada ahli waris?",
     a: todo("P12", "Ahli waris & unit berdampingan"),
   },
 ];
@@ -245,10 +245,10 @@ export function waLink(message: string): string {
 }
 
 export const waMessages = {
-  umum: "Halo Pak Henry, saya ingin tanya tentang Mahameru Memorial Park.",
-  harga: "Halo Pak Henry, boleh minta price list Mahameru Memorial Park?",
-  cicil: "Halo Pak Henry, saya ingin hitung cicilan kavling di Mahameru Memorial Park.",
-  darurat: "Halo Pak Henry, keluarga saya membutuhkan kavling makam dalam waktu dekat.",
+  umum: "Halo Pak Henry, saya ingin bertanya tentang Mahameru Memorial Park.",
+  harga: "Halo Pak Henry, saya ingin meminta daftar harga Mahameru Memorial Park.",
+  cicil: "Halo Pak Henry, saya ingin mengetahui simulasi cicilan kavling di Mahameru Memorial Park.",
+  darurat: "Halo Pak Henry, keluarga kami membutuhkan kavling makam dalam waktu dekat. Mohon informasinya.",
   taman: (name: string) =>
-    `Halo Pak Henry, saya tertarik dengan ${name} di Mahameru Memorial Park. Boleh minta info harga dan unit yang tersedia?`,
+    `Halo Pak Henry, saya tertarik dengan ${name} di Mahameru Memorial Park. Boleh saya meminta informasi harga dan kavling yang masih tersedia?`,
 };
