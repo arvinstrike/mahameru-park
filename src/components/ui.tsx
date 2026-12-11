@@ -6,7 +6,7 @@ export function Placeholder({ item }: { item: Todo }) {
   return (
     <span
       data-todo={item.todo}
-      className="inline-block rounded-md border-[1.5px] border-dashed border-[#a67c00] bg-[#fff1bf] px-2 text-[13px] font-bold leading-6 text-[#4d3a00]"
+      className="inline-block rounded-ctl border-[1.5px] border-dashed border-[#a67c00] bg-[#fff1bf] px-2 text-cap font-bold leading-6 text-[#4d3a00]"
     >
       {item.todo} · {item.label}
     </span>
@@ -33,11 +33,20 @@ export function Container({
   className?: string;
 }) {
   return (
-    <div className={`mx-auto w-full max-w-[1200px] px-5 md:px-10 lg:px-12 ${className}`}>
+    <div className={`mx-auto w-full max-w-[1200px] px-6 md:px-8 lg:px-12 ${className}`}>
       {children}
     </div>
   );
 }
+
+/**
+ * Grid 12 kolom (24px antarkolom) mulai lebar desktop (lg, 1024px).
+ * Di bawahnya semua isi menumpuk satu kolom. Setiap anak wajib diberi lg:col-span-*.
+ */
+export const grid = "grid grid-cols-1 gap-x-6 gap-y-8 lg:grid-cols-12";
+
+/** Jarak antarbagian yang sama di seluruh situs: 64px di HP, 96px di desktop. */
+export const section = "pt-16 md:pt-24";
 
 export function SectionTitle({
   children,
@@ -50,7 +59,7 @@ export function SectionTitle({
 }) {
   return (
     <Tag
-      className={`font-serif text-[32px] font-semibold leading-[1.1] text-brown md:text-[44px] ${className}`}
+      className={`font-serif text-h3 font-semibold text-brown md:text-h2 ${className}`}
     >
       {children}
     </Tag>
@@ -82,7 +91,7 @@ export function Button({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 py-3 text-center font-semibold no-underline transition-colors ${styles} ${className}`}
+      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-center text-body font-semibold no-underline transition-colors duration-300 ${styles} ${className}`}
     >
       {children}
     </a>
@@ -108,7 +117,7 @@ export function ChatIcon({ className = "h-[18px] w-[18px]" }: { className?: stri
 
 export function IllustrationTag({ children }: { children: ReactNode }) {
   return (
-    <span className="absolute bottom-3 left-3 rounded-full bg-[rgba(30,20,12,0.75)] px-3 py-1 text-[13px] text-paper">
+    <span className="absolute bottom-3 left-3 z-10 rounded-full bg-[rgba(30,20,12,0.75)] px-3 py-1 text-cap text-paper">
       {children}
     </span>
   );
