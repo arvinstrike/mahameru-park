@@ -245,6 +245,7 @@ export function waLink(message: string): string {
 export const waMessages = {
   umum: "Halo Pak Henry, saya ingin bertanya tentang Mahameru Memorial Park.",
   harga: "Halo Pak Henry, saya ingin meminta daftar harga Mahameru Memorial Park.",
+  konsultasi: "Halo Pak Henry, saya ingin berkonsultasi dan meminta daftar harga Mahameru Memorial Park.",
   cicil: "Halo Pak Henry, saya ingin mengetahui simulasi cicilan kavling di Mahameru Memorial Park.",
   darurat: "Halo Pak Henry, keluarga kami membutuhkan kavling makam dalam waktu dekat. Mohon informasinya.",
   taman: (name: string) =>

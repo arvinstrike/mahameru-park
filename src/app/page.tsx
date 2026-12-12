@@ -80,8 +80,8 @@ export default function Home() {
     <>
       <JsonLd />
 
-      {/* PEMBUKA: foto penuh, judul di atasnya */}
-      <section className="relative h-[88svh] min-h-[600px] overflow-hidden md:h-[clamp(640px,62vw,900px)]">
+      {/* PEMBUKA: foto penuh, judul di atasnya. Teks dari Henry. */}
+      <section className="relative flex min-h-[88svh] flex-col justify-end overflow-hidden md:min-h-[clamp(680px,62vw,900px)]">
         <Image
           src="/images/gerbang.webp"
           alt="Ilustrasi gerbang Mahameru Memorial Park"
@@ -91,24 +91,28 @@ export default function Home() {
           className="gerak-pelan object-cover object-[22%_center] md:object-center"
         />
         <div aria-hidden="true" className="absolute inset-0" style={{ background: shade.hero }} />
-        <div className="absolute inset-x-0 bottom-0">
-          <Container className="pb-12 md:pb-20">
-            <h1 className="m-0 font-serif text-hero font-medium text-sand-soft">{site.name}</h1>
-            <div className="mt-6 flex flex-wrap items-end justify-between gap-8">
-              <p className="m-0 max-w-[32rem] text-body text-haze md:text-lead">
-                Tiga taman di perbukitan Hambalang, Sentul. Sekali bayar, tanpa biaya perawatan.
-              </p>
-              <div data-hero-cta className="flex flex-wrap items-center gap-4">
-                <Button href={waLink(waMessages.harga)} variant="sand" external>
-                  Minta daftar harga
-                </Button>
-                <Button href="#kunjungan" variant="line">
-                  Atur kunjungan
-                </Button>
-              </div>
+        {/* pt-40: ruang untuk header transparan di atasnya, bila teks pembuka memanjang di layar kecil */}
+        <Container className="relative pt-40 pb-12 md:pb-20">
+          <h1 className="m-0 font-serif text-hero font-medium text-sand-soft">{site.name}</h1>
+          <p className="m-0 mt-4 max-w-[44rem] font-serif text-h4 leading-snug font-medium text-sand italic md:text-h3">
+            Kawasan Pemakaman Asri, Persiapan Bijak Hari Ini, Ketenangan bagi Keluarga Nanti
+          </p>
+          <div className="mt-8 flex flex-wrap items-end justify-between gap-8">
+            <p className="m-0 max-w-[36rem] text-body text-haze md:text-lead">
+              Berikan tempat peristirahatan terakhir yang layak, terawat, dan nyaman dikunjungi keluarga di perbukitan
+              Sentul. Rencanakan dari sekarang tanpa beban — sekali bayar untuk selamanya, tanpa biaya perawatan
+              tahunan, dan bisa dicicil.
+            </p>
+            <div data-hero-cta className="flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Button href={waLink(waMessages.konsultasi)} variant="sand" external>
+                Konsultasi dan Daftar Harga Gratis
+              </Button>
+              <Button href="#kunjungan" variant="line">
+                Atur Jadwal Survei Gratis
+              </Button>
             </div>
-          </Container>
-        </div>
+          </div>
+        </Container>
       </section>
 
       {/* PERNYATAAN + FAKTA */}
