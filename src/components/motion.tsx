@@ -4,10 +4,11 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
- * Mengatur tiga perilaku yang bergantung pada posisi scroll:
+ * Mengatur empat perilaku yang bergantung pada posisi scroll:
  * 1. bagian bertanda [data-reveal] muncul perlahan saat masuk layar (sekali saja),
  * 2. header mendapat garis dan bayangan halus setelah halaman di-scroll,
- * 3. tombol bawah di HP baru muncul setelah tombol di bagian pembuka terlewati.
+ * 3. tombol bawah di HP baru muncul setelah tombol di bagian pembuka terlewati,
+ * 4. foto progres berganti dari ilustrasi ke foto lapangan seiring scroll.
  * Dijalankan ulang setiap pindah halaman.
  */
 export function Motion() {
@@ -40,6 +41,34 @@ export function Motion() {
       onScroll();
       window.addEventListener("scroll", onScroll, { passive: true });
       cleanups.push(() => window.removeEventListener("scroll", onScroll));
+    }
+
+    // 4. Progres: ilustrasi tersibak menjadi foto lapangan mengikuti scroll.
+    //    Mulai saat bingkai utuh terlihat di bawah layar, selesai sebelum keluar di atas.
+    const frames = [...document.querySelectorAll<HTMLElement>("[data-sibak]")];
+    if (frames.length && document.documentElement.dataset.motion) {
+      let raf = 0;
+      const update = () => {
+        raf = 0;
+        const vh = window.innerHeight;
+        for (const f of frames) {
+          const r = f.getBoundingClientRect();
+          const range = vh - r.height;
+          const t = range > 0 ? (vh - r.bottom) / range : (vh - r.top) / vh;
+          f.style.setProperty("--p", Math.min(1, Math.max(0, t / 0.75)).toFixed(3));
+        }
+      };
+      const onScroll = () => {
+        if (!raf) raf = requestAnimationFrame(update);
+      };
+      update();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      cleanups.push(() => {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+        cancelAnimationFrame(raf);
+      });
     }
 
     // 3. Tombol bawah di HP

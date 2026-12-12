@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { gardens, waLink } from "@/content/site";
 
 const field =
-  "rounded-ctl border border-[#d9cbb4] bg-white px-4 py-3 text-body font-normal text-ink focus:border-brown focus:outline-none focus:ring-2 focus:ring-sand";
+  "border-0 border-b border-sand-soft/40 bg-transparent px-0 py-3 text-body font-normal text-sand-soft [color-scheme:dark] placeholder:text-mist focus:border-sand focus:outline-none";
 
 /**
  * Formulir kunjungan tanpa server: datanya disusun jadi pesan WhatsApp
@@ -47,29 +47,27 @@ export function VisitForm({ children }: { children?: React.ReactNode }) {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="flex min-w-0 flex-col gap-4 rounded-card border border-line bg-paper p-6 md:p-8"
+      className="flex min-w-0 flex-col gap-6"
     >
-      <h3 className="font-serif text-h4 font-semibold text-brown md:text-h3">
-        Atur jadwal kunjungan
-      </h3>
+      <h3 className="m-0 text-lead font-semibold text-sand-soft">Atur jadwal kunjungan</h3>
       {children}
-      <label className="flex flex-col gap-2 text-cap font-semibold">
+      <label className="flex flex-col gap-1 text-cap text-mist">
         Nama
         <input name="nama" type="text" autoComplete="name" placeholder="Nama lengkap" className={field} required />
       </label>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <label className="flex min-w-0 flex-col gap-2 text-cap font-semibold">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <label className="flex min-w-0 flex-col gap-1 text-cap text-mist">
           Tanggal
           <input name="tanggal" type="date" className={field} required />
         </label>
-        <label className="flex min-w-0 flex-col gap-2 text-cap font-semibold">
+        <label className="flex min-w-0 flex-col gap-1 text-cap text-mist">
           Jumlah orang
           <input name="jumlah" type="number" min={1} inputMode="numeric" placeholder="2" className={field} />
         </label>
       </div>
-      <label className="flex flex-col gap-2 text-cap font-semibold">
+      <label className="flex flex-col gap-1 text-cap text-mist">
         Taman yang diminati
-        <select name="taman" className={field} defaultValue="Belum tahu, ingin melihat semuanya">
+        <select name="taman" className={`${field} [&>option]:bg-night`} defaultValue="Belum tahu, ingin melihat semuanya">
           <option>Belum tahu, ingin melihat semuanya</option>
           {gardens.map((g) => (
             <option key={g.slug}>
@@ -79,17 +77,17 @@ export function VisitForm({ children }: { children?: React.ReactNode }) {
         </select>
       </label>
       {error && (
-        <p role="alert" className="m-0 text-cap font-semibold text-[#9b2c1f]">
+        <p role="alert" className="m-0 text-cap font-semibold text-[#f0a493]">
           {error}
         </p>
       )}
       <button
         type="submit"
-        className="min-h-12 cursor-pointer rounded-full bg-brown px-6 py-3 font-bold text-paper transition-colors duration-300 hover:bg-brown-deep"
+        className="min-h-12 cursor-pointer self-start rounded-full bg-sand px-8 py-3 font-semibold text-night transition-colors duration-300 hover:bg-[#f1dfba]"
       >
         Kirim melalui WhatsApp
       </button>
-      <p className="m-0 text-cap text-muted">
+      <p className="m-0 text-cap text-mist">
         Data Anda tidak disimpan di situs ini. Tombol di atas membuka WhatsApp Henry dengan pesan yang sudah terisi.
       </p>
     </form>

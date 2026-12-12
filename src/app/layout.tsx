@@ -10,6 +10,8 @@ import "./globals.css";
 // jadi build tetap jalan di lingkungan mana pun.
 const cormorant = localFont({
   src: [
+    { path: "./fonts/cormorant-garamond-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/cormorant-garamond-latin-500-italic.woff2", weight: "500", style: "italic" },
     { path: "./fonts/cormorant-garamond-latin-600-normal.woff2", weight: "600" },
     { path: "./fonts/cormorant-garamond-latin-700-normal.woff2", weight: "700" },
   ],

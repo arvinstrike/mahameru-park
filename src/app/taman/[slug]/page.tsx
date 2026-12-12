@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { UnitTable } from "@/components/unit-table";
-import { Button, ChatIcon, Container, grid, IllustrationTag, SectionTitle, V } from "@/components/ui";
-import { gardens, plain, waLink, waMessages } from "@/content/site";
+import { Button, ChatIcon, Container, Eyebrow, grid, Title, V } from "@/components/ui";
+import { gardens, hasTodo, plain, waLink, waMessages } from "@/content/site";
 
 // Hanya tiga halaman taman yang dibuat saat build (wajib untuk static export).
 export const dynamicParams = false;
@@ -32,62 +32,77 @@ export default async function GardenPage({ params }: PageProps<"/taman/[slug]">)
 
   return (
     <>
-      <Container className="pt-6 text-cap text-muted">
-        <nav aria-label="Breadcrumb">
-          <Link href="/" className="text-gold">Beranda</Link> / <Link href="/#taman" className="text-gold">Taman</Link> / {g.name}
-        </nav>
+      {/* PEMBUKA: foto taman penuh */}
+      <section className="relative h-[80svh] min-h-[560px] overflow-hidden md:h-[clamp(600px,56vw,820px)]">
+        <Image src={g.image} alt={g.imageAlt} fill priority sizes="100vw" className="gerak-pelan object-cover" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(180deg, rgba(26,14,6,0.7) 0%, rgba(26,14,6,0.1) 25%, rgba(26,14,6,0.6) 60%, rgba(26,14,6,0.97) 100%)" }}
+        />
+        <div className="absolute inset-x-0 bottom-0">
+          <Container className="pb-12 md:pb-20">
+            <nav aria-label="Breadcrumb" className="mb-6 text-cap text-mist">
+              <Link href="/" className="text-haze">Beranda</Link> / <Link href="/#taman" className="text-haze">Taman</Link> / {g.name}
+            </nav>
+            <Eyebrow>{g.label}</Eyebrow>
+            <h1 className="m-0 mt-3 font-serif text-hero font-medium text-sand-soft">{g.name}</h1>
+            <div className="mt-6 flex flex-wrap items-end justify-between gap-8">
+              <p className="m-0 max-w-[32rem] text-body text-haze md:text-lead">{g.description}</p>
+              <div data-hero-cta className="flex flex-wrap items-center gap-4">
+                <Button href={waLink(waMessages.taman(g.name))} variant="sand" external>
+                  <ChatIcon /> Tanyakan harga dan ketersediaan
+                </Button>
+                <Button href="/#kunjungan" variant="line">Atur kunjungan</Button>
+              </div>
+            </div>
+          </Container>
+        </div>
+      </section>
+
+      {/* TIPE DAN LUAS */}
+      <Container className={`${grid} py-24 md:py-32`}>
+        <div data-reveal className="flex flex-col gap-4 lg:col-span-4">
+          <Eyebrow>Tipe Kavling</Eyebrow>
+          <Title>Tipe dan Luas Kavling</Title>
+        </div>
+        <div data-reveal className="flex flex-col gap-6 lg:col-span-8">
+          <p className="m-0 text-haze"><V v={g.detail} /></p>
+          {g.extra && !hasTodo(g.extra) && <p className="m-0 text-haze"><V v={g.extra} /></p>}
+          <UnitTable only={g.slug} />
+        </div>
       </Container>
 
-      <Container className={`${grid} items-center pt-6 pb-12`}>
-        <div className="flex min-w-0 flex-col gap-4 lg:col-span-7">
-          <span className="self-start rounded-full px-3 py-1 text-cap font-bold" style={{ background: g.tone.bg, color: g.tone.fg }}>
-            {g.label}
-          </span>
-          <h1 className="font-serif text-h2 font-semibold text-brown md:text-h1">{g.name}</h1>
-          <p className="m-0 text-body md:text-lead">
-            <V v={g.audience} />. {g.description}
+      {/* DENAH */}
+      <Container className="pb-24 md:pb-32">
+        <div data-reveal className="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <div className="flex flex-col gap-4">
+            <Eyebrow>Rencana Pengembang</Eyebrow>
+            <Title>Denah {g.name}</Title>
+          </div>
+          <p className="m-0 max-w-[26rem] text-mist">
+            Ketersediaan kavling dapat berubah sewaktu-waktu. Tanyakan kavling yang masih tersedia kepada Henry.
           </p>
-          <p className="m-0"><V v={g.detail} /></p>
-          {g.extra && <p className="m-0"><V v={g.extra} /></p>}
-          <div data-hero-cta className="flex flex-wrap gap-3">
-            <Button href={waLink(waMessages.taman(g.name))} external>
-              <ChatIcon /> Tanyakan harga dan ketersediaan
-            </Button>
-            <Button href="/#kunjungan" variant="outline">Atur jadwal kunjungan</Button>
-          </div>
         </div>
-        <figure className="relative m-0 min-w-0 overflow-hidden rounded-card lg:col-span-5">
-          <Image src={g.image} alt={g.imageAlt} width={808} height={440} priority sizes="(min-width: 1024px) 560px, 100vw" className="gerak-pelan aspect-[4/3] w-full object-cover" />
-          <IllustrationTag>Ilustrasi</IllustrationTag>
-        </figure>
-      </Container>
-
-      <Container className="flex flex-col gap-4">
-        <SectionTitle>Tipe dan luas kavling</SectionTitle>
-        <UnitTable only={g.slug} />
-      </Container>
-
-      <Container data-reveal className="flex flex-col gap-4 pt-16 md:pt-24">
-        <SectionTitle>Denah {g.name}</SectionTitle>
-        <p className="m-0 text-muted">
-          Ketersediaan kavling dapat berubah sewaktu-waktu. Tanyakan kavling yang masih tersedia kepada Henry.
-        </p>
-        <a href={g.plan} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-card border border-line bg-paper">
-          <Image src={g.plan} alt={`Denah ${g.name}`} width={1600} height={1119} sizes="(min-width: 1200px) 1104px, 100vw" className="h-auto w-full" />
+        <a data-reveal href={g.plan} target="_blank" rel="noopener noreferrer" className="block overflow-hidden">
+          <Image src={g.plan} alt={`Denah ${g.name}`} width={1600} height={1119} sizes="(min-width: 1280px) 1152px, 100vw" className="h-auto w-full" />
         </a>
-        <p className="m-0 text-cap text-muted">Buka gambar untuk melihat lebih besar. Denah merupakan rencana pengembang dan dapat berubah.</p>
+        <p className="m-0 mt-4 text-cap text-mist">Buka gambar untuk melihat lebih besar. Denah merupakan rencana pengembang dan dapat berubah.</p>
       </Container>
 
-      <Container className="py-16 md:py-24">
-        <div data-reveal className="grid grid-cols-1 gap-6 rounded-card bg-brown p-8 md:p-12 lg:grid-cols-12 lg:items-center">
-          <h2 className="min-w-0 font-serif text-h3 font-semibold text-sand-soft md:text-h2 lg:col-span-8">
-            Ingin mengetahui harga dan kavling yang tersedia di {g.name}?
-          </h2>
+      {/* PENUTUP */}
+      <section className="border-t border-rule bg-night-2">
+        <Container className={`${grid} items-end py-24 md:py-32`}>
+          <Title className="lg:col-span-8">
+            Ingin Mengetahui Harga dan Kavling yang Tersedia di <em className="text-sand">{g.name}</em>?
+          </Title>
           <div className="lg:col-span-4 lg:justify-self-end">
-            <Button href={waLink(waMessages.taman(g.name))} variant="sand" external>Tanya melalui WhatsApp</Button>
+            <Button href={waLink(waMessages.taman(g.name))} variant="sand" external>
+              Tanya melalui WhatsApp
+            </Button>
           </div>
-        </div>
-      </Container>
+        </Container>
+      </section>
     </>
   );
 }

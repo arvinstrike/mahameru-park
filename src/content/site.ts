@@ -27,6 +27,12 @@ export const site = {
   officialUrl: "https://www.mahamerupark.id",
   officialLabel: "mahamerupark.id",
   launch: "15 Desember 2026",
+  /**
+   * Harga yang ditampilkan ke publik: sengaja dibulatkan, bukan harga pasti.
+   * Henry: Single Burial biasanya 78 juta. Pastikan ini harga termurah,
+   * karena situs menulis "Mulai 70 jutaan".
+   */
+  startingPrice: "70 jutaan",
   address: {
     street: "Jl. Jalur Puncak 2 km 5",
     locality: "Hambalang, Sentul",
@@ -207,23 +213,15 @@ export const faqs: { q: string; a: Rich }[] = [
   },
   {
     q: "Berapa harga kavling makam di Mahameru?",
-    a: [
-      "Mulai ",
-      todo("P1", "Harga"),
-      ", tergantung tipe kavling dan taman. Daftar harga lengkap dapat diminta melalui WhatsApp.",
-    ],
+    a: "Single Burial mulai 70 jutaan, tergantung tipe kavling dan taman. Daftar harga lengkap dapat diminta melalui WhatsApp.",
   },
   {
     q: "Apakah pembayarannya dapat dicicil?",
-    a: [
-      "Dapat, untuk pembelian lebih awal: ",
-      todo("P2", "DP, tenor, bunga"),
-      ". Pembelian saat dibutuhkan dibayar tunai dan lunas.",
-    ],
+    a: "Dapat, untuk pembelian lebih awal. Rincian uang muka dan tenor dapat ditanyakan langsung kepada Henry. Pembelian saat dibutuhkan dibayar tunai dan lunas.",
   },
   {
     q: "Taman mana yang sesuai untuk keluarga saya?",
-    a: todo("P7", "Siapa yang dituju tiap taman"),
+    a: "Amerta Fajar bersifat universal, Luhur Mulia untuk keluarga Muslim dengan seluruh kavling menghadap kiblat, dan Pusaka Utama bergaya Tionghoa di tepi danau. Henry dapat membantu memilih sesuai kebutuhan keluarga.",
   },
   {
     q: "Apakah sudah dapat digunakan untuk pemakaman saat ini?",
