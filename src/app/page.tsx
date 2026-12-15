@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { SemiPrivateDiagram, SingleBurialDiagram } from "@/components/kavling-diagram";
 import { Button, ChatIcon, Container, Eyebrow, grid, section, Title } from "@/components/ui";
 import { VisitForm } from "@/components/visit-form";
 import { faqs, gardens, hasTodo, plain, site, waLink, waMessages } from "@/content/site";
@@ -175,6 +176,47 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* PILIHAN KAVLING: diagram, sedikit teks */}
+      <Container className="pb-24 md:pb-40">
+        <div data-reveal className="mb-12 flex flex-col gap-4">
+          <Eyebrow>Pilihan Kavling</Eyebrow>
+          <Title>Dua Tipe Kavling</Title>
+        </div>
+        <div className="grid grid-cols-1 gap-x-16 gap-y-16 md:grid-cols-2">
+          {[
+            {
+              name: "Single Burial",
+              area: "2,9–3,9 m²",
+              points: ["1 orang", "Batu nisan rata dengan tanah"],
+              diagram: <SingleBurialDiagram />,
+            },
+            {
+              name: "Semi Private",
+              area: "12,8–14,6 m²",
+              points: ["Hingga 2 orang", "Dibatasi tembok atau tanaman"],
+              diagram: <SemiPrivateDiagram />,
+            },
+          ].map((t, i) => (
+            <article key={t.name} data-reveal style={order(i)} className="flex flex-col gap-6 border-t border-rule pt-8">
+              <div className="flex flex-wrap items-baseline justify-between gap-4">
+                <h3 className="m-0 font-serif text-h3 font-medium text-sand-soft">{t.name}</h3>
+                <p className="m-0 font-serif text-h4 text-sand">{t.area}</p>
+              </div>
+              {t.diagram}
+              <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-haze">
+                {t.points.map((p) => (
+                  <li key={p} className="flex items-center gap-2">
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sand" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <p className="m-0 mt-8 text-cap text-mist">Luas dan pembatas berbeda di tiap taman. Lihat detail di halaman masing-masing taman.</p>
+      </Container>
 
       {/* GALERI */}
       <Container className="pb-24 md:pb-40">

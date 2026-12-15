@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { UnitTable } from "@/components/unit-table";
-import { Button, ChatIcon, Container, Eyebrow, grid, Title, V } from "@/components/ui";
+import { SemiPrivateDiagram } from "@/components/kavling-diagram";
+import { Button, ChatIcon, Container, Eyebrow, grid, IllustrationTag, Title, V } from "@/components/ui";
 import { gardens, hasTodo, plain, waLink, waMessages } from "@/content/site";
 
 // Hanya tiga halaman taman yang dibuat saat build (wajib untuk static export).
@@ -69,6 +70,32 @@ export default async function GardenPage({ params }: PageProps<"/taman/[slug]">)
         <div data-reveal className="flex flex-col gap-6 lg:col-span-8">
           {g.extra && !hasTodo(g.extra) && <p className="m-0 text-haze"><V v={g.extra} /></p>}
           <UnitTable only={g.slug} />
+        </div>
+      </Container>
+
+      {/* SEMI PRIVATE: dari brosur site plan taman ini */}
+      <Container className="pb-24 md:pb-32">
+        <div className={`${grid} items-center border-t border-rule pt-12`}>
+          <div data-reveal className="flex flex-col gap-6 lg:col-span-5">
+            <Eyebrow>Semi Private</Eyebrow>
+            <Title as="h2">12,8–14,6 m², Hingga 2 Orang</Title>
+            <ul className="m-0 flex list-none flex-col gap-3 p-0 text-haze">
+              {[g.semiPrivate.dividerText, "Batu nisan rata dengan tanah", g.semiPrivate.note].filter(Boolean).map((p) => (
+                <li key={p} className="flex items-start gap-3">
+                  <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sand" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <figure className="relative m-0 aspect-[16/10] w-full max-w-[420px] overflow-hidden">
+              <Image src={g.semiPrivate.image} alt={g.semiPrivate.alt} fill sizes="420px" className="object-cover" />
+              <IllustrationTag>Ilustrasi</IllustrationTag>
+            </figure>
+          </div>
+          <div data-reveal style={{ "--i": 1 } as React.CSSProperties} className="lg:col-span-6 lg:col-start-7">
+            <SemiPrivateDiagram divider={g.semiPrivate.divider} />
+            <p className="m-0 mt-2 text-cap text-mist">Denah satu blok Semi Private, digambar ulang dari brosur pengembang.</p>
+          </div>
         </div>
       </Container>
 

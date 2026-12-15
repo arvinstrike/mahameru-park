@@ -118,6 +118,8 @@ export type Garden = {
   image: string;
   imageAlt: string;
   plan: string;
+  /** Semi Private menurut brosur site plan tiap taman. */
+  semiPrivate: { image: string; alt: string; divider: "tembok" | "tanaman"; dividerText: string; note?: string };
   /** Foto tambahan di halaman taman (ilustrasi dari brosur). */
   gallery: { src: string; alt: string }[];
   priceFrom: Val;
@@ -136,6 +138,12 @@ export const gardens: Garden[] = [
     image: "/images/amerta.webp",
     imageAlt: "Ilustrasi Taman Amerta Fajar dengan patung malaikat",
     plan: "/images/denah-amerta-fajar.webp",
+    semiPrivate: {
+      image: "/images/semi-amerta.webp",
+      alt: "Ilustrasi kavling Semi Private di Taman Amerta Fajar",
+      divider: "tembok",
+      dividerText: "Dibatasi tembok di kiri, kanan, dan belakang",
+    },
     gallery: [{ src: "/images/amerta-plaza.webp", alt: "Ilustrasi plaza patung malaikat dan deretan kavling di Taman Amerta Fajar" }],
     priceFrom: todo("P1", "Harga"),
   },
@@ -153,6 +161,13 @@ export const gardens: Garden[] = [
     image: "/images/luhur.webp",
     imageAlt: "Ilustrasi Taman Luhur Mulia dengan paviliun putih",
     plan: "/images/denah-luhur-mulia.webp",
+    semiPrivate: {
+      image: "/images/semi-luhur.webp",
+      alt: "Ilustrasi kavling Semi Private di Taman Luhur Mulia",
+      divider: "tembok",
+      dividerText: "Dibatasi tembok di kiri, kanan, dan belakang",
+      note: "Seluruh unit menghadap kiblat",
+    },
     gallery: [{ src: "/images/luhur-panorama.webp", alt: "Ilustrasi panorama Taman Luhur Mulia dengan paviliun putih dan perbukitan" }],
     priceFrom: todo("P1", "Harga"),
   },
@@ -168,6 +183,13 @@ export const gardens: Garden[] = [
     image: "/images/pusaka.webp",
     imageAlt: "Ilustrasi Taman Pusaka Utama dengan paviliun dan danau",
     plan: "/images/denah-pusaka-utama.webp",
+    semiPrivate: {
+      image: "/images/semi-pusaka.webp",
+      alt: "Ilustrasi kavling Semi Private di Taman Pusaka Utama",
+      divider: "tanaman",
+      dividerText: "Dibatasi tanaman perdu di bagian belakang",
+      note: "Kapasitas hingga 2 orang, tergantung luasnya",
+    },
     gallery: [{ src: "/images/pusaka-kolam.webp", alt: "Ilustrasi paviliun Taman Pusaka Utama dengan kolam teratai dan taman bunga" }],
     priceFrom: todo("P1", "Harga"),
   },
@@ -178,6 +200,19 @@ export type UnitType = {
   nameNote?: Val;
   capacity: string;
   sizes: Partial<Record<GardenSlug, string>>;
+};
+
+/**
+ * Denah Semi Private dari brosur: satu blok berisi tiga unit, kedalaman 4 m
+ * (3,5 m kavling + 0,5 m jalur depan). Unit ujung 3,65 m, unit tengah 3,2 m.
+ */
+export const semiPrivateLayout = {
+  depth: "4 m",
+  units: [
+    { width: "3,65 m", area: "14,6 m²", w: 3.65 },
+    { width: "3,2 m", area: "12,8 m²", w: 3.2 },
+    { width: "3,65 m", area: "14,6 m²", w: 3.65 },
+  ],
 };
 
 export const unitTypes: UnitType[] = [
