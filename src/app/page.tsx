@@ -280,31 +280,49 @@ export default function Home() {
               Lebih Awal, <em className="text-sand">Lebih Ringan</em>
             </Title>
           </div>
-          <div className="mt-16 grid grid-cols-1 gap-x-16 gap-y-12 md:grid-cols-2">
-            <div data-reveal>
-              <Eyebrow className="mb-2 !text-mist">Pre-need</Eyebrow>
-              <h3 className="m-0 mb-6 text-lead font-semibold text-sand">Pembelian lebih awal</h3>
-              <ul className="m-0 list-none border-b border-rule p-0">
-                {purchase.early.map((t) => (
-                  <li key={t} className="border-t border-rule py-4">{t}</li>
-                ))}
-              </ul>
-              <Button href={waLink(waMessages.cicil)} variant="sand" className="mt-8" external>
-                <WhatsAppIcon onLight /> Minta daftar harga dan simulasi
-              </Button>
-            </div>
-            <div data-reveal style={order(1)}>
-              <Eyebrow className="mb-2 !text-mist">At-need</Eyebrow>
-              <h3 className="m-0 mb-6 text-lead font-semibold text-mist">Pembelian saat dibutuhkan</h3>
-              <ul className="m-0 list-none border-b border-rule p-0 text-mist">
-                {purchase.later.map((t) => (
-                  <li key={t} className="border-t border-rule py-4">{t}</li>
-                ))}
-              </ul>
-              <Button href={waLink(waMessages.darurat)} variant="outline-light" className="mt-8" external>
-                <WhatsAppIcon /> Butuh dalam waktu dekat?
-              </Button>
-            </div>
+          {/*
+            Dua kolom berbagi baris (subgrid): judul, empat poin, tombol. Baris ke-n kiri dan kanan
+            selalu sejajar walau ada teks yang pecah dua baris. Isi kedua kolom sama terangnya;
+            Pre-need ditonjolkan lewat judul emas dan tombol utama saja.
+          */}
+          <div className="mt-16 grid grid-cols-1 gap-x-16 gap-y-12 md:grid-cols-2 md:gap-y-0">
+            {[
+              {
+                tag: "Pre-need",
+                title: "Pembelian lebih awal",
+                titleClass: "text-sand",
+                points: purchase.early,
+                cta: (
+                  <Button href={waLink(waMessages.cicil)} variant="sand" external>
+                    <WhatsAppIcon onLight /> Minta daftar harga dan simulasi
+                  </Button>
+                ),
+              },
+              {
+                tag: "At-need",
+                title: "Pembelian saat dibutuhkan",
+                titleClass: "text-sand-soft",
+                points: purchase.later,
+                cta: (
+                  <Button href={waLink(waMessages.darurat)} variant="outline-light" external>
+                    <WhatsAppIcon /> Minta bantuan segera
+                  </Button>
+                ),
+              },
+            ].map((c, i) => (
+              <div key={c.tag} data-reveal style={order(i)} className="flex flex-col md:row-span-6 md:grid md:grid-rows-subgrid">
+                <div className="pb-6">
+                  <Eyebrow className="mb-2 !text-mist">{c.tag}</Eyebrow>
+                  <h3 className={`m-0 text-lead font-semibold ${c.titleClass}`}>{c.title}</h3>
+                </div>
+                <ul className="m-0 flex list-none flex-col border-b border-rule p-0 md:row-span-4 md:grid md:grid-rows-subgrid">
+                  {c.points.map((t) => (
+                    <li key={t} className="flex items-center border-t border-rule py-4">{t}</li>
+                  ))}
+                </ul>
+                <div className="pt-8">{c.cta}</div>
+              </div>
+            ))}
           </div>
         </Container>
       </section>
@@ -366,7 +384,7 @@ export default function Home() {
               {site.henry.name} · {site.henry.role}
             </Eyebrow>
             <Title>
-              Bertanya Lebih Dulu, <em className="text-sand">Tanpa Kewajiban</em>
+              Konsultasi Gratis <em className="text-sand">bersama Henry</em>
             </Title>
             <div className="flex flex-wrap items-center gap-4">
               <Button href={waLink(waMessages.umum)} variant="sand" external>

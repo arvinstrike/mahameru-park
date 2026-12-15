@@ -28,10 +28,10 @@ export function SiteHeader() {
         <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-6 px-6 md:px-8 lg:px-16">
           <Link href="/" className="flex min-w-0 items-center gap-3 text-sand-soft no-underline">
             <Image src="/images/logo-mandala.png" alt="Logo Mahameru" width={40} height={40} priority className="h-10 w-10 object-contain" />
-            <span className="font-serif text-lead leading-none font-semibold md:text-h4">{site.name}</span>
+            <span className="font-serif text-lead leading-none font-semibold whitespace-nowrap md:text-h4">{site.name}</span>
           </Link>
 
-          <nav aria-label="Menu utama" className="hidden items-center gap-8 lg:flex">
+          <nav aria-label="Menu utama" className="hidden items-center gap-8 xl:flex">
             {nav.map((n) => (
               <Link key={n.href} href={n.href} className="text-sand-soft no-underline transition-colors duration-300 hover:text-sand">
                 {n.label}
@@ -47,7 +47,7 @@ export function SiteHeader() {
             </a>
           </nav>
 
-          <details className="relative lg:hidden">
+          <details className="relative xl:hidden">
             <summary
               aria-label="Buka menu"
               className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-sand-soft/50 text-sand-soft"
