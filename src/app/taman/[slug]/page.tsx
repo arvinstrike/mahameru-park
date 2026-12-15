@@ -67,11 +67,20 @@ export default async function GardenPage({ params }: PageProps<"/taman/[slug]">)
           <Title>Tipe dan Luas Kavling</Title>
         </div>
         <div data-reveal className="flex flex-col gap-6 lg:col-span-8">
-          <p className="m-0 text-haze"><V v={g.detail} /></p>
           {g.extra && !hasTodo(g.extra) && <p className="m-0 text-haze"><V v={g.extra} /></p>}
           <UnitTable only={g.slug} />
         </div>
       </Container>
+
+      {/* FOTO TAMBAHAN */}
+      {g.gallery.map((f) => (
+        <Container key={f.src} className="pb-24 md:pb-32">
+          <figure data-reveal className="relative m-0 aspect-[4/3] overflow-hidden md:aspect-[21/9]">
+            <Image src={f.src} alt={f.alt} fill sizes="(min-width: 1280px) 1152px, 100vw" className="object-cover" />
+            <figcaption className="absolute bottom-3 left-3 rounded-full bg-night/70 px-3 py-1 text-cap text-sand-soft">Ilustrasi</figcaption>
+          </figure>
+        </Container>
+      ))}
 
       {/* DENAH */}
       <Container className="pb-24 md:pb-32">
@@ -81,13 +90,13 @@ export default async function GardenPage({ params }: PageProps<"/taman/[slug]">)
             <Title>Denah {g.name}</Title>
           </div>
           <p className="m-0 max-w-[26rem] text-mist">
-            Ketersediaan kavling dapat berubah sewaktu-waktu. Tanyakan kavling yang masih tersedia kepada Henry.
+            Tanyakan kavling yang masih tersedia kepada Henry.
           </p>
         </div>
         <a data-reveal href={g.plan} target="_blank" rel="noopener noreferrer" className="block overflow-hidden">
           <Image src={g.plan} alt={`Denah ${g.name}`} width={1600} height={1119} sizes="(min-width: 1280px) 1152px, 100vw" className="h-auto w-full" />
         </a>
-        <p className="m-0 mt-4 text-cap text-mist">Buka gambar untuk melihat lebih besar. Denah merupakan rencana pengembang dan dapat berubah.</p>
+        <p className="m-0 mt-4 text-cap text-mist">Ketuk denah untuk memperbesar.</p>
       </Container>
 
       {/* PENUTUP */}

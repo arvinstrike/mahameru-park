@@ -56,22 +56,26 @@ const shade = {
 };
 
 const facts = [
-  { title: `Mulai ${site.startingPrice}`, text: "Single Burial, sekali bayar" },
-  { title: "Dapat dicicil", text: "Untuk pembelian lebih awal" },
-  { title: "Tanpa biaya perawatan", text: "Tidak ada iuran tahunan, selamanya" },
+  { title: `Mulai ${site.startingPrice}`, text: "Single Burial" },
+  { title: "Bisa dicicil", text: "Pembelian lebih awal" },
+  { title: "Tanpa biaya perawatan", text: "Sekali bayar, selamanya" },
 ];
 
 const purchase = {
-  early: [
-    `Harga lebih ringan, mulai ${site.startingPrice}`,
-    "Dapat dicicil",
-    "Lebih leluasa memilih kavling",
-    "Keluarga tidak perlu mengurusnya saat berduka",
-  ],
-  later: ["Harga lebih tinggi", "Tunai dan lunas", "Sesuai kavling yang masih tersedia", "Diurus saat itu juga"],
+  early: ["Harga lebih ringan", "Bisa dicicil", "Lebih leluasa memilih kavling"],
+  later: ["Harga lebih tinggi", "Tunai dan lunas", "Sesuai kavling yang tersedia"],
 };
 
 const answered = faqs.filter((f) => !hasTodo(f.a));
+
+/** Galeri: foto berbicara, keterangannya cukup beberapa kata. Kotak pertama dua kali lebih lebar. */
+const gallery = [
+  { src: "/images/lobi.webp", alt: "Ilustrasi lobi gedung utama Mahameru", caption: "Lobi gedung utama", span: "col-span-2 md:col-span-4" },
+  { src: "/images/gedung.webp", alt: "Ilustrasi gedung utama Mahameru", caption: "Gedung utama", span: "col-span-2 md:col-span-2" },
+  { src: "/images/amerta-plaza.webp", alt: "Ilustrasi plaza Taman Amerta Fajar", caption: "Amerta Fajar", span: "md:col-span-2" },
+  { src: "/images/luhur-panorama.webp", alt: "Ilustrasi panorama Taman Luhur Mulia", caption: "Luhur Mulia", span: "md:col-span-2" },
+  { src: "/images/pusaka-kolam.webp", alt: "Ilustrasi kolam Taman Pusaka Utama", caption: "Pusaka Utama", span: "col-span-2 md:col-span-2" },
+];
 
 export default function Home() {
   const [plan, actual] = site.progress;
@@ -99,9 +103,7 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-wrap items-end justify-between gap-8">
             <p className="m-0 max-w-[36rem] text-body text-haze md:text-lead">
-              Berikan tempat peristirahatan terakhir yang layak, terawat, dan nyaman dikunjungi keluarga di perbukitan
-              Sentul. Rencanakan dari sekarang tanpa beban — sekali bayar untuk selamanya, tanpa biaya perawatan
-              tahunan, dan bisa dicicil.
+              Sekali bayar untuk selamanya, tanpa biaya perawatan tahunan, dan bisa dicicil.
             </p>
             <div data-hero-cta className="flex flex-wrap items-center gap-x-6 gap-y-4">
               <Button href={waLink(waMessages.konsultasi)} variant="sand" external>
@@ -117,11 +119,7 @@ export default function Home() {
 
       {/* PERNYATAAN + FAKTA */}
       <Container className={section}>
-        <p data-reveal className="mx-auto m-0 max-w-[56rem] text-center font-serif text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.2] font-medium">
-          Sebuah tempat yang lapang dan tertata, <em className="text-sand">disiapkan dengan tenang</em> jauh sebelum
-          dibutuhkan.
-        </p>
-        <ul className="m-0 mt-16 grid list-none grid-cols-1 border-y border-rule p-0 md:mt-20 md:grid-cols-3">
+        <ul className="m-0 grid list-none grid-cols-1 border-y border-rule p-0 md:grid-cols-3">
           {facts.map((f, i) => (
             <li
               key={f.title}
@@ -147,10 +145,7 @@ export default function Home() {
               Tradisi Setiap Keluarga
             </Title>
           </div>
-          <p data-reveal style={order(1)} className="m-0 max-w-[26rem] text-mist">
-            Universal, Muslim, dan Tionghoa. Seluruh batu nisan dipasang rata dengan tanah, sehingga taman tetap lapang.
-          </p>
-        </Container>
+                  </Container>
         <div className="grid grid-cols-1 gap-1 md:grid-cols-3">
           {gardens.map((g, i) => (
             <Link
@@ -181,6 +176,31 @@ export default function Home() {
         </div>
       </section>
 
+      {/* GALERI */}
+      <Container className="pb-24 md:pb-40">
+        <div data-reveal className="mb-10 flex flex-col gap-4">
+          <Eyebrow>Galeri</Eyebrow>
+          <Title>Suasana Mahameru</Title>
+        </div>
+        <div className="grid auto-rows-[clamp(180px,24vw,340px)] grid-cols-2 gap-1 md:grid-cols-6">
+          {gallery.map((g, i) => (
+            <figure key={g.src} data-reveal style={order(i)} className={`group relative m-0 overflow-hidden ${g.span}`}>
+              <Image
+                src={g.src}
+                alt={g.alt}
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover motion-safe:transition-transform motion-safe:duration-[1200ms] motion-safe:ease-fajar motion-safe:group-hover:scale-[1.04]"
+              />
+              <figcaption className="absolute bottom-3 left-3 rounded-full bg-night/70 px-3 py-1 text-cap text-sand-soft">
+                {g.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="m-0 mt-4 text-cap text-mist">Seluruh gambar merupakan ilustrasi pengembang.</p>
+      </Container>
+
       {/* PROGRES: tersibak mengikuti scroll */}
       <Container className="pb-24 md:pb-40">
         <div id="progres" className="mb-10 flex scroll-mt-28 flex-wrap items-end justify-between gap-6">
@@ -192,10 +212,7 @@ export default function Home() {
               Menjadi Nyata
             </Title>
           </div>
-          <p data-reveal style={order(1)} className="m-0 max-w-[26rem] text-mist">
-            Ilustrasi gedung utama dari pengembang, lalu kondisinya di lapangan pada {actual.title}.
-          </p>
-        </div>
+                  </div>
         <div data-sibak className="relative aspect-[4/3] w-full overflow-hidden md:aspect-[21/9]">
           <Image src={actual.image} alt={actual.alt} fill sizes="(min-width: 1280px) 1152px, 100vw" className="object-cover" />
           <Image src={plan.image} alt={plan.alt} fill sizes="(min-width: 1280px) 1152px, 100vw" className="sibak object-cover" />
@@ -207,9 +224,7 @@ export default function Home() {
             {plan.title}
           </span>
         </div>
-        <p className="m-0 mt-4 text-cap text-mist">
-          {plan.caption} · {actual.caption}
-        </p>
+        <p className="m-0 mt-4 text-cap text-mist">Ilustrasi pengembang dan foto lapangan, {actual.title}.</p>
       </Container>
 
       {/* CARA PEMBELIAN */}
@@ -260,9 +275,7 @@ export default function Home() {
             <Eyebrow>Lokasi</Eyebrow>
             <Title className="mt-4">Di Perbukitan Hambalang</Title>
             <p className="m-0 mt-6 text-lead">{site.address.full}</p>
-            <p className="m-0 mt-4 text-haze">
-              Dari Tol Jagorawi, keluar di exit Sirkuit Sentul, lalu ikuti Jalur Puncak 2 sekitar 5&nbsp;km.
-            </p>
+            <p className="m-0 mt-4 text-haze">Sekitar 5&nbsp;km dari exit Tol Sirkuit Sentul.</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Button href="#kunjungan" variant="sand">
                 Atur jadwal kunjungan
@@ -302,7 +315,7 @@ export default function Home() {
       <section className="border-t border-rule">
         <Container className={`${grid} ${section} items-start`}>
           <div data-reveal className="relative aspect-[4/5] w-full max-w-[440px] overflow-hidden lg:sticky lg:top-28 lg:col-span-5">
-            <Image src="/images/henry-lahan.webp" alt={`${site.henry.name} di lokasi Mahameru Memorial Park`} fill sizes="(min-width: 1024px) 440px, 100vw" className="object-cover" />
+            <Image src={site.henry.photo ?? "/images/henry-lahan.webp"} alt={`Foto ${site.henry.name}, ${site.henry.role} Mahameru Memorial Park`} fill sizes="(min-width: 1024px) 440px, 100vw" className="object-cover object-top" />
           </div>
           <div id="kunjungan" data-reveal style={order(1)} className="flex scroll-mt-28 flex-col gap-6 lg:col-span-6 lg:col-start-7">
             <Eyebrow>
@@ -311,9 +324,6 @@ export default function Home() {
             <Title>
               Bertanya Lebih Dulu, <em className="text-sand">Tanpa Kewajiban</em>
             </Title>
-            <p className="m-0 max-w-[30rem] text-haze">
-              Daftar harga, simulasi cicilan, dan jadwal kunjungan diatur langsung bersama Henry melalui WhatsApp.
-            </p>
             <div className="flex flex-wrap items-center gap-4">
               <Button href={waLink(waMessages.umum)} variant="sand" external>
                 <ChatIcon /> WhatsApp {site.henry.phoneDisplay}
