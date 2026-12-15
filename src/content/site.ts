@@ -50,7 +50,7 @@ export const site = {
     instagram: "https://www.instagram.com/rumahmewahabadi",
     tiktok: "https://www.tiktok.com/@rumahmewahabadi",
     /** Isi path foto, misalnya "/images/henry.webp". null = kotak foto kosong. */
-    photo: null as string | null,
+    photo: "/images/henry.webp" as string | null,
     since: todo("P10", "Tahun bergabung") as Val,
     replyTime: todo("P10", "Jam balas") as Val,
     greeting: todo("P10", "Sapaan 2–3 kalimat dari Henry") as Val,

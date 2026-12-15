@@ -302,7 +302,7 @@ export default function Home() {
       <section className="border-t border-rule">
         <Container className={`${grid} ${section} items-start`}>
           <div data-reveal className="relative aspect-[4/5] w-full max-w-[440px] overflow-hidden lg:sticky lg:top-28 lg:col-span-5">
-            <Image src="/images/henry-lahan.webp" alt={`${site.henry.name} di lokasi Mahameru Memorial Park`} fill sizes="(min-width: 1024px) 440px, 100vw" className="object-cover" />
+            <Image src={site.henry.photo ?? "/images/henry-lahan.webp"} alt={`Foto ${site.henry.name}, ${site.henry.role} Mahameru Memorial Park`} fill sizes="(min-width: 1024px) 440px, 100vw" className="object-cover object-top" />
           </div>
           <div id="kunjungan" data-reveal style={order(1)} className="flex scroll-mt-28 flex-col gap-6 lg:col-span-6 lg:col-start-7">
             <Eyebrow>
