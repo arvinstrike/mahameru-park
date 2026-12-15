@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { SemiPrivateDiagram, SingleBurialDiagram } from "@/components/kavling-diagram";
 import { Button, ChatIcon, Container, Eyebrow, grid, section, Title } from "@/components/ui";
 import { VisitForm } from "@/components/visit-form";
 import { faqs, gardens, hasTodo, plain, site, waLink, waMessages } from "@/content/site";
@@ -62,8 +63,9 @@ const facts = [
 ];
 
 const purchase = {
-  early: ["Harga lebih ringan", "Bisa dicicil", "Lebih leluasa memilih kavling"],
-  later: ["Harga lebih tinggi", "Tunai dan lunas", "Sesuai kavling yang tersedia"],
+  // Baris ke-n di kedua kolom saling berpasangan: kondisi, harga, pembayaran, pilihan kavling.
+  early: ["Ketenangan pikiran", "Harga lebih ringan", "Bisa dicicil", "Lebih leluasa memilih kavling"],
+  later: ["Situasi mendesak dan waktu terbatas", "Harga lebih tinggi", "Tunai dan lunas", "Sesuai kavling yang tersedia"],
 };
 
 const answered = faqs.filter((f) => !hasTodo(f.a));
@@ -176,6 +178,47 @@ export default function Home() {
         </div>
       </section>
 
+      {/* PILIHAN KAVLING: diagram, sedikit teks */}
+      <Container className="pb-24 md:pb-40">
+        <div data-reveal className="mb-12 flex flex-col gap-4">
+          <Eyebrow>Pilihan Kavling</Eyebrow>
+          <Title>Dua Tipe Kavling</Title>
+        </div>
+        <div className="grid grid-cols-1 gap-x-16 gap-y-16 md:grid-cols-2">
+          {[
+            {
+              name: "Single Burial",
+              area: "2,9–3,9 m²",
+              points: ["1 orang", "Batu nisan rata dengan tanah"],
+              diagram: <SingleBurialDiagram />,
+            },
+            {
+              name: "Semi Private",
+              area: "12,8–14,6 m²",
+              points: ["Hingga 2 orang", "Dibatasi tembok atau tanaman"],
+              diagram: <SemiPrivateDiagram />,
+            },
+          ].map((t, i) => (
+            <article key={t.name} data-reveal style={order(i)} className="flex flex-col gap-6 border-t border-rule pt-8">
+              <div className="flex flex-wrap items-baseline justify-between gap-4">
+                <h3 className="m-0 font-serif text-h3 font-medium text-sand-soft">{t.name}</h3>
+                <p className="m-0 font-serif text-h4 text-sand">{t.area}</p>
+              </div>
+              {t.diagram}
+              <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-haze">
+                {t.points.map((p) => (
+                  <li key={p} className="flex items-center gap-2">
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sand" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <p className="m-0 mt-8 text-cap text-mist">Luas dan pembatas berbeda di tiap taman. Lihat detail di halaman masing-masing taman.</p>
+      </Container>
+
       {/* GALERI */}
       <Container className="pb-24 md:pb-40">
         <div data-reveal className="mb-10 flex flex-col gap-4">
@@ -198,7 +241,7 @@ export default function Home() {
             </figure>
           ))}
         </div>
-        <p className="m-0 mt-4 text-cap text-mist">Seluruh gambar merupakan ilustrasi pengembang.</p>
+        <p className="m-0 mt-4 text-cap text-mist">Gambar merupakan rencana pengembang.</p>
       </Container>
 
       {/* PROGRES: tersibak mengikuti scroll */}
@@ -207,24 +250,25 @@ export default function Home() {
           <div data-reveal className="flex flex-col gap-4">
             <Eyebrow>Progres Pembangunan</Eyebrow>
             <Title>
-              Dari Rencana
+              Hari Ini dan
               <br />
-              Menjadi Nyata
+              Saat Selesai
             </Title>
           </div>
                   </div>
         <div data-sibak className="relative aspect-[4/3] w-full overflow-hidden md:aspect-[21/9]">
-          <Image src={actual.image} alt={actual.alt} fill sizes="(min-width: 1280px) 1152px, 100vw" className="object-cover" />
-          <Image src={plan.image} alt={plan.alt} fill sizes="(min-width: 1280px) 1152px, 100vw" className="sibak object-cover" />
+          {/* Mulai dari foto lapangan (atas), tersibak menjadi rencana gedung saat selesai (bawah). */}
+          <Image src={plan.image} alt={plan.alt} fill sizes="(min-width: 1280px) 1152px, 100vw" className="object-cover" />
+          <Image src={actual.image} alt={actual.alt} fill sizes="(min-width: 1280px) 1152px, 100vw" className="sibak object-cover" />
           <div aria-hidden="true" className="sibak-garis absolute inset-y-0 w-0.5 -translate-x-1/2 bg-sand shadow-[0_0_24px_rgba(233,211,166,0.6)]" />
-          <span className="sibak-label-foto absolute bottom-4 left-4 rounded-full bg-night/70 px-3 py-1 text-cap tracking-[0.16em] uppercase md:bottom-6 md:left-6">
+          <span className="sibak-label-akhir absolute bottom-4 left-4 rounded-full bg-night/70 px-3 py-1 text-cap tracking-[0.16em] uppercase md:bottom-6 md:left-6">
+            Saat selesai
+          </span>
+          <span className="sibak-label-awal absolute right-4 bottom-4 rounded-full bg-night/70 px-3 py-1 text-cap tracking-[0.16em] uppercase md:right-6 md:bottom-6">
             {actual.title}
           </span>
-          <span className="sibak-label-rencana absolute right-4 bottom-4 rounded-full bg-night/70 px-3 py-1 text-cap tracking-[0.16em] uppercase md:right-6 md:bottom-6">
-            {plan.title}
-          </span>
         </div>
-        <p className="m-0 mt-4 text-cap text-mist">Ilustrasi pengembang dan foto lapangan, {actual.title}.</p>
+        <p className="m-0 mt-4 text-cap text-mist">Foto lapangan {actual.title}, lalu rencana gedung utama saat selesai.</p>
       </Container>
 
       {/* CARA PEMBELIAN */}
@@ -238,6 +282,7 @@ export default function Home() {
           </div>
           <div className="mt-16 grid grid-cols-1 gap-x-16 gap-y-12 md:grid-cols-2">
             <div data-reveal>
+              <Eyebrow className="mb-2 !text-mist">Pre-need</Eyebrow>
               <h3 className="m-0 mb-6 text-lead font-semibold text-sand">Pembelian lebih awal</h3>
               <ul className="m-0 list-none border-b border-rule p-0">
                 {purchase.early.map((t) => (
@@ -246,6 +291,7 @@ export default function Home() {
               </ul>
             </div>
             <div data-reveal style={order(1)}>
+              <Eyebrow className="mb-2 !text-mist">At-need</Eyebrow>
               <h3 className="m-0 mb-6 text-lead font-semibold text-mist">Pembelian saat dibutuhkan</h3>
               <ul className="m-0 list-none border-b border-rule p-0 text-mist">
                 {purchase.later.map((t) => (
