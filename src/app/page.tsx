@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { SemiPrivateDiagram, SingleBurialDiagram } from "@/components/kavling-diagram";
-import { Button, ChatIcon, Container, Eyebrow, grid, section, Title } from "@/components/ui";
+import { Button, Container, Eyebrow, grid, InstagramIcon, section, TikTokIcon, Title, WhatsAppIcon } from "@/components/ui";
 import { VisitForm } from "@/components/visit-form";
 import { faqs, gardens, hasTodo, plain, site, waLink, waMessages } from "@/content/site";
 
@@ -109,7 +109,7 @@ export default function Home() {
             </p>
             <div data-hero-cta className="flex flex-wrap items-center gap-x-6 gap-y-4">
               <Button href={waLink(waMessages.konsultasi)} variant="sand" external>
-                Konsultasi dan Daftar Harga Gratis
+                <WhatsAppIcon onLight /> Konsultasi dan Daftar Harga Gratis
               </Button>
               <Button href="#kunjungan" variant="line">
                 Atur Jadwal Survei Gratis
@@ -302,10 +302,10 @@ export default function Home() {
           </div>
           <div className="mt-12 flex flex-wrap items-center gap-4">
             <Button href={waLink(waMessages.cicil)} variant="sand" external>
-              Minta daftar harga dan simulasi
+              <WhatsAppIcon onLight /> Minta daftar harga dan simulasi
             </Button>
             <Button href={waLink(waMessages.darurat)} variant="line" external>
-              Butuh dalam waktu dekat?
+              <WhatsAppIcon /> Butuh dalam waktu dekat?
             </Button>
           </div>
         </Container>
@@ -372,11 +372,16 @@ export default function Home() {
             </Title>
             <div className="flex flex-wrap items-center gap-4">
               <Button href={waLink(waMessages.umum)} variant="sand" external>
-                <ChatIcon /> WhatsApp {site.henry.phoneDisplay}
+                <WhatsAppIcon onLight /> WhatsApp {site.henry.phoneDisplay}
               </Button>
-              <Button href={site.henry.instagram} variant="line" external>
-                @rumahmewahabadi
-              </Button>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a href={site.henry.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-haze no-underline hover:text-sand">
+                <InstagramIcon /> {site.henry.handle}
+              </a>
+              <a href={site.henry.tiktok} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-haze no-underline hover:text-sand">
+                <TikTokIcon /> {site.henry.handle}
+              </a>
             </div>
             <div className="mt-6 border-t border-rule pt-8">
               <VisitForm />

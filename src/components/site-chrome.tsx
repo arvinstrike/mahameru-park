@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site, waLink, waMessages } from "@/content/site";
-import { ChatIcon } from "./ui";
+import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./ui";
 
 const nav = [
   { href: "/#taman", label: "Taman" },
@@ -43,7 +43,7 @@ export function SiteHeader() {
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 rounded-full border border-sand-soft/50 px-6 font-semibold text-sand-soft no-underline transition-colors duration-300 hover:bg-sand-soft hover:text-night"
             >
-              <ChatIcon /> WhatsApp
+              <WhatsAppIcon /> WhatsApp
             </a>
           </nav>
 
@@ -77,12 +77,16 @@ export function SiteFooter() {
         <div className="flex flex-col gap-2 md:col-span-6 lg:col-span-5">
           <span className="font-serif text-h4 font-medium text-sand-soft">{site.name}</span>
           <span>{site.address.full}</span>
-          <span>
-            WhatsApp {site.henry.name.split(" ")[0]}: {site.henry.phoneDisplay}
-          </span>
-          <span className="flex gap-4">
-            <a href={site.henry.instagram} className="text-haze" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href={site.henry.tiktok} className="text-haze" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a href={waLink(waMessages.umum)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-haze no-underline hover:text-sand">
+            <WhatsAppIcon className="h-4 w-4" /> {site.henry.name.split(" ")[0]} · {site.henry.phoneDisplay}
+          </a>
+          <span className="flex gap-2">
+            <a href={site.henry.instagram} aria-label="Instagram Rumah Mewah Abadi" target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full border border-rule text-haze hover:text-sand">
+              <InstagramIcon />
+            </a>
+            <a href={site.henry.tiktok} aria-label="TikTok Rumah Mewah Abadi" target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full border border-rule text-haze hover:text-sand">
+              <TikTokIcon />
+            </a>
           </span>
         </div>
         <nav aria-label="Menu footer" className="flex flex-col gap-2 md:col-span-6 lg:col-span-2">
@@ -112,7 +116,7 @@ export function MobileActionBar() {
         rel="noopener noreferrer"
         className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-sand font-semibold text-night no-underline"
       >
-        <ChatIcon /> WhatsApp
+        <WhatsAppIcon onLight /> WhatsApp
       </a>
       <Link
         href="/#kunjungan"

@@ -47,6 +47,7 @@ export const site = {
     brand: "Rumah Mewah Abadi",
     whatsapp: "6285103200881",
     phoneDisplay: "085 10 32 00 881",
+    handle: "@rumahmewahabadi",
     instagram: "https://www.instagram.com/rumahmewahabadi",
     tiktok: "https://www.tiktok.com/@rumahmewahabadi",
     /** Isi path foto, misalnya "/images/henry.webp". null = kotak foto kosong. */
