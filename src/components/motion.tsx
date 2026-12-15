@@ -8,7 +8,7 @@ import { useEffect } from "react";
  * 1. bagian bertanda [data-reveal] muncul perlahan saat masuk layar (sekali saja),
  * 2. header mendapat garis dan bayangan halus setelah halaman di-scroll,
  * 3. tombol bawah di HP baru muncul setelah tombol di bagian pembuka terlewati,
- * 4. foto progres berganti dari ilustrasi ke foto lapangan seiring scroll.
+ * 4. foto progres berganti dari foto lapangan ke rencana saat selesai seiring scroll.
  * Dijalankan ulang setiap pindah halaman.
  */
 export function Motion() {
@@ -43,7 +43,7 @@ export function Motion() {
       cleanups.push(() => window.removeEventListener("scroll", onScroll));
     }
 
-    // 4. Progres: ilustrasi tersibak menjadi foto lapangan mengikuti scroll.
+    // 4. Progres: foto lapangan tersibak menjadi rencana saat selesai mengikuti scroll.
     //    Mulai saat bingkai utuh terlihat di bawah layar, selesai sebelum keluar di atas.
     const frames = [...document.querySelectorAll<HTMLElement>("[data-sibak]")];
     if (frames.length && document.documentElement.dataset.motion) {

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { UnitTable } from "@/components/unit-table";
 import { SemiPrivateDiagram } from "@/components/kavling-diagram";
-import { Button, ChatIcon, Container, Eyebrow, grid, IllustrationTag, Title, V } from "@/components/ui";
+import { Button, ChatIcon, Container, Eyebrow, grid, Title, V } from "@/components/ui";
 import { gardens, hasTodo, plain, waLink, waMessages } from "@/content/site";
 
 // Hanya tiga halaman taman yang dibuat saat build (wajib untuk static export).
@@ -89,7 +89,6 @@ export default async function GardenPage({ params }: PageProps<"/taman/[slug]">)
             </ul>
             <figure className="relative m-0 aspect-[16/10] w-full max-w-[420px] overflow-hidden">
               <Image src={g.semiPrivate.image} alt={g.semiPrivate.alt} fill sizes="420px" className="object-cover" />
-              <IllustrationTag>Ilustrasi</IllustrationTag>
             </figure>
           </div>
           <div data-reveal style={{ "--i": 1 } as React.CSSProperties} className="lg:col-span-6 lg:col-start-7">
@@ -104,7 +103,6 @@ export default async function GardenPage({ params }: PageProps<"/taman/[slug]">)
         <Container key={f.src} className="pb-24 md:pb-32">
           <figure data-reveal className="relative m-0 aspect-[4/3] overflow-hidden md:aspect-[21/9]">
             <Image src={f.src} alt={f.alt} fill sizes="(min-width: 1280px) 1152px, 100vw" className="object-cover" />
-            <figcaption className="absolute bottom-3 left-3 rounded-full bg-night/70 px-3 py-1 text-cap text-sand-soft">Ilustrasi</figcaption>
           </figure>
         </Container>
       ))}

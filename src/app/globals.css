@@ -142,7 +142,7 @@ html[data-js] [data-bar]:not([data-shown]) {
     transform: scale(1.05);
   }
 }
-/* Progres: ilustrasi rencana tersibak dari kiri menjadi foto lapangan.
+/* Progres: foto lapangan tersibak dari kiri menjadi rencana gedung saat selesai.
  * --p (0 sampai 1) diatur oleh components/motion.tsx mengikuti posisi scroll.
  * Tanpa JavaScript, atau bila gerak dikurangi, gambar berhenti di tengah. */
 .sibak {
@@ -151,9 +151,10 @@ html[data-js] [data-bar]:not([data-shown]) {
 .sibak-garis {
   left: calc(var(--p, 0.5) * 100%);
 }
-.sibak-label-foto {
+/* Label akhir muncul, label awal memudar, mengikuti arah sibakan. */
+.sibak-label-akhir {
   opacity: clamp(0, calc(var(--p, 0.5) * 2), 1);
 }
-.sibak-label-rencana {
+.sibak-label-awal {
   opacity: clamp(0, calc(2 - var(--p, 0.5) * 2), 1);
 }

@@ -257,7 +257,7 @@ export const faqs: { q: string; a: Rich }[] = [
   },
   {
     q: "Apakah bisa dicicil?",
-    a: "Bisa, untuk pembelian lebih awal. Pembelian saat dibutuhkan dibayar tunai dan lunas.",
+    a: "Bisa, untuk pembelian lebih awal (pre-need). Pembelian saat dibutuhkan (at-need) dibayar tunai dan lunas.",
   },
   {
     q: "Taman mana yang sesuai untuk keluarga saya?",
