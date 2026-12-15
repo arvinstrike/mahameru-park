@@ -118,6 +118,8 @@ export type Garden = {
   image: string;
   imageAlt: string;
   plan: string;
+  /** Foto tambahan di halaman taman (ilustrasi dari brosur). */
+  gallery: { src: string; alt: string }[];
   priceFrom: Val;
 };
 
@@ -134,6 +136,7 @@ export const gardens: Garden[] = [
     image: "/images/amerta.webp",
     imageAlt: "Ilustrasi Taman Amerta Fajar dengan patung malaikat",
     plan: "/images/denah-amerta-fajar.webp",
+    gallery: [{ src: "/images/amerta-plaza.webp", alt: "Ilustrasi plaza patung malaikat dan deretan kavling di Taman Amerta Fajar" }],
     priceFrom: todo("P1", "Harga"),
   },
   {
@@ -150,6 +153,7 @@ export const gardens: Garden[] = [
     image: "/images/luhur.webp",
     imageAlt: "Ilustrasi Taman Luhur Mulia dengan paviliun putih",
     plan: "/images/denah-luhur-mulia.webp",
+    gallery: [{ src: "/images/luhur-panorama.webp", alt: "Ilustrasi panorama Taman Luhur Mulia dengan paviliun putih dan perbukitan" }],
     priceFrom: todo("P1", "Harga"),
   },
   {
@@ -164,6 +168,7 @@ export const gardens: Garden[] = [
     image: "/images/pusaka.webp",
     imageAlt: "Ilustrasi Taman Pusaka Utama dengan paviliun dan danau",
     plan: "/images/denah-pusaka-utama.webp",
+    gallery: [{ src: "/images/pusaka-kolam.webp", alt: "Ilustrasi paviliun Taman Pusaka Utama dengan kolam teratai dan taman bunga" }],
     priceFrom: todo("P1", "Harga"),
   },
 ];
@@ -205,23 +210,23 @@ export const unitTypes: UnitType[] = [
 export const faqs: { q: string; a: Rich }[] = [
   {
     q: "Di mana lokasi Mahameru Memorial Park?",
-    a: `${site.address.full}. Dari Jakarta lewat Tol Jagorawi, keluar di exit Sirkuit Sentul (KM 32).`,
+    a: `${site.address.full}. Sekitar 5 km dari exit Tol Sirkuit Sentul.`,
   },
   {
     q: "Apakah ada biaya perawatan tahunan?",
-    a: "Tidak ada. Cukup sekali bayar, tanpa iuran perawatan tahunan setelah pembelian.",
+    a: "Tidak ada. Cukup sekali bayar untuk selamanya.",
   },
   {
     q: "Berapa harga kavling makam di Mahameru?",
-    a: "Single Burial mulai 70 jutaan, tergantung tipe kavling dan taman. Daftar harga lengkap dapat diminta melalui WhatsApp.",
+    a: "Single Burial mulai 70 jutaan, tergantung tipe kavling dan taman.",
   },
   {
-    q: "Apakah pembayarannya dapat dicicil?",
-    a: "Dapat, untuk pembelian lebih awal. Rincian uang muka dan tenor dapat ditanyakan langsung kepada Henry. Pembelian saat dibutuhkan dibayar tunai dan lunas.",
+    q: "Apakah bisa dicicil?",
+    a: "Bisa, untuk pembelian lebih awal. Pembelian saat dibutuhkan dibayar tunai dan lunas.",
   },
   {
     q: "Taman mana yang sesuai untuk keluarga saya?",
-    a: "Amerta Fajar bersifat universal, Luhur Mulia untuk keluarga Muslim dengan seluruh kavling menghadap kiblat, dan Pusaka Utama bergaya Tionghoa di tepi danau. Henry dapat membantu memilih sesuai kebutuhan keluarga.",
+    a: "Amerta Fajar (universal), Luhur Mulia (Muslim), dan Pusaka Utama (Tionghoa).",
   },
   {
     q: "Apakah sudah dapat digunakan untuk pemakaman saat ini?",

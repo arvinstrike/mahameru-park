@@ -93,10 +93,9 @@ export function SiteFooter() {
           ))}
         </nav>
         <p className="m-0 md:col-span-12 lg:col-span-5">
-          Situs ini dikelola oleh {site.henry.name} ({site.henry.brand}), {site.henry.role} {site.name}. Situs resmi
-          pengelola: <a href={site.officialUrl} className="text-haze" rel="noopener">{site.officialLabel}</a>. Gambar
-          bertanda ilustrasi merupakan rencana pengembang. Harga, informasi, dan spesifikasi dapat berubah sesuai
-          ketentuan pengembang.
+          Dikelola oleh {site.henry.name}, {site.henry.role}. Situs resmi pengelola:{" "}
+          <a href={site.officialUrl} className="text-haze" rel="noopener">{site.officialLabel}</a>. Gambar ilustrasi dan
+          harga dapat berubah.
         </p>
       </div>
     </footer>
