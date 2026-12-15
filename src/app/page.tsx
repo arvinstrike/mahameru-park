@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { SemiPrivateDiagram, SingleBurialDiagram } from "@/components/kavling-diagram";
-import { Button, Container, Eyebrow, grid, InstagramIcon, section, TikTokIcon, Title, WhatsAppIcon } from "@/components/ui";
+import { ContactList } from "@/components/site-chrome";
+import { Button, Container, Eyebrow, grid, section, Title, WhatsAppIcon } from "@/components/ui";
 import { VisitForm } from "@/components/visit-form";
 import { faqs, gardens, hasTodo, plain, site, waLink, waMessages } from "@/content/site";
 
@@ -383,19 +384,8 @@ export default function Home() {
             <Title>
               Konsultasi <em className="text-sand">bersama Henry</em>
             </Title>
-            <div className="flex flex-wrap items-center gap-4">
-              <Button href={waLink(waMessages.umum)} variant="sand" external>
-                <WhatsAppIcon onLight /> WhatsApp {site.henry.phoneDisplay}
-              </Button>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <a href={site.henry.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-haze no-underline hover:text-sand">
-                <InstagramIcon /> {site.henry.handle}
-              </a>
-              <a href={site.henry.tiktok} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-haze no-underline hover:text-sand">
-                <TikTokIcon /> {site.henry.handle}
-              </a>
-            </div>
+            {/* Cukup baris kontak; aksi utama di bagian ini adalah formulir kunjungan di bawahnya. */}
+            <ContactList large />
           </div>
         </Container>
 

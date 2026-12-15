@@ -77,27 +77,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-2 md:col-span-6 lg:col-span-5">
           <span className="font-serif text-h4 font-medium text-sand-soft">{site.name}</span>
           <span>{site.address.full}</span>
-          {/* Tiga kontak dengan gaya yang sama: ikon 18px + teks, sejajar di tepi kiri. */}
-          <ul className="m-0 mt-2 flex list-none flex-col p-0">
-            {[
-              { href: waLink(waMessages.umum), icon: <WhatsAppIcon />, label: site.henry.phoneDisplay, name: "WhatsApp" },
-              { href: site.henry.instagram, icon: <InstagramIcon />, label: site.henry.handle, name: "Instagram" },
-              { href: site.henry.tiktok, icon: <TikTokIcon />, label: site.henry.handle, name: "TikTok" },
-            ].map((c) => (
-              <li key={c.name}>
-                <a
-                  href={c.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${c.name} ${c.label}`}
-                  className="inline-flex min-h-9 items-center gap-3 text-haze no-underline transition-colors duration-300 hover:text-sand"
-                >
-                  {c.icon}
-                  {c.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <ContactList className="mt-2" />
         </div>
         <nav aria-label="Menu footer" className="flex flex-col gap-2 md:col-span-6 lg:col-span-2">
           {nav.map((n) => (
@@ -135,5 +115,35 @@ export function MobileActionBar() {
         Atur kunjungan
       </Link>
     </div>
+  );
+}
+
+/**
+ * Kontak Henry: WhatsApp, Instagram, TikTok dalam satu gaya (ikon + teks, sejajar di tepi kiri).
+ * Dipakai di footer dan di bagian Henry, supaya tampilannya selalu sama.
+ */
+export function ContactList({ large = false, className = "" }: { large?: boolean; className?: string }) {
+  const contacts = [
+    { href: waLink(waMessages.umum), icon: <WhatsAppIcon />, label: site.henry.phoneDisplay, name: "WhatsApp" },
+    { href: site.henry.instagram, icon: <InstagramIcon />, label: site.henry.handle, name: "Instagram" },
+    { href: site.henry.tiktok, icon: <TikTokIcon />, label: site.henry.handle, name: "TikTok" },
+  ];
+  return (
+    <ul className={`m-0 flex list-none flex-col p-0 ${large ? "gap-1 text-body md:text-lead" : ""} ${className}`}>
+      {contacts.map((c) => (
+        <li key={c.name}>
+          <a
+            href={c.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${c.name} ${c.label}`}
+            className={`inline-flex items-center gap-3 text-haze no-underline transition-colors duration-300 hover:text-sand ${large ? "min-h-11" : "min-h-9"}`}
+          >
+            {c.icon}
+            {c.label}
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
