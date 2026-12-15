@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { gardens, waLink } from "@/content/site";
+import { WhatsAppIcon } from "./ui";
 
 const field =
   "border-0 border-b border-sand-soft/40 bg-transparent px-0 py-3 text-body font-normal text-sand-soft [color-scheme:dark] placeholder:text-mist focus:border-sand focus:outline-none";
@@ -45,11 +46,11 @@ export function VisitForm({ children }: { children?: React.ReactNode }) {
 
   return (
     <form
+      aria-label="Atur jadwal kunjungan"
       onSubmit={onSubmit}
       noValidate
       className="flex min-w-0 flex-col gap-6"
     >
-      <h3 className="m-0 text-lead font-semibold text-sand-soft">Atur jadwal kunjungan</h3>
       {children}
       <label className="flex flex-col gap-1 text-cap text-mist">
         Nama
@@ -83,9 +84,9 @@ export function VisitForm({ children }: { children?: React.ReactNode }) {
       )}
       <button
         type="submit"
-        className="min-h-12 cursor-pointer self-start rounded-full bg-sand px-8 py-3 font-semibold text-night transition-colors duration-300 hover:bg-[#f1dfba]"
+        className="inline-flex min-h-12 cursor-pointer items-center gap-2 self-start rounded-full bg-sand px-8 py-3 font-semibold text-night transition-colors duration-300 hover:bg-[#f1dfba]"
       >
-        Kirim melalui WhatsApp
+        <WhatsAppIcon onLight /> Kirim melalui WhatsApp
       </button>
       <p className="m-0 text-cap text-mist">
         Data Anda tidak disimpan di situs ini. Tombol di atas membuka WhatsApp Henry dengan pesan yang sudah terisi.

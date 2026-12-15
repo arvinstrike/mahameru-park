@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { SemiPrivateDiagram, SingleBurialDiagram } from "@/components/kavling-diagram";
-import { Button, ChatIcon, Container, Eyebrow, grid, section, Title } from "@/components/ui";
+import { ContactList } from "@/components/site-chrome";
+import { Button, Container, Eyebrow, grid, section, Title, WhatsAppIcon } from "@/components/ui";
 import { VisitForm } from "@/components/visit-form";
 import { faqs, gardens, hasTodo, plain, site, waLink, waMessages } from "@/content/site";
 
@@ -109,10 +110,10 @@ export default function Home() {
             </p>
             <div data-hero-cta className="flex flex-wrap items-center gap-x-6 gap-y-4">
               <Button href={waLink(waMessages.konsultasi)} variant="sand" external>
-                Konsultasi dan Daftar Harga Gratis
+                <WhatsAppIcon onLight /> Konsultasi
               </Button>
               <Button href="#kunjungan" variant="line">
-                Atur Jadwal Survei Gratis
+                Atur Jadwal Survei
               </Button>
             </div>
           </div>
@@ -248,12 +249,9 @@ export default function Home() {
       <Container className="pb-24 md:pb-40">
         <div id="progres" className="mb-10 flex scroll-mt-28 flex-wrap items-end justify-between gap-6">
           <div data-reveal className="flex flex-col gap-4">
-            <Eyebrow>Progres Pembangunan</Eyebrow>
-            <Title>
-              Hari Ini dan
-              <br />
-              Saat Selesai
-            </Title>
+            {/* Judul cukup "Progres Pembangunan"; label kecil di atasnya memberi kabar kapan foto diperbarui. */}
+            <Eyebrow>Pembaruan {actual.title}</Eyebrow>
+            <Title>Progres Pembangunan</Title>
           </div>
                   </div>
         <div data-sibak className="relative aspect-[4/3] w-full overflow-hidden md:aspect-[21/9]">
@@ -280,33 +278,49 @@ export default function Home() {
               Lebih Awal, <em className="text-sand">Lebih Ringan</em>
             </Title>
           </div>
-          <div className="mt-16 grid grid-cols-1 gap-x-16 gap-y-12 md:grid-cols-2">
-            <div data-reveal>
-              <Eyebrow className="mb-2 !text-mist">Pre-need</Eyebrow>
-              <h3 className="m-0 mb-6 text-lead font-semibold text-sand">Pembelian lebih awal</h3>
-              <ul className="m-0 list-none border-b border-rule p-0">
-                {purchase.early.map((t) => (
-                  <li key={t} className="border-t border-rule py-4">{t}</li>
-                ))}
-              </ul>
-            </div>
-            <div data-reveal style={order(1)}>
-              <Eyebrow className="mb-2 !text-mist">At-need</Eyebrow>
-              <h3 className="m-0 mb-6 text-lead font-semibold text-mist">Pembelian saat dibutuhkan</h3>
-              <ul className="m-0 list-none border-b border-rule p-0 text-mist">
-                {purchase.later.map((t) => (
-                  <li key={t} className="border-t border-rule py-4">{t}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <div className="mt-12 flex flex-wrap items-center gap-4">
-            <Button href={waLink(waMessages.cicil)} variant="sand" external>
-              Minta daftar harga dan simulasi
-            </Button>
-            <Button href={waLink(waMessages.darurat)} variant="line" external>
-              Butuh dalam waktu dekat?
-            </Button>
+          {/*
+            Dua kolom berbagi baris (subgrid): judul, empat poin, tombol. Baris ke-n kiri dan kanan
+            selalu sejajar walau ada teks yang pecah dua baris. Isi kedua kolom sama terangnya;
+            Pre-need ditonjolkan lewat judul emas dan tombol utama saja.
+          */}
+          <div className="mt-16 grid grid-cols-1 gap-x-16 gap-y-12 md:grid-cols-2 md:gap-y-0">
+            {[
+              {
+                tag: "Pre-need",
+                title: "Pembelian lebih awal",
+                titleClass: "text-sand",
+                points: purchase.early,
+                cta: (
+                  <Button href={waLink(waMessages.cicil)} variant="sand" external>
+                    <WhatsAppIcon onLight /> Minta daftar harga dan simulasi
+                  </Button>
+                ),
+              },
+              {
+                tag: "At-need",
+                title: "Pembelian saat dibutuhkan",
+                titleClass: "text-sand-soft",
+                points: purchase.later,
+                cta: (
+                  <Button href={waLink(waMessages.darurat)} variant="outline-light" external>
+                    <WhatsAppIcon /> Minta bantuan segera
+                  </Button>
+                ),
+              },
+            ].map((c, i) => (
+              <div key={c.tag} data-reveal style={order(i)} className="flex flex-col md:row-span-6 md:grid md:grid-rows-subgrid">
+                <div className="pb-6">
+                  <Eyebrow className="mb-2 !text-mist">{c.tag}</Eyebrow>
+                  <h3 className={`m-0 text-lead font-semibold ${c.titleClass}`}>{c.title}</h3>
+                </div>
+                <ul className="m-0 flex list-none flex-col border-b border-rule p-0 md:row-span-4 md:grid md:grid-rows-subgrid">
+                  {c.points.map((t) => (
+                    <li key={t} className="flex items-center border-t border-rule py-4">{t}</li>
+                  ))}
+                </ul>
+                <div className="pt-8">{c.cta}</div>
+              </div>
+            ))}
           </div>
         </Container>
       </section>
@@ -357,28 +371,32 @@ export default function Home() {
         </div>
       </Container>
 
-      {/* HENRY + KUNJUNGAN */}
+      {/* HENRY: foto dan kontak sejajar di tengah, tanpa elemen yang menempel saat di-scroll */}
       <section className="border-t border-rule">
-        <Container className={`${grid} ${section} items-start`}>
-          <div data-reveal className="relative aspect-[4/5] w-full max-w-[440px] overflow-hidden lg:sticky lg:top-28 lg:col-span-5">
+        <Container className={`${grid} items-center pt-24 pb-16 md:pt-40 md:pb-24`}>
+          <div data-reveal className="relative aspect-[4/5] w-full max-w-[440px] overflow-hidden lg:col-span-5">
             <Image src={site.henry.photo ?? "/images/henry-lahan.webp"} alt={`Foto ${site.henry.name}, ${site.henry.role} Mahameru Memorial Park`} fill sizes="(min-width: 1024px) 440px, 100vw" className="object-cover object-top" />
           </div>
-          <div id="kunjungan" data-reveal style={order(1)} className="flex scroll-mt-28 flex-col gap-6 lg:col-span-6 lg:col-start-7">
+          <div data-reveal style={order(1)} className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
             <Eyebrow>
               {site.henry.name} · {site.henry.role}
             </Eyebrow>
             <Title>
-              Bertanya Lebih Dulu, <em className="text-sand">Tanpa Kewajiban</em>
+              Konsultasi <em className="text-sand">bersama Henry</em>
             </Title>
-            <div className="flex flex-wrap items-center gap-4">
-              <Button href={waLink(waMessages.umum)} variant="sand" external>
-                <ChatIcon /> WhatsApp {site.henry.phoneDisplay}
-              </Button>
-              <Button href={site.henry.instagram} variant="line" external>
-                @rumahmewahabadi
-              </Button>
+            {/* Cukup baris kontak; aksi utama di bagian ini adalah formulir kunjungan di bawahnya. */}
+            <ContactList large />
+          </div>
+        </Container>
+
+        {/* KUNJUNGAN: baris sendiri, judul pendek di kiri, formulir di kanan */}
+        <Container className="pb-24 md:pb-40">
+          <div id="kunjungan" className={`${grid} scroll-mt-28 border-t border-rule pt-12 md:pt-16`}>
+            <div data-reveal className="flex flex-col gap-4 lg:col-span-4">
+              <Eyebrow>Survei Lokasi</Eyebrow>
+              <h2 className="m-0 font-serif text-h3 font-medium text-sand-soft md:text-h2">Lihat Langsung ke Lokasi</h2>
             </div>
-            <div className="mt-6 border-t border-rule pt-8">
+            <div data-reveal style={order(1)} className="lg:col-span-7 lg:col-start-6">
               <VisitForm />
             </div>
           </div>

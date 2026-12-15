@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site, waLink, waMessages } from "@/content/site";
-import { ChatIcon } from "./ui";
+import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./ui";
 
 const nav = [
   { href: "/#taman", label: "Taman" },
@@ -28,10 +28,10 @@ export function SiteHeader() {
         <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-6 px-6 md:px-8 lg:px-16">
           <Link href="/" className="flex min-w-0 items-center gap-3 text-sand-soft no-underline">
             <Image src="/images/logo-mandala.png" alt="Logo Mahameru" width={40} height={40} priority className="h-10 w-10 object-contain" />
-            <span className="font-serif text-lead leading-none font-semibold md:text-h4">{site.name}</span>
+            <span className="font-serif text-lead leading-none font-semibold whitespace-nowrap md:text-h4">{site.name}</span>
           </Link>
 
-          <nav aria-label="Menu utama" className="hidden items-center gap-8 lg:flex">
+          <nav aria-label="Menu utama" className="hidden items-center gap-8 xl:flex">
             {nav.map((n) => (
               <Link key={n.href} href={n.href} className="text-sand-soft no-underline transition-colors duration-300 hover:text-sand">
                 {n.label}
@@ -43,11 +43,11 @@ export function SiteHeader() {
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 rounded-full border border-sand-soft/50 px-6 font-semibold text-sand-soft no-underline transition-colors duration-300 hover:bg-sand-soft hover:text-night"
             >
-              <ChatIcon /> WhatsApp
+              <WhatsAppIcon /> WhatsApp
             </a>
           </nav>
 
-          <details className="relative lg:hidden">
+          <details className="relative xl:hidden">
             <summary
               aria-label="Buka menu"
               className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-sand-soft/50 text-sand-soft"
@@ -77,13 +77,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-2 md:col-span-6 lg:col-span-5">
           <span className="font-serif text-h4 font-medium text-sand-soft">{site.name}</span>
           <span>{site.address.full}</span>
-          <span>
-            WhatsApp {site.henry.name.split(" ")[0]}: {site.henry.phoneDisplay}
-          </span>
-          <span className="flex gap-4">
-            <a href={site.henry.instagram} className="text-haze" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href={site.henry.tiktok} className="text-haze" target="_blank" rel="noopener noreferrer">TikTok</a>
-          </span>
+          <ContactList className="mt-2" />
         </div>
         <nav aria-label="Menu footer" className="flex flex-col gap-2 md:col-span-6 lg:col-span-2">
           {nav.map((n) => (
@@ -112,7 +106,7 @@ export function MobileActionBar() {
         rel="noopener noreferrer"
         className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-sand font-semibold text-night no-underline"
       >
-        <ChatIcon /> WhatsApp
+        <WhatsAppIcon onLight /> WhatsApp
       </a>
       <Link
         href="/#kunjungan"
@@ -121,5 +115,35 @@ export function MobileActionBar() {
         Atur kunjungan
       </Link>
     </div>
+  );
+}
+
+/**
+ * Kontak Henry: WhatsApp, Instagram, TikTok dalam satu gaya (ikon + teks, sejajar di tepi kiri).
+ * Dipakai di footer dan di bagian Henry, supaya tampilannya selalu sama.
+ */
+export function ContactList({ large = false, className = "" }: { large?: boolean; className?: string }) {
+  const contacts = [
+    { href: waLink(waMessages.umum), icon: <WhatsAppIcon />, label: site.henry.phoneDisplay, name: "WhatsApp" },
+    { href: site.henry.instagram, icon: <InstagramIcon />, label: site.henry.handle, name: "Instagram" },
+    { href: site.henry.tiktok, icon: <TikTokIcon />, label: site.henry.handle, name: "TikTok" },
+  ];
+  return (
+    <ul className={`m-0 flex list-none flex-col p-0 ${large ? "gap-1 text-body md:text-lead" : ""} ${className}`}>
+      {contacts.map((c) => (
+        <li key={c.name}>
+          <a
+            href={c.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${c.name} ${c.label}`}
+            className={`inline-flex items-center gap-3 text-haze no-underline transition-colors duration-300 hover:text-sand ${large ? "min-h-11" : "min-h-9"}`}
+          >
+            {c.icon}
+            {c.label}
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }

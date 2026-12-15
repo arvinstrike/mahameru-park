@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { UnitTable } from "@/components/unit-table";
 import { SemiPrivateDiagram } from "@/components/kavling-diagram";
-import { Button, ChatIcon, Container, Eyebrow, grid, Title, V } from "@/components/ui";
+import { Button, Container, Eyebrow, grid, Title, V, WhatsAppIcon } from "@/components/ui";
 import { gardens, hasTodo, plain, waLink, waMessages } from "@/content/site";
 
 // Hanya tiga halaman taman yang dibuat saat build (wajib untuk static export).
@@ -52,7 +52,7 @@ export default async function GardenPage({ params }: PageProps<"/taman/[slug]">)
               <p className="m-0 max-w-[32rem] text-body text-haze md:text-lead">{g.description}</p>
               <div data-hero-cta className="flex flex-wrap items-center gap-4">
                 <Button href={waLink(waMessages.taman(g.name))} variant="sand" external>
-                  <ChatIcon /> Tanyakan harga dan ketersediaan
+                  <WhatsAppIcon onLight /> Tanyakan harga dan ketersediaan
                 </Button>
                 <Button href="/#kunjungan" variant="line">Atur kunjungan</Button>
               </div>
@@ -132,7 +132,7 @@ export default async function GardenPage({ params }: PageProps<"/taman/[slug]">)
           </Title>
           <div className="lg:col-span-4 lg:justify-self-end">
             <Button href={waLink(waMessages.taman(g.name))} variant="sand" external>
-              Tanya melalui WhatsApp
+              <WhatsAppIcon onLight /> Tanya melalui WhatsApp
             </Button>
           </div>
         </Container>
