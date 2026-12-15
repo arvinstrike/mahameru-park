@@ -109,10 +109,10 @@ export default function Home() {
             </p>
             <div data-hero-cta className="flex flex-wrap items-center gap-x-6 gap-y-4">
               <Button href={waLink(waMessages.konsultasi)} variant="sand" external>
-                <WhatsAppIcon onLight /> Konsultasi dan Daftar Harga Gratis
+                <WhatsAppIcon onLight /> Konsultasi
               </Button>
               <Button href="#kunjungan" variant="line">
-                Atur Jadwal Survei Gratis
+                Atur Jadwal Survei
               </Button>
             </div>
           </div>
@@ -248,12 +248,9 @@ export default function Home() {
       <Container className="pb-24 md:pb-40">
         <div id="progres" className="mb-10 flex scroll-mt-28 flex-wrap items-end justify-between gap-6">
           <div data-reveal className="flex flex-col gap-4">
-            <Eyebrow>Progres Pembangunan</Eyebrow>
-            <Title>
-              Hari Ini dan
-              <br />
-              Saat Selesai
-            </Title>
+            {/* Judul cukup "Progres Pembangunan"; label kecil di atasnya memberi kabar kapan foto diperbarui. */}
+            <Eyebrow>Pembaruan {actual.title}</Eyebrow>
+            <Title>Progres Pembangunan</Title>
           </div>
                   </div>
         <div data-sibak className="relative aspect-[4/3] w-full overflow-hidden md:aspect-[21/9]">
@@ -384,7 +381,7 @@ export default function Home() {
               {site.henry.name} · {site.henry.role}
             </Eyebrow>
             <Title>
-              Konsultasi Gratis <em className="text-sand">bersama Henry</em>
+              Konsultasi <em className="text-sand">bersama Henry</em>
             </Title>
             <div className="flex flex-wrap items-center gap-4">
               <Button href={waLink(waMessages.umum)} variant="sand" external>
