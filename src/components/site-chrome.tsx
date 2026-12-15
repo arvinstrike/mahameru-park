@@ -77,17 +77,27 @@ export function SiteFooter() {
         <div className="flex flex-col gap-2 md:col-span-6 lg:col-span-5">
           <span className="font-serif text-h4 font-medium text-sand-soft">{site.name}</span>
           <span>{site.address.full}</span>
-          <a href={waLink(waMessages.umum)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-haze no-underline hover:text-sand">
-            <WhatsAppIcon className="h-4 w-4" /> {site.henry.name.split(" ")[0]} · {site.henry.phoneDisplay}
-          </a>
-          <span className="flex gap-2">
-            <a href={site.henry.instagram} aria-label="Instagram Rumah Mewah Abadi" target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full border border-rule text-haze hover:text-sand">
-              <InstagramIcon />
-            </a>
-            <a href={site.henry.tiktok} aria-label="TikTok Rumah Mewah Abadi" target="_blank" rel="noopener noreferrer" className="flex h-11 w-11 items-center justify-center rounded-full border border-rule text-haze hover:text-sand">
-              <TikTokIcon />
-            </a>
-          </span>
+          {/* Tiga kontak dengan gaya yang sama: ikon 18px + teks, sejajar di tepi kiri. */}
+          <ul className="m-0 mt-2 flex list-none flex-col p-0">
+            {[
+              { href: waLink(waMessages.umum), icon: <WhatsAppIcon />, label: site.henry.phoneDisplay, name: "WhatsApp" },
+              { href: site.henry.instagram, icon: <InstagramIcon />, label: site.henry.handle, name: "Instagram" },
+              { href: site.henry.tiktok, icon: <TikTokIcon />, label: site.henry.handle, name: "TikTok" },
+            ].map((c) => (
+              <li key={c.name}>
+                <a
+                  href={c.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${c.name} ${c.label}`}
+                  className="inline-flex min-h-9 items-center gap-3 text-haze no-underline transition-colors duration-300 hover:text-sand"
+                >
+                  {c.icon}
+                  {c.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <nav aria-label="Menu footer" className="flex flex-col gap-2 md:col-span-6 lg:col-span-2">
           {nav.map((n) => (

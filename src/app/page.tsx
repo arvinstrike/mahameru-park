@@ -289,6 +289,9 @@ export default function Home() {
                   <li key={t} className="border-t border-rule py-4">{t}</li>
                 ))}
               </ul>
+              <Button href={waLink(waMessages.cicil)} variant="sand" className="mt-8" external>
+                <WhatsAppIcon onLight /> Minta daftar harga dan simulasi
+              </Button>
             </div>
             <div data-reveal style={order(1)}>
               <Eyebrow className="mb-2 !text-mist">At-need</Eyebrow>
@@ -298,15 +301,10 @@ export default function Home() {
                   <li key={t} className="border-t border-rule py-4">{t}</li>
                 ))}
               </ul>
+              <Button href={waLink(waMessages.darurat)} variant="outline-light" className="mt-8" external>
+                <WhatsAppIcon /> Butuh dalam waktu dekat?
+              </Button>
             </div>
-          </div>
-          <div className="mt-12 flex flex-wrap items-center gap-4">
-            <Button href={waLink(waMessages.cicil)} variant="sand" external>
-              <WhatsAppIcon onLight /> Minta daftar harga dan simulasi
-            </Button>
-            <Button href={waLink(waMessages.darurat)} variant="line" external>
-              <WhatsAppIcon /> Butuh dalam waktu dekat?
-            </Button>
           </div>
         </Container>
       </section>
@@ -357,13 +355,13 @@ export default function Home() {
         </div>
       </Container>
 
-      {/* HENRY + KUNJUNGAN */}
+      {/* HENRY: foto dan kontak sejajar di tengah, tanpa elemen yang menempel saat di-scroll */}
       <section className="border-t border-rule">
-        <Container className={`${grid} ${section} items-start`}>
-          <div data-reveal className="relative aspect-[4/5] w-full max-w-[440px] overflow-hidden lg:sticky lg:top-28 lg:col-span-5">
+        <Container className={`${grid} items-center pt-24 pb-16 md:pt-40 md:pb-24`}>
+          <div data-reveal className="relative aspect-[4/5] w-full max-w-[440px] overflow-hidden lg:col-span-5">
             <Image src={site.henry.photo ?? "/images/henry-lahan.webp"} alt={`Foto ${site.henry.name}, ${site.henry.role} Mahameru Memorial Park`} fill sizes="(min-width: 1024px) 440px, 100vw" className="object-cover object-top" />
           </div>
-          <div id="kunjungan" data-reveal style={order(1)} className="flex scroll-mt-28 flex-col gap-6 lg:col-span-6 lg:col-start-7">
+          <div data-reveal style={order(1)} className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
             <Eyebrow>
               {site.henry.name} · {site.henry.role}
             </Eyebrow>
@@ -383,7 +381,17 @@ export default function Home() {
                 <TikTokIcon /> {site.henry.handle}
               </a>
             </div>
-            <div className="mt-6 border-t border-rule pt-8">
+          </div>
+        </Container>
+
+        {/* KUNJUNGAN: baris sendiri, judul pendek di kiri, formulir di kanan */}
+        <Container className="pb-24 md:pb-40">
+          <div id="kunjungan" className={`${grid} scroll-mt-28 border-t border-rule pt-12 md:pt-16`}>
+            <div data-reveal className="flex flex-col gap-4 lg:col-span-4">
+              <Eyebrow>Survei Lokasi</Eyebrow>
+              <h2 className="m-0 font-serif text-h3 font-medium text-sand-soft md:text-h2">Lihat Langsung ke Lokasi</h2>
+            </div>
+            <div data-reveal style={order(1)} className="lg:col-span-7 lg:col-start-6">
               <VisitForm />
             </div>
           </div>
