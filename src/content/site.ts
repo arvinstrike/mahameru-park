@@ -46,7 +46,7 @@ export const site = {
     role: "Family Service Counselor",
     brand: "Rumah Mewah Abadi",
     whatsapp: "6285103200881",
-    phoneDisplay: "0851 0320 0881",
+    phoneDisplay: "085 10 32 00 881",
     instagram: "https://www.instagram.com/rumahmewahabadi",
     tiktok: "https://www.tiktok.com/@rumahmewahabadi",
     /** Isi path foto, misalnya "/images/henry.webp". null = kotak foto kosong. */
@@ -159,10 +159,10 @@ export const gardens: Garden[] = [
   {
     slug: "pusaka-utama",
     name: "Taman Pusaka Utama",
-    label: "Tionghoa",
+    label: "Chinese",
     tone: { bg: "#F5E3DF", fg: "#7E2C24" },
     audience: ["Untuk ", todo("P7", "Siapa")],
-    description: "Ditata di tepi danau, dilengkapi paviliun bergaya Tionghoa.",
+    description: "Ditata di tepi danau, dilengkapi paviliun bergaya Chinese.",
     detail:
       "Tersedia Single Burial berukuran 1,5 × 2,6 m (3,9 m²), Single Burial Special seluas 3,9 m², dan Semi Private seluas 12,8–14,6 m² dengan tanaman pembatas di bagian belakang.",
     image: "/images/pusaka.webp",
@@ -226,7 +226,7 @@ export const faqs: { q: string; a: Rich }[] = [
   },
   {
     q: "Taman mana yang sesuai untuk keluarga saya?",
-    a: "Amerta Fajar (universal), Luhur Mulia (Muslim), dan Pusaka Utama (Tionghoa).",
+    a: "Amerta Fajar (universal), Luhur Mulia (Muslim), dan Pusaka Utama (Chinese).",
   },
   {
     q: "Apakah sudah dapat digunakan untuk pemakaman saat ini?",
