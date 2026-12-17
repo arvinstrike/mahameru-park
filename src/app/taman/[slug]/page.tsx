@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { UnitTable } from "@/components/unit-table";
 import { SemiPrivateDiagram } from "@/components/kavling-diagram";
 import { Button, Container, Eyebrow, grid, Title, V, WhatsAppIcon } from "@/components/ui";
-import { gardens, hasTodo, plain, waLink, waMessages } from "@/content/site";
+import { gardens, hasTodo, kiblatCertificate, plain, waLink, waMessages } from "@/content/site";
 
 // Hanya tiga halaman taman yang dibuat saat build (wajib untuk static export).
 export const dynamicParams = false;
@@ -72,6 +72,53 @@ export default async function GardenPage({ params }: PageProps<"/taman/[slug]">)
           <UnitTable only={g.slug} />
         </div>
       </Container>
+
+      {/* SERTIFIKAT ARAH KIBLAT: hanya untuk taman yang ditandai kiblat */}
+      {g.kiblat && (
+        <Container className="pb-24 md:pb-32">
+          <div className={`${grid} items-center border-t border-rule pt-12`}>
+            <a
+              data-reveal
+              href={kiblatCertificate.image}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block w-full max-w-[360px] lg:col-span-4"
+            >
+              <Image
+                src={kiblatCertificate.image}
+                alt={`Sertifikat Pengukuran Arah Kiblat Mahameru Memorial Park dari ${kiblatCertificate.issuer}, nomor ${kiblatCertificate.number}`}
+                width={900}
+                height={1339}
+                sizes="360px"
+                className="h-auto w-full"
+              />
+            </a>
+            <div data-reveal style={{ "--i": 1 } as React.CSSProperties} className="flex flex-col gap-6 lg:col-span-7 lg:col-start-6">
+              <Eyebrow>Sertifikat</Eyebrow>
+              <Title>Arah Kiblat Bersertifikat</Title>
+              <p className="m-0 text-haze md:text-lead">
+                Arah kiblat di Mahameru telah diukur dan disertifikasi oleh {kiblatCertificate.issuer}.
+              </p>
+              <dl className="m-0 grid grid-cols-2 gap-x-8 gap-y-4 border-t border-rule pt-6">
+                {[
+                  ["Nomor", kiblatCertificate.number],
+                  ["Tanggal", kiblatCertificate.date],
+                  ["Arah kiblat", kiblatCertificate.azimuth],
+                ].map(([k, v], i) => (
+                  <div key={k} className={i === 0 ? "col-span-2" : ""}>
+                    <dt className="text-cap text-mist">{k}</dt>
+                    <dd className="m-0 break-words text-sand-soft">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="m-0 text-cap text-mist">
+                Tanda tangan dan NIP pejabat sengaja diburamkan. Dokumen asli dapat dilihat saat survei atau diminta
+                kepada Henry.
+              </p>
+            </div>
+          </div>
+        </Container>
+      )}
 
       {/* SEMI PRIVATE: dari brosur site plan taman ini */}
       <Container className="pb-24 md:pb-32">
