@@ -116,6 +116,10 @@ export type Garden = {
   detail: Rich;
   /** Info tambahan yang hanya tampil di halaman taman. */
   extra?: Rich;
+  /** Label singkat di panel beranda, misalnya bukti sertifikat. */
+  badge?: string;
+  /** Tampilkan blok sertifikat arah kiblat di halaman taman ini. */
+  kiblat?: boolean;
   image: string;
   imageAlt: string;
   plan: string;
@@ -158,7 +162,8 @@ export const gardens: Garden[] = [
       "Seluruh kavling menghadap kiblat, dilengkapi musala di dalam taman.",
     detail:
       "Tersedia Single Burial seluas 3,9 m² dengan gundukan tanah dan Semi Private seluas 12,8–14,6 m². Seluruh kavling menghadap kiblat.",
-    extra: ["Sertifikat arah kiblat: ", todo("P13", "Ada?")],
+    badge: "Arah kiblat bersertifikat Kemenag",
+    kiblat: true,
     image: "/images/luhur.webp",
     imageAlt: "Ilustrasi Taman Luhur Mulia dengan paviliun putih",
     plan: "/images/denah-luhur-mulia.webp",
@@ -207,6 +212,18 @@ export type UnitType = {
  * Denah Semi Private dari brosur: satu blok berisi tiga unit, kedalaman 4 m
  * (3,5 m kavling + 0,5 m jalur depan). Unit ujung 3,65 m, unit tengah 3,2 m.
  */
+/**
+ * Sertifikat Pengukuran Arah Kiblat untuk musala dan pemakaman Mahameru.
+ * Gambar di situs: tanda tangan dan NIP pejabat diburamkan; dokumen asli dapat diminta ke Henry.
+ */
+export const kiblatCertificate = {
+  issuer: "Kantor Kementerian Agama Kabupaten Bogor",
+  number: "6574/Kk.10.01/BA.00.1/11/2026",
+  date: "30 November 2026",
+  azimuth: "295°15'2,04\"",
+  image: "/images/sertifikat-kiblat.webp",
+};
+
 export const semiPrivateLayout = {
   depth: "4 m",
   units: [
@@ -263,6 +280,10 @@ export const faqs: { q: string; a: Rich }[] = [
   {
     q: "Taman mana yang sesuai untuk keluarga saya?",
     a: "Amerta Fajar (universal), Luhur Mulia (Muslim), dan Pusaka Utama (Chinese).",
+  },
+  {
+    q: "Apakah arah kiblatnya sudah diverifikasi?",
+    a: "Sudah. Arah kiblat di Mahameru telah diukur dan disertifikasi oleh Kantor Kementerian Agama Kabupaten Bogor pada 30 November 2026.",
   },
   {
     q: "Apakah sudah dapat digunakan untuk pemakaman saat ini?",

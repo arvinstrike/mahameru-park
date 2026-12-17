@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { SemiPrivateDiagram, SingleBurialDiagram } from "@/components/kavling-diagram";
 import { ContactList } from "@/components/site-chrome";
-import { Button, Container, Eyebrow, grid, section, Title, WhatsAppIcon } from "@/components/ui";
+import { Button, Container, Eyebrow, grid, InstagramIcon, section, TikTokIcon, Title, WhatsAppIcon } from "@/components/ui";
 import { VisitForm } from "@/components/visit-form";
 import { faqs, gardens, hasTodo, plain, site, waLink, waMessages } from "@/content/site";
 
@@ -170,6 +170,15 @@ export default function Home() {
                 <Eyebrow>{g.label}</Eyebrow>
                 <h3 className="m-0 mt-2 font-serif text-h2 leading-none font-medium">{g.name.replace("Taman ", "")}</h3>
                 <p className="m-0 mt-2 text-haze">{g.description}</p>
+                {g.badge && (
+                  <p className="m-0 mt-3 inline-flex items-center gap-2 text-cap text-sand">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                    {g.badge}
+                  </p>
+                )}
                 <p className="m-0 mt-4 font-semibold">
                   Lihat taman <span className="inline-block motion-safe:transition-transform motion-safe:duration-500 group-hover:translate-x-1">→</span>
                 </p>
@@ -243,6 +252,24 @@ export default function Home() {
           ))}
         </div>
         <p className="m-0 mt-4 text-cap text-mist">Gambar merupakan rencana pengembang.</p>
+
+        {/* Ajakan follow: tepat setelah galeri, saat pengunjung ingin melihat lebih banyak. */}
+        <div data-reveal className="mt-16 flex flex-col gap-8 border-t border-rule pt-12 md:flex-row md:items-end md:justify-between">
+          <div className="flex max-w-[34rem] flex-col gap-3">
+            <h3 className="m-0 font-serif text-h3 font-medium text-sand-soft">Kenali Mahameru Lebih Dekat</h3>
+            <p className="m-0 text-haze">
+              Keindahan kawasan, tur virtual fasilitas, dan tips persiapan untuk keluarga di akun {site.henry.handle}.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Button href={site.henry.instagram} variant="outline-light" external>
+              <InstagramIcon /> Ikuti di Instagram
+            </Button>
+            <Button href={site.henry.tiktok} variant="outline-light" external>
+              <TikTokIcon /> Ikuti di TikTok
+            </Button>
+          </div>
+        </div>
       </Container>
 
       {/* PROGRES: tersibak mengikuti scroll */}

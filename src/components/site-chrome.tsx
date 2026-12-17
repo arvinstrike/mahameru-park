@@ -15,10 +15,8 @@ export function SiteHeader() {
   return (
     <>
       <div className="relative z-50 border-b border-rule bg-night px-6 py-2 text-center text-cap text-mist">
-        Situs informasi oleh {site.henry.name}, {site.henry.role} · Situs resmi pengelola:{" "}
-        <a href={site.officialUrl} className="text-haze underline" rel="noopener">
-          {site.officialLabel}
-        </a>
+        {/* Tetap ada: domain mirip situs resmi, jadi pengunjung perlu tahu ini situs Henry. */}
+        Situs informasi oleh {site.henry.name}, {site.henry.role}
       </div>
       {/* Transparan di atas foto pembuka (-mb-20), lalu gelap padat setelah halaman di-scroll. */}
       <header
@@ -87,9 +85,7 @@ export function SiteFooter() {
           ))}
         </nav>
         <p className="m-0 md:col-span-12 lg:col-span-5">
-          Dikelola oleh {site.henry.name}, {site.henry.role}. Situs resmi pengelola:{" "}
-          <a href={site.officialUrl} className="text-haze" rel="noopener">{site.officialLabel}</a>. Gambar ilustrasi dan
-          harga dapat berubah.
+          Dikelola oleh {site.henry.name}, {site.henry.role}. Gambar ilustrasi dan harga dapat berubah.
         </p>
       </div>
     </footer>
