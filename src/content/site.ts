@@ -222,6 +222,8 @@ export const kiblatCertificate = {
   date: "30 November 2026",
   azimuth: "295°15'2,04\"",
   image: "/images/sertifikat-kiblat.webp",
+  /** Lampiran: lembar data verifikasi hasil pengukuran di lokasi (tanda tangan petugas diburamkan). */
+  attachment: { image: "/images/data-verifikasi-kiblat.webp", date: "27 November 2026", width: 900, height: 958 },
 };
 
 export const semiPrivateLayout = {
