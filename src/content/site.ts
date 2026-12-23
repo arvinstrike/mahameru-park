@@ -281,7 +281,7 @@ export const faqs: { q: string; a: Rich }[] = [
   },
   {
     q: "Taman mana yang sesuai untuk keluarga saya?",
-    a: "Amerta Fajar (universal), Luhur Mulia (Muslim), dan Pusaka Utama (Chinese).",
+    a: "Taman Amerta Fajar (Universal), Taman Luhur Mulia (Muslim), dan Taman Pusaka Utama (Chinese).",
   },
   {
     q: "Apakah arah kiblatnya sudah diverifikasi?",
