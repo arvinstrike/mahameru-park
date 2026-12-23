@@ -79,12 +79,22 @@ export function Motion() {
       bar.toggleAttribute("data-shown", shown);
       bar.inert = !shown;
     };
+    // Bagian kontak di ujung halaman (Henry, form, footer) sudah punya jalurnya sendiri.
+    const stop = document.querySelector("[data-bar-stop]");
     if (bar && heroCta && "IntersectionObserver" in window) {
-      const io = new IntersectionObserver(([e]) => {
-        // Muncul hanya bila tombol pembuka sudah lewat ke atas layar.
-        setBar(!e.isIntersecting && e.boundingClientRect.top < 0);
+      // Muncul bila tombol pembuka sudah lewat ke atas layar,
+      // dan hilang lagi begitu bagian kontak mulai terlihat.
+      let pastHero = false;
+      let inContact = false;
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.target === heroCta) pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+          else inContact = e.isIntersecting || e.boundingClientRect.top < 0;
+        }
+        setBar(pastHero && !inContact);
       });
       io.observe(heroCta);
+      if (stop) io.observe(stop);
       cleanups.push(() => io.disconnect());
     } else {
       setBar(true);

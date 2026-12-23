@@ -63,10 +63,47 @@ const facts = [
   { title: "Tanpa biaya perawatan", text: "Sekali bayar, selamanya" },
 ];
 
+/**
+ * Teks dari Henry. Baris ke-n kedua kolom saling berpasangan:
+ * ketenangan vs waktu, pilihan kavling, harga, cara bayar.
+ */
 const purchase = {
-  // Baris ke-n di kedua kolom saling berpasangan: kondisi, harga, pembayaran, pilihan kavling.
-  early: ["Ketenangan pikiran", "Harga lebih ringan", "Bisa dicicil", "Lebih leluasa memilih kavling"],
-  later: ["Situasi mendesak dan waktu terbatas", "Harga lebih tinggi", "Tunai dan lunas", "Sesuai kavling yang tersedia"],
+  early: [
+    {
+      title: "Ketenangan Pikiran",
+      text: "Menghilangkan beban keputusan mendadak di tengah suasana duka. Semuanya sudah tertata dengan baik sejak awal.",
+    },
+    {
+      title: "Lebih Leluasa Memilih Kavling",
+      text: "Waktu yang panjang memungkinkan Anda memilih lokasi terbaik, area yang diinginkan, hingga unit berdampingan agar keluarga tetap dekat.",
+    },
+    {
+      title: "Harga Lebih Ringan",
+      text: "Harga khusus perencanaan awal yang umumnya jauh lebih hemat dibandingkan pembelian mendesak untuk penggunaan langsung.",
+    },
+    {
+      title: "Pembayaran Bisa Dicicil",
+      text: "Tersedia opsi cicilan yang ringan dan terencana, sehingga tidak membebani keuangan keluarga sekaligus.",
+    },
+  ],
+  later: [
+    {
+      title: "Waktu yang Sangat Terbatas",
+      text: "Situasi tak terduga dengan waktu persiapan yang singkat sering kali memaksa keluarga mengambil keputusan besar di tengah duka.",
+    },
+    {
+      title: "Pilihan Kavling yang Terbatas",
+      text: "Keluarga umumnya hanya bisa memilih unit yang tersedia saat itu, sehingga lebih sulit mendapatkan lokasi atau kavling berdampingan.",
+    },
+    {
+      title: "Selisih Harga yang Lebih Tinggi",
+      text: "Harga unit cenderung lebih tinggi bila dibutuhkan secara mendesak untuk penggunaan langsung dibandingkan perencanaan dari awal.",
+    },
+    {
+      title: "Beban Finansial Sekaligus",
+      text: "Dana yang cukup besar dalam satu waktu, seperti biaya rumah duka, pembelian lahan, prosesi pemakaman, hingga biaya tak terduga lainnya.",
+    },
+  ],
 };
 
 const answered = faqs.filter((f) => !hasTodo(f.a));
@@ -302,7 +339,7 @@ export default function Home() {
           <div data-reveal className="flex flex-col gap-4">
             <Eyebrow>Cara Pembelian</Eyebrow>
             <Title>
-              Lebih Awal, <em className="text-sand">Lebih Ringan</em>
+              Mengapa Persiapan sejak Dini <em className="text-sand">Begitu Berarti?</em>
             </Title>
           </div>
           {/*
@@ -315,22 +352,27 @@ export default function Home() {
               {
                 tag: "Pre-need",
                 title: "Pembelian lebih awal",
+                subtitle: "Wujud kasih sayang dan perlindungan untuk keluarga tercinta.",
                 titleClass: "text-sand",
                 points: purchase.early,
                 cta: (
                   <Button href={waLink(waMessages.cicil)} variant="sand" external>
-                    <WhatsAppIcon onLight /> Minta daftar harga dan simulasi
+                    <WhatsAppIcon onLight /> Tanya Pricelist &amp; Promo
                   </Button>
                 ),
               },
               {
                 tag: "At-need",
                 title: "Pembelian saat dibutuhkan",
+                subtitle: "Tantangan yang dihadapi keluarga saat kebutuhan datang mendesak.",
                 titleClass: "text-sand-soft",
                 points: purchase.later,
                 cta: (
-                  <Button href={waLink(waMessages.darurat)} variant="outline-light" external>
-                    <WhatsAppIcon /> Minta bantuan segera
+                  <Button href={waLink(waMessages.darurat)} variant="urgent" external>
+                    <WhatsAppIcon plain />
+                    <span>
+                      Butuh Bantuan Segera? <span className="whitespace-nowrap">Hubungi Henry</span>
+                    </span>
                   </Button>
                 ),
               },
@@ -339,16 +381,24 @@ export default function Home() {
                 <div className="pb-6">
                   <Eyebrow className="mb-2 !text-mist">{c.tag}</Eyebrow>
                   <h3 className={`m-0 text-lead font-semibold ${c.titleClass}`}>{c.title}</h3>
+                  <p className="m-0 mt-1 text-haze">{c.subtitle}</p>
                 </div>
                 <ul className="m-0 flex list-none flex-col border-b border-rule p-0 md:row-span-4 md:grid md:grid-rows-subgrid">
                   {c.points.map((t) => (
-                    <li key={t} className="flex items-center border-t border-rule py-4">{t}</li>
+                    <li key={t.title} className="flex flex-col gap-1 border-t border-rule py-5">
+                      <span className="font-semibold text-sand-soft">{t.title}</span>
+                      <span className="text-haze">{t.text}</span>
+                    </li>
                   ))}
                 </ul>
                 <div className="pt-8">{c.cta}</div>
               </div>
             ))}
           </div>
+          <p data-reveal className="m-0 mt-16 max-w-[44rem] font-serif text-h4 leading-snug font-medium text-sand italic md:text-h3">
+            Merencanakan lebih awal bukan sekadar soal biaya, melainkan wujud kasih sayang untuk memberikan ketenangan
+            pikiran bagi keluarga.
+          </p>
         </Container>
       </section>
 
@@ -399,7 +449,7 @@ export default function Home() {
       </Container>
 
       {/* HENRY: foto dan kontak sejajar di tengah, tanpa elemen yang menempel saat di-scroll */}
-      <section className="border-t border-rule">
+      <section data-bar-stop className="border-t border-rule">
         <Container className={`${grid} items-center pt-24 pb-16 md:pt-40 md:pb-24`}>
           <div data-reveal className="relative aspect-[4/5] w-full max-w-[440px] overflow-hidden lg:col-span-5">
             <Image src={site.henry.photo ?? "/images/henry-lahan.webp"} alt={`Foto ${site.henry.name}, ${site.henry.role} Mahameru Memorial Park`} fill sizes="(min-width: 1024px) 440px, 100vw" className="object-cover object-top" />
