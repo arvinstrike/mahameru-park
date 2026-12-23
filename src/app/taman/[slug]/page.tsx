@@ -77,27 +77,37 @@ export default async function GardenPage({ params }: PageProps<"/taman/[slug]">)
       {g.kiblat && (
         <Container className="pb-24 md:pb-32">
           <div className={`${grid} items-center border-t border-rule pt-12`}>
-            <a
-              data-reveal
-              href={kiblatCertificate.image}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block w-full max-w-[360px] lg:col-span-4"
-            >
-              <Image
-                src={kiblatCertificate.image}
-                alt={`Sertifikat Pengukuran Arah Kiblat Mahameru Memorial Park dari ${kiblatCertificate.issuer}, nomor ${kiblatCertificate.number}`}
-                width={900}
-                height={1339}
-                sizes="360px"
-                className="h-auto w-full"
-              />
-            </a>
-            <div data-reveal style={{ "--i": 1 } as React.CSSProperties} className="flex flex-col gap-6 lg:col-span-7 lg:col-start-6">
+            {/* Sertifikat (besar) dan lampiran data pengukurannya (kecil), keduanya bisa dibuka lebih besar. */}
+            <div data-reveal className="grid grid-cols-[3fr_2fr] items-end gap-4 lg:col-span-5">
+              {[
+                {
+                  href: kiblatCertificate.image,
+                  w: 900,
+                  h: 1339,
+                  label: "Sertifikat",
+                  alt: `Sertifikat Pengukuran Arah Kiblat Mahameru Memorial Park dari ${kiblatCertificate.issuer}, nomor ${kiblatCertificate.number}`,
+                },
+                {
+                  href: kiblatCertificate.attachment.image,
+                  w: kiblatCertificate.attachment.width,
+                  h: kiblatCertificate.attachment.height,
+                  label: "Lampiran: data pengukuran",
+                  alt: `Data verifikasi arah kiblat hasil pengukuran di lokasi pada ${kiblatCertificate.attachment.date}`,
+                },
+              ].map((d) => (
+                <figure key={d.href} className="m-0 flex flex-col gap-2">
+                  <a href={d.href} target="_blank" rel="noopener noreferrer" className="block">
+                    <Image src={d.href} alt={d.alt} width={d.w} height={d.h} sizes="(min-width: 1024px) 280px, 60vw" className="h-auto w-full" />
+                  </a>
+                  <figcaption className="text-cap text-mist">{d.label}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <div data-reveal style={{ "--i": 1 } as React.CSSProperties} className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
               <Eyebrow>Sertifikat</Eyebrow>
               <Title>Arah Kiblat Bersertifikat</Title>
               <p className="m-0 text-haze md:text-lead">
-                Arah kiblat di Mahameru telah diukur dan disertifikasi oleh {kiblatCertificate.issuer}.
+                Arah kiblat di Mahameru telah diukur langsung di lokasi dan disertifikasi oleh {kiblatCertificate.issuer}.
               </p>
               <dl className="m-0 grid grid-cols-2 gap-x-8 gap-y-4 border-t border-rule pt-6">
                 {[
@@ -112,8 +122,8 @@ export default async function GardenPage({ params }: PageProps<"/taman/[slug]">)
                 ))}
               </dl>
               <p className="m-0 text-cap text-mist">
-                Tanda tangan dan NIP pejabat sengaja diburamkan. Dokumen asli dapat dilihat saat survei atau diminta
-                kepada Henry.
+                Ketuk gambar untuk memperbesar. Tanda tangan dan NIP pejabat sengaja diburamkan; dokumen asli dapat
+                dilihat saat survei atau diminta kepada Henry.
               </p>
             </div>
           </div>

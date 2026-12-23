@@ -222,6 +222,8 @@ export const kiblatCertificate = {
   date: "30 November 2026",
   azimuth: "295°15'2,04\"",
   image: "/images/sertifikat-kiblat.webp",
+  /** Lampiran: lembar data verifikasi hasil pengukuran di lokasi (tanda tangan petugas diburamkan). */
+  attachment: { image: "/images/data-verifikasi-kiblat.webp", date: "27 November 2026", width: 900, height: 958 },
 };
 
 export const semiPrivateLayout = {
@@ -279,7 +281,7 @@ export const faqs: { q: string; a: Rich }[] = [
   },
   {
     q: "Taman mana yang sesuai untuk keluarga saya?",
-    a: "Amerta Fajar (universal), Luhur Mulia (Muslim), dan Pusaka Utama (Chinese).",
+    a: "Taman Amerta Fajar (Universal), Taman Luhur Mulia (Muslim), dan Taman Pusaka Utama (Chinese).",
   },
   {
     q: "Apakah arah kiblatnya sudah diverifikasi?",
