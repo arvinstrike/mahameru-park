@@ -449,7 +449,7 @@ export default function Home() {
       </Container>
 
       {/* HENRY: foto dan kontak sejajar di tengah, tanpa elemen yang menempel saat di-scroll */}
-      <section className="border-t border-rule">
+      <section data-bar-stop className="border-t border-rule">
         <Container className={`${grid} items-center pt-24 pb-16 md:pt-40 md:pb-24`}>
           <div data-reveal className="relative aspect-[4/5] w-full max-w-[440px] overflow-hidden lg:col-span-5">
             <Image src={site.henry.photo ?? "/images/henry-lahan.webp"} alt={`Foto ${site.henry.name}, ${site.henry.role} Mahameru Memorial Park`} fill sizes="(min-width: 1024px) 440px, 100vw" className="object-cover object-top" />

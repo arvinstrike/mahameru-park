@@ -70,7 +70,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-rule text-cap text-mist">
+    <footer data-bar-stop className="border-t border-rule text-cap text-mist">
       <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-x-6 gap-y-8 px-6 pt-12 pb-8 md:grid-cols-12 md:px-8 lg:px-16">
         <div className="flex flex-col gap-2 md:col-span-6 lg:col-span-5">
           <span className="font-serif text-h4 font-medium text-sand-soft">{site.name}</span>
