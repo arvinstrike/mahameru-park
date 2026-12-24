@@ -65,7 +65,14 @@ const shade = {
 };
 
 const facts = [
-  { title: `Mulai ${site.startingPrice}`, text: "Single Burial" },
+  {
+    title: (
+      <>
+        Harga promo mulai <span className="whitespace-nowrap">{site.startingPrice}</span>
+      </>
+    ),
+    text: "Single Burial",
+  },
   { title: "Bisa dicicil", text: "Pembelian lebih awal" },
   { title: "Tanpa biaya perawatan", text: "Sekali bayar, selamanya" },
 ];
@@ -169,7 +176,7 @@ export default function Home() {
         <ul className="m-0 grid list-none grid-cols-1 border-y border-rule p-0 md:grid-cols-3">
           {facts.map((f, i) => (
             <li
-              key={f.title}
+              key={f.text}
               data-reveal
               style={order(i)}
               className={`px-6 py-8 text-center ${i > 0 ? "border-t border-rule md:border-t-0 md:border-l" : ""}`}
