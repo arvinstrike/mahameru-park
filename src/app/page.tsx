@@ -348,51 +348,72 @@ export default function Home() {
             </p>
           </div>
 
+          {/* HP: jalur mendesak ringkas di atas, supaya tidak perlu melewati seluruh perbandingan */}
+          <div data-reveal className="mt-10 flex flex-col gap-4 rounded-card border border-rule p-5 md:hidden">
+            <p className="m-0 text-haze">Sedang membutuhkan dalam waktu dekat?</p>
+            <Button href={waLink(waMessages.darurat)} variant="urgent" external>
+              <WhatsAppIcon plain />
+              <span>
+                Butuh Bantuan Segera? <span className="whitespace-nowrap">Hubungi Henry</span>
+              </span>
+            </Button>
+          </div>
+
           {/*
-            Dua kolom berbagi baris (subgrid) sehingga pasangan kiri-kanan selalu sejajar.
-            Kiri lebih redup (tantangan), kanan lebih terang dan berjudul emas (manfaat).
-            Di HP kolom bertumpuk: tantangan dulu, lalu manfaat, lalu tombol.
+            Perbandingan disusun per pasangan: tiap baris berisi tantangan (kiri, redup) dan
+            manfaatnya (kanan, emas). Desktop: dua kolom dengan judul kolom. HP: pasangan bertumpuk
+            dengan label kecil, sehingga tantangan langsung disusul jawabannya.
           */}
-          <div className="mt-16 grid grid-cols-1 gap-x-16 gap-y-12 md:grid-cols-2 md:gap-y-0">
-            {[
-              {
-                tag: "At-need",
-                title: "Tanpa persiapan",
-                subtitle: "Empat tantangan yang sering datang bersamaan saat kebutuhan mendesak.",
-                head: "text-sand-soft",
-                rowTitle: "text-sand-soft",
-                rowText: "text-mist",
-                points: purchase.without,
-              },
-              {
-                tag: "Pre-need",
-                title: "Dengan persiapan lebih awal",
-                subtitle: "Empat manfaat sebagai wujud kasih sayang dan perlindungan untuk keluarga.",
-                head: "text-sand",
-                rowTitle: "text-sand",
-                rowText: "text-haze",
-                points: purchase.with,
-              },
-            ].map((c, i) => (
-              <div key={c.tag} data-reveal style={order(i)} className="flex flex-col md:row-span-5 md:grid md:grid-rows-subgrid">
-                <div className="pb-6">
+          <div className="mt-12 md:mt-16">
+            <div data-reveal className="hidden grid-cols-2 gap-x-16 pb-6 md:grid">
+              {[
+                {
+                  tag: "At-need",
+                  title: "Tanpa persiapan",
+                  subtitle: "Empat tantangan yang sering datang bersamaan saat kebutuhan mendesak.",
+                  head: "text-sand-soft",
+                },
+                {
+                  tag: "Pre-need",
+                  title: "Dengan persiapan lebih awal",
+                  subtitle: "Empat manfaat sebagai wujud kasih sayang dan perlindungan untuk keluarga.",
+                  head: "text-sand",
+                },
+              ].map((c) => (
+                <div key={c.tag}>
                   <Eyebrow className="mb-2 !text-mist">{c.tag}</Eyebrow>
                   <h3 className={`m-0 font-serif text-h4 font-medium ${c.head}`}>{c.title}</h3>
                   <p className="m-0 mt-2 text-mist">{c.subtitle}</p>
                 </div>
-                <ul className="m-0 flex list-none flex-col border-b border-rule p-0 md:row-span-4 md:grid md:grid-rows-subgrid">
-                  {c.points.map((t) => (
-                    <li key={t.title} className="flex flex-col gap-1.5 border-t border-rule py-6">
-                      <span className={`text-lead font-semibold ${c.rowTitle}`}>{t.title}</span>
-                      <span className={c.rowText}>{t.text}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+              ))}
+            </div>
+            <ul className="m-0 list-none border-b border-rule p-0">
+              {purchase.without.map((w, i) => {
+                const g = purchase.with[i];
+                return (
+                  <li
+                    key={w.title}
+                    data-reveal
+                    style={order(i)}
+                    className="grid grid-cols-1 gap-x-16 gap-y-5 border-t border-rule py-6 md:grid-cols-2"
+                  >
+                    <div className="flex flex-col gap-1.5">
+                      <span className="text-cap tracking-[0.16em] text-mist uppercase md:hidden">Tanpa persiapan</span>
+                      <span className="text-lead font-semibold text-sand-soft">{w.title}</span>
+                      <span className="text-mist">{w.text}</span>
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <span className="text-cap tracking-[0.16em] text-sand uppercase md:hidden">Dengan persiapan</span>
+                      <span className="text-lead font-semibold text-sand">{g.title}</span>
+                      <span className="text-haze">{g.text}</span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
-          {/* Penutup lalu satu ajakan, di kolom kanan agar mengikuti arah baca dari manfaat */}
+          {/* Penutup lalu satu ajakan, di bawah kolom manfaat agar mengikuti arah baca */}
           <div className="mt-16 grid grid-cols-1 gap-x-16 md:grid-cols-2">
             <div data-reveal className="flex flex-col items-start gap-8 md:col-start-2">
               <p className="m-0 font-serif text-h4 leading-snug font-medium text-sand italic">
@@ -405,10 +426,10 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Kebutuhan mendesak: blok sendiri yang tenang, tidak menempel di bawah daftar tantangan */}
+          {/* Desktop: kebutuhan mendesak sebagai blok tenang tersendiri, tidak menempel di bawah daftar tantangan */}
           <div
             data-reveal
-            className="mt-20 flex flex-col gap-6 rounded-card border border-rule p-8 md:flex-row md:items-center md:justify-between md:p-10"
+            className="mt-20 hidden items-center justify-between gap-6 rounded-card border border-rule p-10 md:flex"
           >
             <div className="flex max-w-[40rem] flex-col gap-2">
               <h3 className="m-0 font-serif text-h4 font-medium text-sand-soft">Sedang membutuhkan dalam waktu dekat?</h3>
