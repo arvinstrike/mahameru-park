@@ -64,7 +64,6 @@ export default async function GardenPage({ params }: PageProps<"/taman/[slug]">)
       {/* TIPE DAN LUAS */}
       <Container className={`${grid} py-24 md:py-32`}>
         <div data-reveal className="flex flex-col gap-4 lg:col-span-4">
-          <Eyebrow>Tipe Kavling</Eyebrow>
           <Title>Tipe dan Luas Kavling</Title>
         </div>
         <div data-reveal className="flex flex-col gap-6 lg:col-span-8">
@@ -104,7 +103,6 @@ export default async function GardenPage({ params }: PageProps<"/taman/[slug]">)
               ))}
             </div>
             <div data-reveal style={{ "--i": 1 } as React.CSSProperties} className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
-              <Eyebrow>Sertifikat</Eyebrow>
               <Title>Arah Kiblat Bersertifikat</Title>
               <p className="m-0 text-haze md:text-lead">
                 Arah kiblat di Mahameru telah diukur langsung di lokasi dan disertifikasi oleh {kiblatCertificate.issuer}.

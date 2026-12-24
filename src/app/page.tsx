@@ -237,7 +237,6 @@ export default function Home() {
       {/* PILIHAN KAVLING: diagram, sedikit teks */}
       <Container className="pb-24 md:pb-40">
         <div data-reveal className="mb-12 flex flex-col gap-4">
-          <Eyebrow>Pilihan Kavling</Eyebrow>
           <Title>Dua Tipe Kavling</Title>
         </div>
         <div className="grid grid-cols-1 gap-x-16 gap-y-16 md:grid-cols-2">
@@ -278,7 +277,6 @@ export default function Home() {
       {/* GALERI */}
       <Container className="pb-24 md:pb-40">
         <div data-reveal className="mb-10 flex flex-col gap-4">
-          <Eyebrow>Galeri</Eyebrow>
           <Title>Suasana Mahameru</Title>
         </div>
         <div className="grid auto-rows-[clamp(180px,24vw,340px)] grid-cols-2 gap-1 md:grid-cols-6">
@@ -350,7 +348,6 @@ export default function Home() {
       <section id="cara-beli" className="scroll-mt-20 bg-night-2">
         <Container className={section}>
           <div data-reveal className="flex flex-col gap-6">
-            <Eyebrow>Pembelian</Eyebrow>
             <Title>
               Mengapa Persiapan sejak Dini <em className="text-sand md:block">Begitu Berarti?</em>
             </Title>
@@ -455,7 +452,6 @@ export default function Home() {
       <Container className={section}>
         <div className={grid}>
           <div id="tanya-jawab" data-reveal className="flex scroll-mt-28 flex-col gap-4 lg:col-span-5">
-            <Eyebrow>Tanya Jawab</Eyebrow>
             <Title>Pertanyaan yang Sering Diajukan</Title>
           </div>
           <div data-reveal style={order(1)} className="border-t border-rule lg:col-span-6 lg:col-start-7">
@@ -522,7 +518,6 @@ export default function Home() {
         <Container className="pb-24 md:pb-40">
           <div id="kunjungan" className={`${grid} scroll-mt-28 border-t border-rule pt-12 md:pt-16`}>
             <div data-reveal className="flex flex-col gap-4 lg:col-span-4">
-              <Eyebrow>Survei Lokasi</Eyebrow>
               <h2 className="m-0 font-serif text-h3 font-medium text-sand-soft md:text-h2">Lihat Langsung ke Lokasi</h2>
             </div>
             <div data-reveal style={order(1)} className="lg:col-span-7 lg:col-start-6">
