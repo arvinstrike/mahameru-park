@@ -52,6 +52,9 @@ export const site = {
     tiktok: "https://www.tiktok.com/@rumahmewahabadi",
     /** Isi path foto, misalnya "/images/henry.webp". null = kotak foto kosong. */
     photo: "/images/henry.webp" as string | null,
+    /** Dari Henry (pesan suara, 24 Des 2026). */
+    industrySince: "2013",
+    firstPlace: "San Diego Hills",
     since: todo("P10", "Tahun bergabung") as Val,
     replyTime: todo("P10", "Jam balas") as Val,
     greeting: todo("P10", "Sapaan 2–3 kalimat dari Henry") as Val,

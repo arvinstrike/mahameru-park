@@ -3,12 +3,15 @@ import Link from "next/link";
 import { site, waLink, waMessages } from "@/content/site";
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "./ui";
 
-const nav = [
+const nav: { href: string; label: string; short?: string }[] = [
   { href: "/#taman", label: "Taman" },
   { href: "/#progres", label: "Progres" },
-  { href: "/#cara-beli", label: "Pembelian" },
+  // Desktop memakai label pendek agar muat satu baris; menu HP memakai label lengkap.
+  { href: "/#pre-need", label: "Pembelian Pre-need", short: "Pre-need" },
+  { href: "/#at-need", label: "Pembelian At-need", short: "At-need" },
   { href: "/#lokasi", label: "Lokasi" },
   { href: "/#tanya-jawab", label: "Tanya jawab" },
+  { href: "/#profil-henry", label: "Profil Henry" },
 ];
 
 export function SiteHeader() {
@@ -29,10 +32,15 @@ export function SiteHeader() {
             <span className="font-serif text-lead leading-none font-semibold whitespace-nowrap md:text-h4">{site.name}</span>
           </Link>
 
-          <nav aria-label="Menu utama" className="hidden items-center gap-8 xl:flex">
+          <nav aria-label="Menu utama" className="hidden items-center gap-6 xl:flex">
             {nav.map((n) => (
-              <Link key={n.href} href={n.href} className="text-sand-soft no-underline transition-colors duration-300 hover:text-sand">
-                {n.label}
+              <Link
+                key={n.href}
+                href={n.href}
+                aria-label={n.short ? n.label : undefined}
+                className="whitespace-nowrap text-sand-soft no-underline transition-colors duration-300 hover:text-sand"
+              >
+                {n.short ?? n.label}
               </Link>
             ))}
             <a

@@ -27,6 +27,15 @@ function JsonLd() {
     },
     {
       "@context": "https://schema.org",
+      "@type": "Person",
+      name: site.henry.name,
+      jobTitle: site.henry.role,
+      worksFor: { "@type": "Organization", name: site.name },
+      telephone: `+${site.henry.whatsapp}`,
+      sameAs: [site.henry.instagram, site.henry.tiktok],
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "FAQPage",
       // Hanya pertanyaan yang jawabannya sudah lengkap yang masuk ke data terstruktur.
       mainEntity: faqs
@@ -353,6 +362,7 @@ export default function Home() {
 
           {[
             {
+              id: "pre-need",
               tag: "Pre-need",
               title: "Pembelian lebih awal",
               subtitle: "Wujud kasih sayang dan perlindungan untuk keluarga tercinta.",
@@ -360,6 +370,7 @@ export default function Home() {
               rowTitle: "text-sand",
               rowText: "text-haze",
               points: purchase.with,
+              note: null,
               closing:
                 "Merencanakan lebih awal bukan sekadar soal biaya, melainkan wujud kasih sayang untuk memberikan ketenangan pikiran bagi keluarga.",
               cta: (
@@ -369,6 +380,7 @@ export default function Home() {
               ),
             },
             {
+              id: "at-need",
               tag: "At-need",
               title: "Pembelian saat dibutuhkan",
               subtitle: "Tantangan yang sering dihadapi keluarga saat kebutuhan datang mendesak.",
@@ -377,6 +389,7 @@ export default function Home() {
               rowText: "text-mist",
               points: purchase.without,
               closing: null,
+              note: "Henry juga mengatur kebutuhan pemakaman, dari panggilan pertama hingga prosesi pemakaman.",
               cta: (
                 <Button href={waLink(waMessages.darurat)} variant="urgent" external>
                   <WhatsAppIcon plain />
@@ -387,7 +400,7 @@ export default function Home() {
               ),
             },
           ].map((c, i) => (
-            <div key={c.tag} className={`${grid} ${i === 0 ? "mt-16 md:mt-20" : "mt-20 border-t border-rule pt-16 md:mt-28 md:pt-20"}`}>
+            <div key={c.tag} id={c.id} className={`${grid} scroll-mt-28 ${i === 0 ? "mt-16 md:mt-20" : "mt-20 border-t border-rule pt-16 md:mt-28 md:pt-20"}`}>
               <div data-reveal className="lg:col-span-4">
                 <Eyebrow className="mb-2 !text-mist">{c.tag}</Eyebrow>
                 <h3 className={`m-0 font-serif text-h3 font-medium ${c.head}`}>{c.title}</h3>
@@ -406,6 +419,7 @@ export default function Home() {
                   {c.closing && (
                     <p className="m-0 font-serif text-h4 leading-snug font-medium text-sand italic">{c.closing}</p>
                   )}
+                  {c.note && <p className="m-0 text-lead text-sand-soft">{c.note}</p>}
                   {c.cta}
                 </div>
               </div>
@@ -460,9 +474,9 @@ export default function Home() {
         </div>
       </Container>
 
-      {/* HENRY: foto dan kontak sejajar di tengah, tanpa elemen yang menempel saat di-scroll */}
-      <section data-bar-stop className="border-t border-rule">
-        <Container className={`${grid} items-center pt-24 pb-16 md:pt-40 md:pb-24`}>
+      {/* PROFIL HENRY: foto di kiri; pengalaman, peran, peringatan penipuan, dan kontak di kanan */}
+      <section id="profil-henry" data-bar-stop className="scroll-mt-20 border-t border-rule">
+        <Container className={`${grid} items-start pt-24 pb-16 md:pt-40 md:pb-24`}>
           <div data-reveal className="relative aspect-[4/5] w-full max-w-[440px] overflow-hidden lg:col-span-5">
             <Image src={site.henry.photo ?? "/images/henry-lahan.webp"} alt={`Foto ${site.henry.name}, ${site.henry.role} Mahameru Memorial Park`} fill sizes="(min-width: 1024px) 440px, 100vw" className="object-cover object-top" />
           </div>
@@ -473,6 +487,32 @@ export default function Home() {
             <Title>
               Konsultasi <em className="text-sand">bersama Henry</em>
             </Title>
+            <dl className="m-0 grid grid-cols-1 border-t border-rule">
+              {[
+                {
+                  term: `Sejak ${site.henry.industrySince}`,
+                  text: `Berkecimpung di industri memorial park, berawal di ${site.henry.firstPlace}.`,
+                },
+                { term: "Setiap hari", text: "Berkantor langsung di Mahameru Memorial Park." },
+                {
+                  term: "Sampai pemakaman",
+                  text: "Membantu memilih kavling dan mengatur kebutuhan pemakaman, dari panggilan pertama hingga prosesi.",
+                },
+              ].map((f) => (
+                <div key={f.term} className="grid grid-cols-1 gap-1 border-b border-rule py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                  <dt className="font-serif text-h4 font-medium text-sand">{f.term}</dt>
+                  <dd className="m-0 self-center text-haze">{f.text}</dd>
+                </div>
+              ))}
+            </dl>
+            {/* Permintaan Henry: nilai pembelian besar, jadi pengunjung perlu tahu cara memastikan. */}
+            <div className="rounded-card border border-rule p-5">
+              <p className="m-0 font-semibold text-sand-soft">Waspada penipuan</p>
+              <p className="m-0 mt-1 text-haze">
+                Pembelian kavling bernilai besar. Pastikan Anda berhubungan dengan staf yang benar-benar berkantor di
+                Mahameru Memorial Park, dan temui Henry langsung di lokasi bila ingin memastikan.
+              </p>
+            </div>
             {/* Cukup baris kontak; aksi utama di bagian ini adalah formulir kunjungan di bawahnya. */}
             <ContactList large />
           </div>
