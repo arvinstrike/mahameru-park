@@ -242,7 +242,7 @@ export default function Home() {
             {
               name: "Semi Private",
               area: "12,8–14,6 m²",
-              points: ["Hingga 2 orang", "Dibatasi tembok atau tanaman"],
+              points: ["Hingga 2 orang", "Dibatasi tembok", "Jalan beton di depan unit"],
               diagram: <SemiPrivateDiagram />,
             },
           ].map((t, i) => (
@@ -263,7 +263,7 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <p className="m-0 mt-8 text-cap text-mist">Luas dan pembatas berbeda di tiap taman. Lihat detail di halaman masing-masing taman.</p>
+        <p className="m-0 mt-8 text-cap text-mist">Ukuran kavling berbeda di tiap taman. Lihat detail di halaman masing-masing taman.</p>
       </Container>
 
       {/* GALERI */}

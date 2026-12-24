@@ -185,15 +185,15 @@ export const gardens: Garden[] = [
     audience: ["Untuk ", todo("P7", "Siapa")],
     description: "Ditata di tepi danau, dilengkapi paviliun bergaya Chinese.",
     detail:
-      "Tersedia Single Burial berukuran 1,5 × 2,6 m (3,9 m²), Single Burial Special seluas 3,9 m², dan Semi Private seluas 12,8–14,6 m² dengan tanaman pembatas di bagian belakang.",
+      "Tersedia Single Burial berukuran 1,5 × 2,6 m (3,9 m²), Single Burial Special seluas 3,9 m², dan Semi Private seluas 12,8–14,6 m².",
     image: "/images/pusaka.webp",
     imageAlt: "Ilustrasi Taman Pusaka Utama dengan paviliun dan danau",
     plan: "/images/denah-pusaka-utama.webp",
     semiPrivate: {
       image: "/images/semi-pusaka.webp",
       alt: "Ilustrasi kavling Semi Private di Taman Pusaka Utama",
-      divider: "tanaman",
-      dividerText: "Dibatasi tanaman perdu di bagian belakang",
+      divider: "tembok",
+      dividerText: "Dibatasi tembok di kiri, kanan, dan belakang",
       note: "Kapasitas hingga 2 orang, tergantung luasnya",
     },
     gallery: [{ src: "/images/pusaka-kolam.webp", alt: "Ilustrasi paviliun Taman Pusaka Utama dengan kolam teratai dan taman bunga" }],

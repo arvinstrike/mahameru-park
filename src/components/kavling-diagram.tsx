@@ -9,7 +9,7 @@ const sans = { fontFamily: "var(--font-jakarta), system-ui, sans-serif" };
 /**
  * Denah satu blok Semi Private (digambar ulang dari brosur):
  * tiga unit, 3,65 m · 3,2 m · 3,65 m, kedalaman 4 m termasuk jalur depan 0,5 m.
- * `divider` membedakan pembatas tembok (Amerta, Luhur) dan tanaman perdu (Pusaka).
+ * Semua taman memakai pembatas tembok (konfirmasi Henry, Des 2026); varian tanaman disimpan bila nanti berubah.
  */
 export function SemiPrivateDiagram({ divider = "tembok" }: { divider?: "tembok" | "tanaman" }) {
   const m = 52; // piksel per meter
@@ -25,12 +25,12 @@ export function SemiPrivateDiagram({ divider = "tembok" }: { divider?: "tembok" 
     <svg
       viewBox="0 0 660 310"
       role="img"
-      aria-label={`Denah Semi Private: tiga unit selebar ${semiPrivateLayout.units.map((u) => `${u.width} (${u.area})`).join(", ")}, kedalaman ${semiPrivateLayout.depth}. Dibatasi ${wall ? "tembok di kiri, kanan, dan belakang" : "tanaman perdu di bagian belakang"}.`}
+      aria-label={`Denah Semi Private: tiga unit selebar ${semiPrivateLayout.units.map((u) => `${u.width} (${u.area})`).join(", ")}, kedalaman ${semiPrivateLayout.depth}. Dibatasi ${wall ? "tembok di kiri, kanan, dan belakang" : "tanaman perdu di bagian belakang"}, dengan jalan beton di depan unit.`}
       className="h-auto w-full"
     >
-      {/* jalur depan */}
+      {/* jalan beton di depan unit */}
       <rect x={x0} y={yPath} width={xEnd - x0} height={yFront - yPath} fill="rgba(244,236,221,0.08)" />
-      <text x={x0 + 8} y={yFront - 8} fill={MIST} fontSize="15" style={sans}>Jalur depan</text>
+      <text x={x0 + 8} y={yFront - 8} fill={MIST} fontSize="15" style={sans}>Jalan beton</text>
 
       {/* unit */}
       {semiPrivateLayout.units.map((u, i) => (

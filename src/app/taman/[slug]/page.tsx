@@ -137,7 +137,7 @@ export default async function GardenPage({ params }: PageProps<"/taman/[slug]">)
             <Eyebrow>Semi Private</Eyebrow>
             <Title as="h2">12,8–14,6 m², Hingga 2 Orang</Title>
             <ul className="m-0 flex list-none flex-col gap-3 p-0 text-haze">
-              {[g.semiPrivate.dividerText, "Batu nisan rata dengan tanah", g.semiPrivate.note].filter(Boolean).map((p) => (
+              {[g.semiPrivate.dividerText, "Jalan beton di depan unit", "Batu nisan rata dengan tanah", g.semiPrivate.note].filter(Boolean).map((p) => (
                 <li key={p} className="flex items-start gap-3">
                   <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sand" />
                   {p}
