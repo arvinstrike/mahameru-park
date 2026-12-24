@@ -67,6 +67,7 @@ export function SiteHeader() {
                 Hanya di menu HP; di desktop logo sudah berfungsi sebagai tombol kembali ke beranda.
                 Tautan biasa (bukan Link) agar selalu kembali ke paling atas, termasuk dari tengah beranda.
               */}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- sengaja muat ulang agar selalu di paling atas */}
               <a href="/" className="px-4 py-3 text-sand-soft no-underline hover:bg-night-2">
                 Beranda
               </a>

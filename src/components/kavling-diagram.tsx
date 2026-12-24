@@ -83,31 +83,3 @@ export function SemiPrivateDiagram({ divider = "tembok" }: { divider?: "tembok" 
     </svg>
   );
 }
-
-/** Deretan kavling Single Burial: satu orang per kavling, batu nisan rata dengan tanah. */
-export function SingleBurialDiagram() {
-  const plots = 5;
-  const w = 96;
-  const gap = 14;
-  const x0 = (660 - (plots * w + (plots - 1) * gap)) / 2;
-  const y0 = 24;
-  const h = 212;
-  return (
-    <svg
-      viewBox="0 0 660 310"
-      role="img"
-      aria-label="Deretan kavling Single Burial: satu orang per kavling, batu nisan dipasang rata dengan tanah."
-      className="h-auto w-full"
-    >
-      {Array.from({ length: plots }, (_, i) => {
-        const x = x0 + i * (w + gap);
-        return (
-          <g key={i}>
-            <rect x={x} y={y0} width={w} height={h} fill="none" stroke={LINE} />
-            <rect x={x + w / 2 - 22} y={y0 + 22} width="44" height="14" fill={SAND} />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
