@@ -65,8 +65,7 @@ const facts = [
 
 /**
  * Teks dari Henry, dari dua slide "Mengapa Persiapan sejak Dini Begitu Berarti?".
- * Baris ke-n kedua kolom saling berpasangan: waktu, pilihan kavling, harga, cara bayar.
- * Kiri tantangan tanpa persiapan, kanan manfaatnya, agar mata berakhir di sisi yang melegakan.
+ * Disusun ke bawah sesuai permintaan Henry: Pre-need dengan tombolnya, lalu At-need dengan tombolnya.
  */
 const purchase = {
   without: [
@@ -334,7 +333,11 @@ export default function Home() {
         <p className="m-0 mt-4 text-cap text-mist">Foto lapangan {actual.title}, lalu rencana gedung utama saat selesai.</p>
       </Container>
 
-      {/* PEMBELIAN: alasan menyiapkan lebih awal, lalu jalur terpisah untuk kebutuhan mendesak */}
+      {/*
+        PEMBELIAN: dibaca ke bawah. Blok Pre-need (manfaat, penutup, tombol krem), lalu blok
+        At-need (tantangan, tombol merah). Tiap blok berakhir dengan tombolnya sendiri karena
+        pesan dan warnanya berbeda. Desktop: judul blok di kiri, daftar di kanan.
+      */}
       <section id="cara-beli" className="scroll-mt-20 bg-night-2">
         <Container className={section}>
           <div data-reveal className="flex flex-col gap-6">
@@ -348,102 +351,66 @@ export default function Home() {
             </p>
           </div>
 
-          {/* HP: jalur mendesak ringkas di atas, supaya tidak perlu melewati seluruh perbandingan */}
-          <div data-reveal className="mt-10 flex flex-col gap-4 rounded-card border border-rule p-5 md:hidden">
-            <p className="m-0 text-haze">Sedang membutuhkan dalam waktu dekat?</p>
-            <Button href={waLink(waMessages.darurat)} variant="urgent" external>
-              <WhatsAppIcon plain />
-              <span>
-                Butuh Bantuan Segera? <span className="whitespace-nowrap">Hubungi Henry</span>
-              </span>
-            </Button>
-          </div>
-
-          {/*
-            Perbandingan disusun per pasangan: tiap baris berisi tantangan (kiri, redup) dan
-            manfaatnya (kanan, emas). Desktop: dua kolom dengan judul kolom. HP: pasangan bertumpuk
-            dengan label kecil, sehingga tantangan langsung disusul jawabannya.
-          */}
-          <div className="mt-12 md:mt-16">
-            <div data-reveal className="hidden grid-cols-2 gap-x-16 pb-6 md:grid">
-              {[
-                {
-                  tag: "At-need",
-                  title: "Tanpa persiapan",
-                  subtitle: "Empat tantangan yang sering datang bersamaan saat kebutuhan mendesak.",
-                  head: "text-sand-soft",
-                },
-                {
-                  tag: "Pre-need",
-                  title: "Dengan persiapan lebih awal",
-                  subtitle: "Empat manfaat sebagai wujud kasih sayang dan perlindungan untuk keluarga.",
-                  head: "text-sand",
-                },
-              ].map((c) => (
-                <div key={c.tag}>
-                  <Eyebrow className="mb-2 !text-mist">{c.tag}</Eyebrow>
-                  <h3 className={`m-0 font-serif text-h4 font-medium ${c.head}`}>{c.title}</h3>
-                  <p className="m-0 mt-2 text-mist">{c.subtitle}</p>
+          {[
+            {
+              tag: "Pre-need",
+              title: "Pembelian lebih awal",
+              subtitle: "Wujud kasih sayang dan perlindungan untuk keluarga tercinta.",
+              head: "text-sand",
+              rowTitle: "text-sand",
+              rowText: "text-haze",
+              points: purchase.with,
+              closing:
+                "Merencanakan lebih awal bukan sekadar soal biaya, melainkan wujud kasih sayang untuk memberikan ketenangan pikiran bagi keluarga.",
+              cta: (
+                <Button href={waLink(waMessages.cicil)} variant="sand" external>
+                  <WhatsAppIcon onLight /> Tanya Pricelist &amp; Promo
+                </Button>
+              ),
+            },
+            {
+              tag: "At-need",
+              title: "Pembelian saat dibutuhkan",
+              subtitle: "Tantangan yang sering dihadapi keluarga saat kebutuhan datang mendesak.",
+              head: "text-sand-soft",
+              rowTitle: "text-sand-soft",
+              rowText: "text-mist",
+              points: purchase.without,
+              closing: null,
+              cta: (
+                <Button href={waLink(waMessages.darurat)} variant="urgent" external>
+                  <WhatsAppIcon plain />
+                  <span>
+                    Butuh Bantuan Segera? <span className="whitespace-nowrap">Hubungi Henry</span>
+                  </span>
+                </Button>
+              ),
+            },
+          ].map((c, i) => (
+            <div key={c.tag} className={`${grid} ${i === 0 ? "mt-16 md:mt-20" : "mt-20 border-t border-rule pt-16 md:mt-28 md:pt-20"}`}>
+              <div data-reveal className="lg:col-span-4">
+                <Eyebrow className="mb-2 !text-mist">{c.tag}</Eyebrow>
+                <h3 className={`m-0 font-serif text-h3 font-medium ${c.head}`}>{c.title}</h3>
+                <p className="m-0 mt-3 text-mist">{c.subtitle}</p>
+              </div>
+              <div className="lg:col-span-7 lg:col-start-6">
+                <ul className="m-0 list-none border-b border-rule p-0">
+                  {c.points.map((t, j) => (
+                    <li key={t.title} data-reveal style={order(j)} className="flex flex-col gap-1.5 border-t border-rule py-6">
+                      <span className={`text-lead font-semibold ${c.rowTitle}`}>{t.title}</span>
+                      <span className={c.rowText}>{t.text}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div data-reveal className="flex flex-col items-start gap-8 pt-10">
+                  {c.closing && (
+                    <p className="m-0 font-serif text-h4 leading-snug font-medium text-sand italic">{c.closing}</p>
+                  )}
+                  {c.cta}
                 </div>
-              ))}
+              </div>
             </div>
-            <ul className="m-0 list-none border-b border-rule p-0">
-              {purchase.without.map((w, i) => {
-                const g = purchase.with[i];
-                return (
-                  <li
-                    key={w.title}
-                    data-reveal
-                    style={order(i)}
-                    className="grid grid-cols-1 gap-x-16 gap-y-5 border-t border-rule py-6 md:grid-cols-2"
-                  >
-                    <div className="flex flex-col gap-1.5">
-                      <span className="text-cap tracking-[0.16em] text-mist uppercase md:hidden">Tanpa persiapan</span>
-                      <span className="text-lead font-semibold text-sand-soft">{w.title}</span>
-                      <span className="text-mist">{w.text}</span>
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <span className="text-cap tracking-[0.16em] text-sand uppercase md:hidden">Dengan persiapan</span>
-                      <span className="text-lead font-semibold text-sand">{g.title}</span>
-                      <span className="text-haze">{g.text}</span>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          {/* Penutup lalu satu ajakan, di bawah kolom manfaat agar mengikuti arah baca */}
-          <div className="mt-16 grid grid-cols-1 gap-x-16 md:grid-cols-2">
-            <div data-reveal className="flex flex-col items-start gap-8 md:col-start-2">
-              <p className="m-0 font-serif text-h4 leading-snug font-medium text-sand italic">
-                Merencanakan lebih awal bukan sekadar soal biaya, melainkan wujud kasih sayang untuk memberikan ketenangan
-                pikiran bagi keluarga.
-              </p>
-              <Button href={waLink(waMessages.cicil)} variant="sand" external>
-                <WhatsAppIcon onLight /> Tanya Pricelist &amp; Promo
-              </Button>
-            </div>
-          </div>
-
-          {/* Desktop: kebutuhan mendesak sebagai blok tenang tersendiri, tidak menempel di bawah daftar tantangan */}
-          <div
-            data-reveal
-            className="mt-20 hidden items-center justify-between gap-6 rounded-card border border-rule p-10 md:flex"
-          >
-            <div className="flex max-w-[40rem] flex-col gap-2">
-              <h3 className="m-0 font-serif text-h4 font-medium text-sand-soft">Sedang membutuhkan dalam waktu dekat?</h3>
-              <p className="m-0 text-haze">
-                Henry siap membantu keluarga dengan informasi ketersediaan unit dan prosesi pemakaman.
-              </p>
-            </div>
-            <Button href={waLink(waMessages.darurat)} variant="urgent" external className="shrink-0">
-              <WhatsAppIcon plain />
-              <span>
-                Butuh Bantuan Segera? <span className="whitespace-nowrap">Hubungi Henry</span>
-              </span>
-            </Button>
-          </div>
+          ))}
         </Container>
       </section>
 
