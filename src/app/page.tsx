@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { SemiPrivateDiagram, SingleBurialDiagram } from "@/components/kavling-diagram";
-import { ContactList } from "@/components/site-chrome";
 import { Button, Container, Eyebrow, grid, InstagramIcon, section, TikTokIcon, Title, WhatsAppIcon } from "@/components/ui";
 import { VisitForm } from "@/components/visit-form";
 import { faqs, gardens, hasTodo, plain, site, waLink, waMessages } from "@/content/site";
@@ -470,7 +469,7 @@ export default function Home() {
         </div>
       </Container>
 
-      {/* PROFIL HENRY: foto dan kutipan di kiri; cerita, peringatan penipuan, dua tombol, dan kontak di kanan */}
+      {/* PROFIL HENRY: foto dan kutipan di kiri; cerita, peringatan penipuan, dan dua tombol di kanan */}
       <section id="profil-henry" data-bar-stop className="scroll-mt-20 border-t border-rule">
         <Container className={`${grid} items-start pt-24 pb-16 md:pt-40 md:pb-24`}>
           <figure data-reveal className="m-0 flex w-full max-w-[440px] flex-col gap-6 lg:col-span-5">
@@ -510,7 +509,6 @@ export default function Home() {
                 <WhatsAppIcon plain /> Butuh Bantuan Mendesak (24 Jam)
               </Button>
             </div>
-            <ContactList large />
           </div>
         </Container>
 
