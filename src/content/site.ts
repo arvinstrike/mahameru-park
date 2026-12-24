@@ -283,11 +283,11 @@ export const faqs: { q: string; a: Rich }[] = [
   },
   {
     q: "Berapa harga kavling makam di Mahameru?",
-    a: "Single Burial mulai 70 jutaan, tergantung tipe kavling dan taman.",
+    a: "Harga promo mulai 70 jutaan untuk Single Burial, tergantung tipe kavling dan taman.",
   },
   {
-    q: "Apakah bisa dicicil?",
-    a: "Bisa, untuk pembelian lebih awal (pre-need). Pembelian saat dibutuhkan (at-need) dibayar tunai dan lunas.",
+    q: "Apakah pembayaran bisa dicicil?",
+    a: "Untuk paket Pre-Need, tersedia opsi cicilan dengan harga yang lebih terjangkau. Namun, untuk paket At-Need, pembayaran wajib dilakukan secara lunas (tidak dapat dicicil).",
   },
   {
     q: "Taman mana yang sesuai untuk keluarga saya?",
