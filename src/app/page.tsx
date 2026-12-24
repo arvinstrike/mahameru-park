@@ -64,29 +64,12 @@ const facts = [
 ];
 
 /**
- * Teks dari Henry. Baris ke-n kedua kolom saling berpasangan:
- * ketenangan vs waktu, pilihan kavling, harga, cara bayar.
+ * Teks dari Henry, dari dua slide "Mengapa Persiapan sejak Dini Begitu Berarti?".
+ * Baris ke-n kedua kolom saling berpasangan: waktu, pilihan kavling, harga, cara bayar.
+ * Kiri tantangan tanpa persiapan, kanan manfaatnya, agar mata berakhir di sisi yang melegakan.
  */
 const purchase = {
-  early: [
-    {
-      title: "Ketenangan Pikiran",
-      text: "Menghilangkan beban keputusan mendadak di tengah suasana duka. Semuanya sudah tertata dengan baik sejak awal.",
-    },
-    {
-      title: "Lebih Leluasa Memilih Kavling",
-      text: "Waktu yang panjang memungkinkan Anda memilih lokasi terbaik, area yang diinginkan, hingga unit berdampingan agar keluarga tetap dekat.",
-    },
-    {
-      title: "Harga Lebih Ringan",
-      text: "Harga khusus perencanaan awal yang umumnya jauh lebih hemat dibandingkan pembelian mendesak untuk penggunaan langsung.",
-    },
-    {
-      title: "Pembayaran Bisa Dicicil",
-      text: "Tersedia opsi cicilan yang ringan dan terencana, sehingga tidak membebani keuangan keluarga sekaligus.",
-    },
-  ],
-  later: [
+  without: [
     {
       title: "Waktu yang Sangat Terbatas",
       text: "Situasi tak terduga dengan waktu persiapan yang singkat sering kali memaksa keluarga mengambil keputusan besar di tengah duka.",
@@ -102,6 +85,24 @@ const purchase = {
     {
       title: "Beban Finansial Sekaligus",
       text: "Dana yang cukup besar dalam satu waktu, seperti biaya rumah duka, pembelian lahan, prosesi pemakaman, hingga biaya tak terduga lainnya.",
+    },
+  ],
+  with: [
+    {
+      title: "Ketenangan Pikiran",
+      text: "Menghilangkan beban keputusan mendadak di tengah suasana duka. Semuanya sudah tertata dengan baik sejak awal.",
+    },
+    {
+      title: "Lebih Leluasa Memilih Kavling",
+      text: "Waktu yang panjang memungkinkan Anda memilih lokasi terbaik, area yang diinginkan, hingga unit berdampingan agar keluarga tetap dekat.",
+    },
+    {
+      title: "Harga Lebih Ringan",
+      text: "Harga khusus perencanaan awal yang umumnya jauh lebih hemat dibandingkan pembelian mendesak untuk penggunaan langsung.",
+    },
+    {
+      title: "Pembayaran Bisa Dicicil",
+      text: "Tersedia opsi cicilan yang ringan dan terencana, sehingga tidak membebani keuangan keluarga sekaligus.",
     },
   ],
 };
@@ -333,72 +334,95 @@ export default function Home() {
         <p className="m-0 mt-4 text-cap text-mist">Foto lapangan {actual.title}, lalu rencana gedung utama saat selesai.</p>
       </Container>
 
-      {/* CARA PEMBELIAN */}
+      {/* PEMBELIAN: alasan menyiapkan lebih awal, lalu jalur terpisah untuk kebutuhan mendesak */}
       <section id="cara-beli" className="scroll-mt-20 bg-night-2">
         <Container className={section}>
-          <div data-reveal className="flex flex-col gap-4">
-            <Eyebrow>Cara Pembelian</Eyebrow>
+          <div data-reveal className="flex flex-col gap-6">
+            <Eyebrow>Pembelian</Eyebrow>
             <Title>
-              Mengapa Persiapan sejak Dini <em className="text-sand">Begitu Berarti?</em>
+              Mengapa Persiapan sejak Dini <em className="text-sand md:block">Begitu Berarti?</em>
             </Title>
+            <p className="m-0 max-w-[44rem] text-lead text-haze">
+              Persiapan terbaik adalah yang dilakukan saat kita masih memiliki waktu dan keleluasaan, bukan saat keadaan
+              sudah mendesak.
+            </p>
           </div>
+
           {/*
-            Dua kolom berbagi baris (subgrid): judul, empat poin, tombol. Baris ke-n kiri dan kanan
-            selalu sejajar walau ada teks yang pecah dua baris. Isi kedua kolom sama terangnya;
-            Pre-need ditonjolkan lewat judul emas dan tombol utama saja.
+            Dua kolom berbagi baris (subgrid) sehingga pasangan kiri-kanan selalu sejajar.
+            Kiri lebih redup (tantangan), kanan lebih terang dan berjudul emas (manfaat).
+            Di HP kolom bertumpuk: tantangan dulu, lalu manfaat, lalu tombol.
           */}
           <div className="mt-16 grid grid-cols-1 gap-x-16 gap-y-12 md:grid-cols-2 md:gap-y-0">
             {[
               {
-                tag: "Pre-need",
-                title: "Pembelian lebih awal",
-                subtitle: "Wujud kasih sayang dan perlindungan untuk keluarga tercinta.",
-                titleClass: "text-sand",
-                points: purchase.early,
-                cta: (
-                  <Button href={waLink(waMessages.cicil)} variant="sand" external>
-                    <WhatsAppIcon onLight /> Tanya Pricelist &amp; Promo
-                  </Button>
-                ),
+                tag: "At-need",
+                title: "Tanpa persiapan",
+                subtitle: "Empat tantangan yang sering datang bersamaan saat kebutuhan mendesak.",
+                head: "text-sand-soft",
+                rowTitle: "text-sand-soft",
+                rowText: "text-mist",
+                points: purchase.without,
               },
               {
-                tag: "At-need",
-                title: "Pembelian saat dibutuhkan",
-                subtitle: "Tantangan yang dihadapi keluarga saat kebutuhan datang mendesak.",
-                titleClass: "text-sand-soft",
-                points: purchase.later,
-                cta: (
-                  <Button href={waLink(waMessages.darurat)} variant="urgent" external>
-                    <WhatsAppIcon plain />
-                    <span>
-                      Butuh Bantuan Segera? <span className="whitespace-nowrap">Hubungi Henry</span>
-                    </span>
-                  </Button>
-                ),
+                tag: "Pre-need",
+                title: "Dengan persiapan lebih awal",
+                subtitle: "Empat manfaat sebagai wujud kasih sayang dan perlindungan untuk keluarga.",
+                head: "text-sand",
+                rowTitle: "text-sand",
+                rowText: "text-haze",
+                points: purchase.with,
               },
             ].map((c, i) => (
-              <div key={c.tag} data-reveal style={order(i)} className="flex flex-col md:row-span-6 md:grid md:grid-rows-subgrid">
+              <div key={c.tag} data-reveal style={order(i)} className="flex flex-col md:row-span-5 md:grid md:grid-rows-subgrid">
                 <div className="pb-6">
                   <Eyebrow className="mb-2 !text-mist">{c.tag}</Eyebrow>
-                  <h3 className={`m-0 text-lead font-semibold ${c.titleClass}`}>{c.title}</h3>
-                  <p className="m-0 mt-1 text-haze">{c.subtitle}</p>
+                  <h3 className={`m-0 font-serif text-h4 font-medium ${c.head}`}>{c.title}</h3>
+                  <p className="m-0 mt-2 text-mist">{c.subtitle}</p>
                 </div>
                 <ul className="m-0 flex list-none flex-col border-b border-rule p-0 md:row-span-4 md:grid md:grid-rows-subgrid">
                   {c.points.map((t) => (
-                    <li key={t.title} className="flex flex-col gap-1 border-t border-rule py-5">
-                      <span className="font-semibold text-sand-soft">{t.title}</span>
-                      <span className="text-haze">{t.text}</span>
+                    <li key={t.title} className="flex flex-col gap-1.5 border-t border-rule py-6">
+                      <span className={`text-lead font-semibold ${c.rowTitle}`}>{t.title}</span>
+                      <span className={c.rowText}>{t.text}</span>
                     </li>
                   ))}
                 </ul>
-                <div className="pt-8">{c.cta}</div>
               </div>
             ))}
           </div>
-          <p data-reveal className="m-0 mt-16 max-w-[44rem] font-serif text-h4 leading-snug font-medium text-sand italic md:text-h3">
-            Merencanakan lebih awal bukan sekadar soal biaya, melainkan wujud kasih sayang untuk memberikan ketenangan
-            pikiran bagi keluarga.
-          </p>
+
+          {/* Penutup lalu satu ajakan, di kolom kanan agar mengikuti arah baca dari manfaat */}
+          <div className="mt-16 grid grid-cols-1 gap-x-16 md:grid-cols-2">
+            <div data-reveal className="flex flex-col items-start gap-8 md:col-start-2">
+              <p className="m-0 font-serif text-h4 leading-snug font-medium text-sand italic">
+                Merencanakan lebih awal bukan sekadar soal biaya, melainkan wujud kasih sayang untuk memberikan ketenangan
+                pikiran bagi keluarga.
+              </p>
+              <Button href={waLink(waMessages.cicil)} variant="sand" external>
+                <WhatsAppIcon onLight /> Tanya Pricelist &amp; Promo
+              </Button>
+            </div>
+          </div>
+
+          {/* Kebutuhan mendesak: blok sendiri yang tenang, tidak menempel di bawah daftar tantangan */}
+          <div
+            data-reveal
+            className="mt-20 flex flex-col gap-6 rounded-card border border-rule p-8 md:flex-row md:items-center md:justify-between md:p-10"
+          >
+            <div className="flex max-w-[40rem] flex-col gap-2">
+              <h3 className="m-0 font-serif text-h4 font-medium text-sand-soft">Sedang membutuhkan dalam waktu dekat?</h3>
+              <p className="m-0 text-haze">
+                Henry siap membantu keluarga dengan informasi ketersediaan unit dan prosesi pemakaman.
+              </p>
+            </div>
+            <Button href={waLink(waMessages.darurat)} variant="urgent" external className="shrink-0">
+              <WhatsAppIcon plain />
+              <span>
+                Butuh Bantuan Segera? <span className="whitespace-nowrap">Hubungi Henry</span>
+              </span>
+            </Button>
+          </div>
         </Container>
       </section>
 
