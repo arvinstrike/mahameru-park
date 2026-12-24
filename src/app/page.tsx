@@ -371,8 +371,8 @@ export default function Home() {
               closing:
                 "Merencanakan lebih awal bukan sekadar soal biaya, melainkan wujud kasih sayang untuk memberikan ketenangan pikiran bagi keluarga.",
               cta: (
-                <Button href={waLink(waMessages.cicil)} variant="sand" external>
-                  <WhatsAppIcon onLight /> Tanya Pricelist &amp; Promo
+                <Button href={waLink(waMessages.cicil)} variant="preneed" external>
+                  <WhatsAppIcon plain /> Tanya Pricelist &amp; Promo
                 </Button>
               ),
             },
@@ -470,12 +470,19 @@ export default function Home() {
         </div>
       </Container>
 
-      {/* PROFIL HENRY: foto di kiri; pengalaman, peran, peringatan penipuan, dan kontak di kanan */}
+      {/* PROFIL HENRY: foto dan kutipan di kiri; cerita, peringatan penipuan, dua tombol, dan kontak di kanan */}
       <section id="profil-henry" data-bar-stop className="scroll-mt-20 border-t border-rule">
         <Container className={`${grid} items-start pt-24 pb-16 md:pt-40 md:pb-24`}>
-          <div data-reveal className="relative aspect-[4/5] w-full max-w-[440px] overflow-hidden lg:col-span-5">
-            <Image src={site.henry.photo ?? "/images/henry-lahan.webp"} alt={`Foto ${site.henry.name}, ${site.henry.role} Mahameru Memorial Park`} fill sizes="(min-width: 1024px) 440px, 100vw" className="object-cover object-top" />
-          </div>
+          <figure data-reveal className="m-0 flex w-full max-w-[440px] flex-col gap-6 lg:col-span-5">
+            <div className="relative aspect-[4/5] w-full overflow-hidden">
+              <Image src={site.henry.photo ?? "/images/henry-lahan.webp"} alt={`Foto ${site.henry.name}, ${site.henry.role} Mahameru Memorial Park`} fill sizes="(min-width: 1024px) 440px, 100vw" className="object-cover object-top" />
+            </div>
+            <figcaption>
+              <blockquote className="m-0 font-serif text-h4 leading-snug font-medium text-sand italic">
+                &ldquo;{site.henry.quote}&rdquo;
+              </blockquote>
+            </figcaption>
+          </figure>
           <div data-reveal style={order(1)} className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
             <Eyebrow>
               {site.henry.name} · {site.henry.role}
@@ -483,33 +490,26 @@ export default function Home() {
             <Title>
               Konsultasi <em className="text-sand">bersama Henry</em>
             </Title>
-            <dl className="m-0 grid grid-cols-1 border-t border-rule">
-              {[
-                {
-                  term: `Sejak ${site.henry.industrySince}`,
-                  text: `Berkecimpung di industri memorial park, berawal di ${site.henry.firstPlace}.`,
-                },
-                { term: "Setiap hari", text: "Berkantor langsung di Mahameru Memorial Park." },
-                {
-                  term: "Sampai pemakaman",
-                  text: "Membantu memilih kavling dan mengatur kebutuhan pemakaman, dari panggilan pertama hingga prosesi.",
-                },
-              ].map((f) => (
-                <div key={f.term} className="grid grid-cols-1 gap-1 border-b border-rule py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                  <dt className="font-serif text-h4 font-medium text-sand">{f.term}</dt>
-                  <dd className="m-0 self-center text-haze">{f.text}</dd>
-                </div>
+            <div className="flex flex-col gap-4 text-haze md:text-lead">
+              {site.henry.bio.map((p) => (
+                <p key={p} className="m-0">
+                  {p}
+                </p>
               ))}
-            </dl>
-            {/* Permintaan Henry: nilai pembelian besar, jadi pengunjung perlu tahu cara memastikan. */}
+            </div>
             <div className="rounded-card border border-rule p-5">
               <p className="m-0 font-semibold text-sand-soft">Waspada penipuan</p>
-              <p className="m-0 mt-1 text-haze">
-                Pembelian kavling bernilai besar. Pastikan Anda berhubungan dengan staf yang benar-benar berkantor di
-                Mahameru Memorial Park, dan temui Henry langsung di lokasi bila ingin memastikan.
-              </p>
+              <p className="m-0 mt-1 text-haze">{site.henry.fraudNote}</p>
             </div>
-            {/* Cukup baris kontak; aksi utama di bagian ini adalah formulir kunjungan di bawahnya. */}
+            {/* Dua tombol dari Henry: konsultasi (Pre-need, hijau) dan bantuan mendesak (At-need, merah) */}
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+              <Button href={waLink(waMessages.profil)} variant="preneed" external>
+                <WhatsAppIcon plain /> Konsultasi Gratis via WhatsApp
+              </Button>
+              <Button href={waLink(waMessages.profilDarurat)} variant="urgent" external>
+                <WhatsAppIcon plain /> Butuh Bantuan Mendesak (24 Jam)
+              </Button>
+            </div>
             <ContactList large />
           </div>
         </Container>

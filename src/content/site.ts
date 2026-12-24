@@ -52,9 +52,16 @@ export const site = {
     tiktok: "https://www.tiktok.com/@rumahmewahabadi",
     /** Isi path foto, misalnya "/images/henry.webp". null = kotak foto kosong. */
     photo: "/images/henry.webp" as string | null,
-    /** Dari Henry (pesan suara, 24 Des 2026). */
-    industrySince: "2013",
-    firstPlace: "San Diego Hills",
+    /** Teks profil dari Henry (24 Des 2026). Kalimat kolaborasi San Diego Hills menunggu konfirmasi resmi. */
+    quote:
+      "Lebih dari satu dekade mendampingi banyak keluarga, saya memahami bahwa merencanakan tempat peristirahatan terakhir bukan sekadar transaksi, melainkan wujud cinta dan tanggung jawab.",
+    bio: [
+      "Halo, saya Henry Haryono. Setelah lebih dari 10 tahun berkarier di San Diego Hills, saat ini saya bertugas penuh waktu di Mahameru Memorial Park, sebuah kolaborasi strategis dengan San Diego Hills.",
+      "Baik untuk persiapan masa depan maupun kebutuhan mendesak, saya siap menangani seluruh proses dari awal penjualan hingga penguburan dengan sepenuh hati.",
+      "Prioritas saya sederhana: memastikan Anda mendapatkan harga terbaik dan layanan yang tenang, cepat, serta bebas repot.",
+    ],
+    fraudNote:
+      "Sebagai bentuk perlindungan bagi keluarga Anda, harap berhati-hati terhadap berbagai modus penipuan di luar sana. Pastikan seluruh proses administrasi dan pembayaran selalu dilakukan secara aman melalui jalur serta rekening resmi Mahameru Memorial Park.",
     since: todo("P10", "Tahun bergabung") as Val,
     replyTime: todo("P10", "Jam balas") as Val,
     greeting: todo("P10", "Sapaan 2–3 kalimat dari Henry") as Val,
@@ -313,6 +320,10 @@ export const waMessages = {
   umum: "Halo Pak Henry, saya ingin bertanya tentang Mahameru Memorial Park.",
   harga: "Halo Pak Henry, saya ingin meminta daftar harga Mahameru Memorial Park.",
   konsultasi: "Halo Pak Henry, saya ingin berkonsultasi dan meminta daftar harga Mahameru Memorial Park.",
+  profil:
+    "Halo Pak Henry, saya melihat profil Bapak di website dan ingin berkonsultasi mengenai kavling di Mahameru Memorial Park. Boleh minta info harga dan ketersediaannya?",
+  profilDarurat:
+    "Halo Pak Henry, saat ini keluarga kami membutuhkan bantuan segera untuk pengurusan kavling dan prosesi pemakaman (At-Need). Mohon arahannya, Pak.",
   cicil: "Halo, boleh minta info pricelist terbaru dan pilihan cicilan untuk unit kavlingnya?",
   darurat: "Halo, saya ingin berkonsultasi cepat mengenai prosesi dan ketersediaan unit mendesak. Mohon bantuannya.",
   taman: (name: string) =>

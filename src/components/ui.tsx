@@ -90,7 +90,7 @@ export function SectionTitle({
 type ButtonProps = {
   href: string;
   children: ReactNode;
-  variant?: "solid" | "outline" | "sand" | "outline-light" | "line" | "urgent";
+  variant?: "solid" | "outline" | "sand" | "outline-light" | "line" | "urgent" | "preneed";
   className?: string;
   external?: boolean;
 };
@@ -108,9 +108,10 @@ export function Button({
     sand: "bg-sand text-night hover:bg-[#f1dfba]",
     "outline-light": "border border-sand-soft/50 text-sand-soft hover:bg-sand-soft hover:text-night",
     line: "!px-0 text-sand-soft underline underline-offset-[6px] hover:text-sand",
-    // Merah bata untuk kebutuhan mendesak: mudah ditemukan, tetap tenang.
-    // Teks krem 4,8:1 di atas tombol; tombol 3,2:1 terhadap latar gelap.
-    urgent: "bg-[#A84B37] text-sand-soft hover:bg-[#933F2E]",
+    // Warna dari Henry. Merah tua untuk semua tombol At-need (mendesak), teks putih 7,5:1.
+    urgent: "bg-[#9B2C2C] text-white hover:bg-[#742A2A]",
+    // Hijau tua untuk tombol Pre-need, teks putih 7,1:1.
+    preneed: "bg-[#166534] text-white hover:bg-[#14532D]",
   }[variant];
   return (
     <a
