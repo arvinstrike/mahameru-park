@@ -63,6 +63,13 @@ export function SiteHeader() {
               </svg>
             </summary>
             <nav aria-label="Menu" className="absolute top-14 right-0 flex w-64 flex-col border border-rule bg-night p-2">
+              {/*
+                Hanya di menu HP; di desktop logo sudah berfungsi sebagai tombol kembali ke beranda.
+                Tautan biasa (bukan Link) agar selalu kembali ke paling atas, termasuk dari tengah beranda.
+              */}
+              <a href="/" className="px-4 py-3 text-sand-soft no-underline hover:bg-night-2">
+                Beranda
+              </a>
               {nav.map((n) => (
                 <Link key={n.href} href={n.href} className="px-4 py-3 text-sand-soft no-underline hover:bg-night-2">
                   {n.label}
