@@ -1,8 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { SemiPrivateDiagram, SingleBurialDiagram } from "@/components/kavling-diagram";
-import { ContactList } from "@/components/site-chrome";
 import { Button, Container, Eyebrow, grid, InstagramIcon, section, TikTokIcon, Title, WhatsAppIcon } from "@/components/ui";
 import { VisitForm } from "@/components/visit-form";
 import { faqs, gardens, hasTodo, plain, site, waLink, waMessages } from "@/content/site";
@@ -24,6 +22,15 @@ function JsonLd() {
         addressCountry: "ID",
       },
       hasMap: site.mapsUrl,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: site.henry.name,
+      jobTitle: site.henry.role,
+      worksFor: { "@type": "Organization", name: site.name },
+      telephone: `+${site.henry.whatsapp}`,
+      sameAs: [site.henry.instagram, site.henry.tiktok],
     },
     {
       "@context": "https://schema.org",
@@ -64,29 +71,11 @@ const facts = [
 ];
 
 /**
- * Teks dari Henry. Baris ke-n kedua kolom saling berpasangan:
- * ketenangan vs waktu, pilihan kavling, harga, cara bayar.
+ * Teks dari Henry, dari dua slide "Mengapa Persiapan sejak Dini Begitu Berarti?".
+ * Disusun ke bawah sesuai permintaan Henry: Pre-need dengan tombolnya, lalu At-need dengan tombolnya.
  */
 const purchase = {
-  early: [
-    {
-      title: "Ketenangan Pikiran",
-      text: "Menghilangkan beban keputusan mendadak di tengah suasana duka. Semuanya sudah tertata dengan baik sejak awal.",
-    },
-    {
-      title: "Lebih Leluasa Memilih Kavling",
-      text: "Waktu yang panjang memungkinkan Anda memilih lokasi terbaik, area yang diinginkan, hingga unit berdampingan agar keluarga tetap dekat.",
-    },
-    {
-      title: "Harga Lebih Ringan",
-      text: "Harga khusus perencanaan awal yang umumnya jauh lebih hemat dibandingkan pembelian mendesak untuk penggunaan langsung.",
-    },
-    {
-      title: "Pembayaran Bisa Dicicil",
-      text: "Tersedia opsi cicilan yang ringan dan terencana, sehingga tidak membebani keuangan keluarga sekaligus.",
-    },
-  ],
-  later: [
+  without: [
     {
       title: "Waktu yang Sangat Terbatas",
       text: "Situasi tak terduga dengan waktu persiapan yang singkat sering kali memaksa keluarga mengambil keputusan besar di tengah duka.",
@@ -102,6 +91,24 @@ const purchase = {
     {
       title: "Beban Finansial Sekaligus",
       text: "Dana yang cukup besar dalam satu waktu, seperti biaya rumah duka, pembelian lahan, prosesi pemakaman, hingga biaya tak terduga lainnya.",
+    },
+  ],
+  with: [
+    {
+      title: "Ketenangan Pikiran",
+      text: "Menghilangkan beban keputusan mendadak di tengah suasana duka. Semuanya sudah tertata dengan baik sejak awal.",
+    },
+    {
+      title: "Lebih Leluasa Memilih Kavling",
+      text: "Waktu yang panjang memungkinkan Anda memilih lokasi terbaik, area yang diinginkan, hingga unit berdampingan agar keluarga tetap dekat.",
+    },
+    {
+      title: "Harga Lebih Ringan",
+      text: "Harga khusus perencanaan awal yang umumnya jauh lebih hemat dibandingkan pembelian mendesak untuk penggunaan langsung.",
+    },
+    {
+      title: "Pembayaran Bisa Dicicil",
+      text: "Tersedia opsi cicilan yang ringan dan terencana, sehingga tidak membebani keuangan keluarga sekaligus.",
     },
   ],
 };
@@ -225,51 +232,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PILIHAN KAVLING: diagram, sedikit teks */}
-      <Container className="pb-24 md:pb-40">
-        <div data-reveal className="mb-12 flex flex-col gap-4">
-          <Eyebrow>Pilihan Kavling</Eyebrow>
-          <Title>Dua Tipe Kavling</Title>
-        </div>
-        <div className="grid grid-cols-1 gap-x-16 gap-y-16 md:grid-cols-2">
-          {[
-            {
-              name: "Single Burial",
-              area: "2,9–3,9 m²",
-              points: ["1 orang", "Batu nisan rata dengan tanah"],
-              diagram: <SingleBurialDiagram />,
-            },
-            {
-              name: "Semi Private",
-              area: "12,8–14,6 m²",
-              points: ["Hingga 2 orang", "Dibatasi tembok atau tanaman"],
-              diagram: <SemiPrivateDiagram />,
-            },
-          ].map((t, i) => (
-            <article key={t.name} data-reveal style={order(i)} className="flex flex-col gap-6 border-t border-rule pt-8">
-              <div className="flex flex-wrap items-baseline justify-between gap-4">
-                <h3 className="m-0 font-serif text-h3 font-medium text-sand-soft">{t.name}</h3>
-                <p className="m-0 font-serif text-h4 text-sand">{t.area}</p>
-              </div>
-              {t.diagram}
-              <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-haze">
-                {t.points.map((p) => (
-                  <li key={p} className="flex items-center gap-2">
-                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sand" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-        <p className="m-0 mt-8 text-cap text-mist">Luas dan pembatas berbeda di tiap taman. Lihat detail di halaman masing-masing taman.</p>
-      </Container>
-
       {/* GALERI */}
       <Container className="pb-24 md:pb-40">
         <div data-reveal className="mb-10 flex flex-col gap-4">
-          <Eyebrow>Galeri</Eyebrow>
           <Title>Suasana Mahameru</Title>
         </div>
         <div className="grid auto-rows-[clamp(180px,24vw,340px)] grid-cols-2 gap-1 md:grid-cols-6">
@@ -333,72 +298,88 @@ export default function Home() {
         <p className="m-0 mt-4 text-cap text-mist">Foto lapangan {actual.title}, lalu rencana gedung utama saat selesai.</p>
       </Container>
 
-      {/* CARA PEMBELIAN */}
+      {/*
+        PEMBELIAN: dibaca ke bawah. Blok Pre-need (manfaat, penutup, tombol krem), lalu blok
+        At-need (tantangan, tombol merah). Tiap blok berakhir dengan tombolnya sendiri karena
+        pesan dan warnanya berbeda. Desktop: judul blok di kiri, daftar di kanan.
+      */}
       <section id="cara-beli" className="scroll-mt-20 bg-night-2">
         <Container className={section}>
-          <div data-reveal className="flex flex-col gap-4">
-            <Eyebrow>Cara Pembelian</Eyebrow>
+          <div data-reveal className="flex flex-col gap-6">
             <Title>
-              Mengapa Persiapan sejak Dini <em className="text-sand">Begitu Berarti?</em>
+              Mengapa Persiapan sejak Dini <em className="text-sand md:block">Begitu Berarti?</em>
             </Title>
+            <p className="m-0 max-w-[44rem] text-lead text-haze">
+              Persiapan terbaik adalah yang dilakukan saat kita masih memiliki waktu dan keleluasaan, bukan saat keadaan
+              sudah mendesak.
+            </p>
           </div>
-          {/*
-            Dua kolom berbagi baris (subgrid): judul, empat poin, tombol. Baris ke-n kiri dan kanan
-            selalu sejajar walau ada teks yang pecah dua baris. Isi kedua kolom sama terangnya;
-            Pre-need ditonjolkan lewat judul emas dan tombol utama saja.
-          */}
-          <div className="mt-16 grid grid-cols-1 gap-x-16 gap-y-12 md:grid-cols-2 md:gap-y-0">
-            {[
-              {
-                tag: "Pre-need",
-                title: "Pembelian lebih awal",
-                subtitle: "Wujud kasih sayang dan perlindungan untuk keluarga tercinta.",
-                titleClass: "text-sand",
-                points: purchase.early,
-                cta: (
-                  <Button href={waLink(waMessages.cicil)} variant="sand" external>
-                    <WhatsAppIcon onLight /> Tanya Pricelist &amp; Promo
-                  </Button>
-                ),
-              },
-              {
-                tag: "At-need",
-                title: "Pembelian saat dibutuhkan",
-                subtitle: "Tantangan yang dihadapi keluarga saat kebutuhan datang mendesak.",
-                titleClass: "text-sand-soft",
-                points: purchase.later,
-                cta: (
-                  <Button href={waLink(waMessages.darurat)} variant="urgent" external>
-                    <WhatsAppIcon plain />
-                    <span>
-                      Butuh Bantuan Segera? <span className="whitespace-nowrap">Hubungi Henry</span>
-                    </span>
-                  </Button>
-                ),
-              },
-            ].map((c, i) => (
-              <div key={c.tag} data-reveal style={order(i)} className="flex flex-col md:row-span-6 md:grid md:grid-rows-subgrid">
-                <div className="pb-6">
-                  <Eyebrow className="mb-2 !text-mist">{c.tag}</Eyebrow>
-                  <h3 className={`m-0 text-lead font-semibold ${c.titleClass}`}>{c.title}</h3>
-                  <p className="m-0 mt-1 text-haze">{c.subtitle}</p>
-                </div>
-                <ul className="m-0 flex list-none flex-col border-b border-rule p-0 md:row-span-4 md:grid md:grid-rows-subgrid">
-                  {c.points.map((t) => (
-                    <li key={t.title} className="flex flex-col gap-1 border-t border-rule py-5">
-                      <span className="font-semibold text-sand-soft">{t.title}</span>
-                      <span className="text-haze">{t.text}</span>
+
+          {[
+            {
+              id: "pre-need",
+              tag: "Pre-need",
+              title: "Pembelian lebih awal",
+              subtitle: "Wujud kasih sayang dan perlindungan untuk keluarga tercinta.",
+              head: "text-sand",
+              rowTitle: "text-sand",
+              rowText: "text-haze",
+              points: purchase.with,
+              note: null,
+              closing:
+                "Merencanakan lebih awal bukan sekadar soal biaya, melainkan wujud kasih sayang untuk memberikan ketenangan pikiran bagi keluarga.",
+              cta: (
+                <Button href={waLink(waMessages.cicil)} variant="preneed" external>
+                  <WhatsAppIcon plain /> Tanya Pricelist &amp; Promo
+                </Button>
+              ),
+            },
+            {
+              id: "at-need",
+              tag: "At-need",
+              title: "Pembelian saat dibutuhkan",
+              subtitle: "Tantangan yang sering dihadapi keluarga saat kebutuhan datang mendesak.",
+              head: "text-sand-soft",
+              rowTitle: "text-sand-soft",
+              rowText: "text-mist",
+              points: purchase.without,
+              closing: null,
+              note: "Henry juga mengatur kebutuhan pemakaman, dari panggilan pertama hingga prosesi pemakaman.",
+              cta: (
+                <Button href={waLink(waMessages.darurat)} variant="urgent" external>
+                  <WhatsAppIcon plain />
+                  <span>
+                    Butuh Bantuan Segera? <span className="whitespace-nowrap">Hubungi Henry</span>
+                  </span>
+                </Button>
+              ),
+            },
+          ].map((c, i) => (
+            <div key={c.tag} id={c.id} className={`${grid} scroll-mt-28 ${i === 0 ? "mt-16 md:mt-20" : "mt-20 border-t border-rule pt-16 md:mt-28 md:pt-20"}`}>
+              <div data-reveal className="lg:col-span-4">
+                <Eyebrow className="mb-2 !text-mist">{c.tag}</Eyebrow>
+                <h3 className={`m-0 font-serif text-h3 font-medium ${c.head}`}>{c.title}</h3>
+                <p className="m-0 mt-3 text-mist">{c.subtitle}</p>
+              </div>
+              <div className="lg:col-span-7 lg:col-start-6">
+                <ul className="m-0 list-none border-b border-rule p-0">
+                  {c.points.map((t, j) => (
+                    <li key={t.title} data-reveal style={order(j)} className="flex flex-col gap-1.5 border-t border-rule py-6">
+                      <span className={`text-lead font-semibold ${c.rowTitle}`}>{t.title}</span>
+                      <span className={c.rowText}>{t.text}</span>
                     </li>
                   ))}
                 </ul>
-                <div className="pt-8">{c.cta}</div>
+                <div data-reveal className="flex flex-col items-start gap-8 pt-10">
+                  {c.closing && (
+                    <p className="m-0 font-serif text-h4 leading-snug font-medium text-sand italic">{c.closing}</p>
+                  )}
+                  {c.note && <p className="m-0 text-lead text-sand-soft">{c.note}</p>}
+                  {c.cta}
+                </div>
               </div>
-            ))}
-          </div>
-          <p data-reveal className="m-0 mt-16 max-w-[44rem] font-serif text-h4 leading-snug font-medium text-sand italic md:text-h3">
-            Merencanakan lebih awal bukan sekadar soal biaya, melainkan wujud kasih sayang untuk memberikan ketenangan
-            pikiran bagi keluarga.
-          </p>
+            </div>
+          ))}
         </Container>
       </section>
 
@@ -429,7 +410,6 @@ export default function Home() {
       <Container className={section}>
         <div className={grid}>
           <div id="tanya-jawab" data-reveal className="flex scroll-mt-28 flex-col gap-4 lg:col-span-5">
-            <Eyebrow>Tanya Jawab</Eyebrow>
             <Title>Pertanyaan yang Sering Diajukan</Title>
           </div>
           <div data-reveal style={order(1)} className="border-t border-rule lg:col-span-6 lg:col-start-7">
@@ -448,12 +428,19 @@ export default function Home() {
         </div>
       </Container>
 
-      {/* HENRY: foto dan kontak sejajar di tengah, tanpa elemen yang menempel saat di-scroll */}
-      <section data-bar-stop className="border-t border-rule">
-        <Container className={`${grid} items-center pt-24 pb-16 md:pt-40 md:pb-24`}>
-          <div data-reveal className="relative aspect-[4/5] w-full max-w-[440px] overflow-hidden lg:col-span-5">
-            <Image src={site.henry.photo ?? "/images/henry-lahan.webp"} alt={`Foto ${site.henry.name}, ${site.henry.role} Mahameru Memorial Park`} fill sizes="(min-width: 1024px) 440px, 100vw" className="object-cover object-top" />
-          </div>
+      {/* PROFIL HENRY: foto dan kutipan di kiri; cerita, peringatan penipuan, dan dua tombol di kanan */}
+      <section id="profil-henry" data-bar-stop className="scroll-mt-20 border-t border-rule">
+        <Container className={`${grid} items-start pt-24 pb-16 md:pt-40 md:pb-24`}>
+          <figure data-reveal className="m-0 flex w-full max-w-[440px] flex-col gap-6 lg:col-span-5">
+            <div className="relative aspect-[4/5] w-full overflow-hidden">
+              <Image src={site.henry.photo ?? "/images/henry-lahan.webp"} alt={`Foto ${site.henry.name}, ${site.henry.role} Mahameru Memorial Park`} fill sizes="(min-width: 1024px) 440px, 100vw" className="object-cover object-top" />
+            </div>
+            <figcaption>
+              <blockquote className="m-0 font-serif text-h4 leading-snug font-medium text-sand italic">
+                &ldquo;{site.henry.quote}&rdquo;
+              </blockquote>
+            </figcaption>
+          </figure>
           <div data-reveal style={order(1)} className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7">
             <Eyebrow>
               {site.henry.name} · {site.henry.role}
@@ -461,8 +448,26 @@ export default function Home() {
             <Title>
               Konsultasi <em className="text-sand">bersama Henry</em>
             </Title>
-            {/* Cukup baris kontak; aksi utama di bagian ini adalah formulir kunjungan di bawahnya. */}
-            <ContactList large />
+            <div className="flex flex-col gap-4 text-haze md:text-lead">
+              {site.henry.bio.map((p) => (
+                <p key={p} className="m-0">
+                  {p}
+                </p>
+              ))}
+            </div>
+            <div className="rounded-card border border-rule p-5">
+              <p className="m-0 font-semibold text-sand-soft">Waspada penipuan</p>
+              <p className="m-0 mt-1 text-haze">{site.henry.fraudNote}</p>
+            </div>
+            {/* Dua tombol dari Henry: konsultasi (Pre-need, hijau) dan bantuan mendesak (At-need, merah) */}
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+              <Button href={waLink(waMessages.profil)} variant="preneed" external>
+                <WhatsAppIcon plain /> Konsultasi Gratis via WhatsApp
+              </Button>
+              <Button href={waLink(waMessages.profilDarurat)} variant="urgent" external>
+                <WhatsAppIcon plain /> Butuh Bantuan Mendesak (24 Jam)
+              </Button>
+            </div>
           </div>
         </Container>
 
@@ -470,7 +475,6 @@ export default function Home() {
         <Container className="pb-24 md:pb-40">
           <div id="kunjungan" className={`${grid} scroll-mt-28 border-t border-rule pt-12 md:pt-16`}>
             <div data-reveal className="flex flex-col gap-4 lg:col-span-4">
-              <Eyebrow>Survei Lokasi</Eyebrow>
               <h2 className="m-0 font-serif text-h3 font-medium text-sand-soft md:text-h2">Lihat Langsung ke Lokasi</h2>
             </div>
             <div data-reveal style={order(1)} className="lg:col-span-7 lg:col-start-6">

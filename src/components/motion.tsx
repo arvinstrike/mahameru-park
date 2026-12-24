@@ -8,7 +8,8 @@ import { useEffect } from "react";
  * 1. bagian bertanda [data-reveal] muncul perlahan saat masuk layar (sekali saja),
  * 2. header mendapat garis dan bayangan halus setelah halaman di-scroll,
  * 3. tombol bawah di HP baru muncul setelah tombol di bagian pembuka terlewati,
- * 4. foto progres berganti dari foto lapangan ke rencana saat selesai seiring scroll.
+ * 4. foto progres berganti dari foto lapangan ke rencana saat selesai seiring scroll,
+ * 5. menu HP tertutup setelah salah satu tautannya dipilih.
  * Dijalankan ulang setiap pindah halaman.
  */
 export function Motion() {
@@ -99,6 +100,15 @@ export function Motion() {
     } else {
       setBar(true);
     }
+
+    // 5. Tutup menu HP setelah tautan dipilih; tautan ke bagian di halaman yang sama
+    // tidak memuat ulang halaman, jadi menu akan tetap terbuka bila tidak ditutup.
+    const onMenuClick = (e: MouseEvent) => {
+      const link = (e.target as Element).closest("details nav a");
+      if (link) link.closest("details")?.removeAttribute("open");
+    };
+    document.addEventListener("click", onMenuClick);
+    cleanups.push(() => document.removeEventListener("click", onMenuClick));
 
     return () => cleanups.forEach((fn) => fn());
   }, [pathname]);
