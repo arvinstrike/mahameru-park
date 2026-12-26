@@ -55,4 +55,6 @@ dipakai untuk sitemap, canonical URL, dan data terstruktur.
 
 1. Daftarkan domain di Google Search Console dan Bing Webmaster Tools, kirim `/sitemap.xml`.
 2. Cek PageSpeed Insights versi HP.
-3. Pasang GA4 kalau perlu pengukuran (belum dipasang).
+3. Aktifkan Web Analytics di dashboard Vercel (tab Analytics proyek ini), lalu deploy ulang.
+   Komponen `<Analytics />` sudah terpasang di `src/app/layout.tsx`, tapi hanya mencatat kalau situsnya di-hosting di Vercel.
+4. Pasang GA4 kalau perlu mengukur klik tombol, misalnya WhatsApp (belum dipasang).
